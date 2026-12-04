@@ -1,7 +1,8 @@
 # Handoff
 
 **State (2026-12-04):** Algebra study hub built from the CSA/TTCS hubs, for Dumitru I. Stamate's Algebraic
-Structures in Computer Science. Content complete for all 16 course-note documents, seminars 1-8 and tutoring 2.
+Structures in Computer Science. Public repo, live on GitHub Pages: https://lensu-alex.github.io/algebra-study-hub/ (published
+2026-12-04 with the user's approval; credit to Daniel Rusu on the home page). Content complete for all 16 course-note documents, seminars 1-8 and tutoring 2.
 
 - Source: handwritten notes from github.com/DanielRusu25/Collage-Classes (Algebra/) + 151fmi.com tutoring-2.pdf.
   210 pages, each with a transcript (data/text-*.js) and an explanation (data/notes-*.js); KaTeX for math (offline).

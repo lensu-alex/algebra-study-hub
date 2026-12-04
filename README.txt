@@ -2,7 +2,7 @@ Algebra Study Hub
 ==================
 
 Study site for Algebra (Algebraic Structures in Computer Science, Dumitru I. Stamate), University of Bucharest, group 151, 2026-2027.
-Locally: open index.html (or any static server). Progress is kept in the browser; the Flashcards page saves/loads a
+Live: https://lensu-alex.github.io/algebra-study-hub/   Locally: open index.html (or any static server). Progress is kept in the browser; the Flashcards page saves/loads a
 progress file to move it between devices.
 
 Source: the handwritten course and seminar notes taken in class by Daniel Rusu (group 151),
