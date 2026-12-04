@@ -5,7 +5,8 @@ Structures in Computer Science. Public repo, live on GitHub Pages: https://lensu
 2026-12-04 with the user's approval; credit to Daniel Rusu on the home page). Content complete for all 16 course-note documents, seminars 1-8 and tutoring 2.
 
 - Source: handwritten notes from github.com/DanielRusu25/Collage-Classes (Algebra/) + 151fmi.com tutoring-2.pdf.
-  210 pages, each with a transcript (data/text-*.js) and an explanation (data/notes-*.js); KaTeX for math (offline).
+  210 pages, each shown as a typed slide (data/deck-*.js; the scan is behind
+  the Original button) with a transcript (data/text-*.js) and an explanation (data/notes-*.js); KaTeX for math (offline).
 - 216 quiz questions, 193 theory flashcards, 161 formula-sheet rows, 262 glossary terms, 104 practice exercises
   with hints and solutions (#/drills), 8 practice tests (exams/bank/test01-08.json, modelled on the tutoring test
   models: Diophantine equation, piecewise function, equivalence relation, powers mod n, double-inclusion proof)
