@@ -54,7 +54,7 @@ const fmt = s => byMath(s, t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>'))
 const pad = n => String(n).padStart(3, '0');
 const img = (d, n) => `slides/${d.id}/${pad(n)}.jpg`;
 const thumb = (d, n) => `thumbs/${d.id}/${pad(n)}.jpg`;
-const pageTitle = (d, n) => { const t = d.pages[n - 1].t; return t.length > 90 ? `Page ${n}` : t; };
+const pageTitle = (d, n) => { const t = d.pages[n - 1].t; return t.length > 220 ? `Page ${n}` : t; };
 const docLabel = d => d.label || d.title;
 const lecNum = d => d.kind === 'lecture' ? String(d.n) : d.kind === 'seminar' ? 'S' + d.n : 'T' + d.n;
 const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
