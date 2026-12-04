@@ -1,0 +1,285 @@
+{
+ "id": "test02",
+ "title": "Practice test 2",
+ "kind": "practice",
+ "focus": "Midterm: equivalence classes form a partition (proof), counting functions and inclusion-exclusion, an equivalence relation on Z, gcd/lcm/Bezout for 252 and 198, congruences and last digits.",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Equivalence classes (theory)",
+   "points": 15,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 5,
+     "q": "Let $M \\neq \\emptyset$. Define: an equivalence relation $\\rho$ on $M$; the equivalence class $\\hat{x}$ of $x \\in M$; the quotient set $M/\\rho$; a partition of $M$.",
+     "answer": "$\\rho \\subseteq M \\times M$ is an equivalence relation if it is reflexive ($x \\rho x$ for all $x$), symmetric ($x \\rho y \\Rightarrow y \\rho x$) and transitive ($x \\rho y$ and $y \\rho z \\Rightarrow x \\rho z$).\n$\\hat{x} = \\{y \\in M \\mid y \\rho x\\}$.\n$M/\\rho = \\{\\hat{x} \\mid x \\in M\\}$, the set of all classes (quotient set, factor set).\nA partition of $M$ is a family $(A_i)_{i \\in I}$ with $A_i \\neq \\emptyset$ for all $i$, $A_i \\cap A_j = \\emptyset$ for $i \\neq j$, and $\\bigcup_{i \\in I} A_i = M$.",
+     "rubric": [
+      "2p: equivalence relation (R, S, T stated)",
+      "1p: equivalence class",
+      "1p: quotient set",
+      "1p: partition (three conditions)"
+     ],
+     "refs": [
+      "c8 p1",
+      "c8 p6",
+      "c7 p2"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 10,
+     "q": "Let $\\rho$ be an equivalence relation on $M$ and $x, y \\in M$. Prove that: (i) if $x \\rho y$ then $\\hat{x} = \\hat{y}$; (ii) if $\\hat{x} \\cap \\hat{y} \\neq \\emptyset$ then $\\hat{x} = \\hat{y}$. Conclude that the classes form a partition of $M$.",
+     "answer": "(i) Assume $x \\rho y$. Let $z \\in \\hat{x}$: $z \\rho x$ and $x \\rho y$ give $z \\rho y$ (T), so $z \\in \\hat{y}$; hence $\\hat{x} \\subseteq \\hat{y}$. Let $w \\in \\hat{y}$: $w \\rho y$; from $x \\rho y$ we get $y \\rho x$ (S), so $w \\rho x$ (T), $w \\in \\hat{x}$; hence $\\hat{y} \\subseteq \\hat{x}$. So $\\hat{x} = \\hat{y}$.\n(ii) Let $z \\in \\hat{x} \\cap \\hat{y}$: $z \\rho x$ and $z \\rho y$. By S, $x \\rho z$; with $z \\rho y$ and T, $x \\rho y$. By (i), $\\hat{x} = \\hat{y}$.\nPartition: every class is nonempty since $x \\in \\hat{x}$ (R); by (ii) two different classes are disjoint; and $\\bigcup_{x \\in M} \\hat{x} = M$ because each $x$ lies in its own class.",
+     "rubric": [
+      "4p: (i) by double inclusion, using S and T correctly",
+      "3p: (ii) via a common element and (i)",
+      "3p: the three partition conditions justified (nonempty by R, disjoint, cover $M$)"
+     ],
+     "refs": [
+      "c8 p2",
+      "c8 p3",
+      "c8 p4",
+      "c8 p5",
+      "c8 p6"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Counting functions; inclusion-exclusion",
+   "points": 20,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 8,
+     "q": "Let $A = \\{1, 2, 3, 4, 5\\}$ and $B = \\{a, b, c\\}$. How many functions $f : A \\to B$ are there? How many are injective? How many are surjective? (Use the inclusion-exclusion principle for the surjective ones.)",
+     "answer": "All functions: each of the 5 elements of $A$ has 3 independent choices: $3^5 = 243$.\nInjective: none, since $|A| = 5 > 3 = |B|$ (5 distinct values would be needed): 0.\nSurjective: let $N_b$ be the set of functions whose image misses $b$, and similarly $N_a$, $N_c$. Then $|N_b| = 2^5$, $|N_a \\cap N_b| = 1^5$, $|N_a \\cap N_b \\cap N_c| = 0$. By inclusion-exclusion the non-surjective ones are $|N_a \\cup N_b \\cup N_c| = 3 \\cdot 2^5 - 3 \\cdot 1 + 0 = 93$.\nSurjective: $243 - 93 = 3^5 - 3 \\cdot 2^5 + 3 \\cdot 1^5 = 150$.",
+     "rubric": [
+      "2p: $3^5 = 243$ functions",
+      "1p: 0 injective",
+      "3p: inclusion-exclusion set up with the sets of functions missing one value",
+      "2p: 150 surjective"
+     ],
+     "refs": [
+      "s2 p1",
+      "s2 p2",
+      "s2 p3",
+      "c5 p2"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 5,
+     "q": "With the same $A$ and $B$: how many injective functions $g : B \\to A$ are there? How many bijections $A \\to A$?",
+     "answer": "Injective $g : B \\to A$: $g(a)$ has 5 choices, $g(b)$ then 4, $g(c)$ then 3: $5 \\cdot 4 \\cdot 3 = \\frac{5!}{2!} = 60$.\nBijections $A \\to A$: $5! = 120$.",
+     "rubric": [
+      "3p: 60 injective maps (with the product argument)",
+      "2p: $5! = 120$ bijections"
+     ],
+     "refs": [
+      "s2 p1",
+      "s2 p2"
+     ]
+    },
+    {
+     "id": "2c",
+     "points": 7,
+     "q": "How many numbers in $\\{1, 2, \\dots, 1000\\}$ are divisible by at least one of 6, 10, 15?",
+     "answer": "Let $A_6, A_{10}, A_{15}$ be the multiples of 6, 10, 15 in $\\{1, \\dots, 1000\\}$: $|A_6| = \\lfloor 1000/6 \\rfloor = 166$, $|A_{10}| = 100$, $|A_{15}| = 66$.\nA number divisible by two of them is divisible by their lcm, and $\\text{lcm}(6, 10) = \\text{lcm}(6, 15) = \\text{lcm}(10, 15) = \\text{lcm}(6, 10, 15) = 30$: each intersection has $\\lfloor 1000/30 \\rfloor = 33$ elements.\nInclusion-exclusion: $|A_6 \\cup A_{10} \\cup A_{15}| = 166 + 100 + 66 - 3 \\cdot 33 + 33 = 266$.",
+     "rubric": [
+      "2p: the three single counts 166, 100, 66",
+      "2p: intersections via lcm = 30, each 33",
+      "1p: inclusion-exclusion formula for three sets",
+      "2p: answer 266"
+     ],
+     "refs": [
+      "c5 p1",
+      "c5 p2",
+      "c12 p9"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "An equivalence relation on Z",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 5,
+     "q": "On $\\mathbb{Z}$ define $n \\sim m \\iff n^2 - 5n = m^2 - 5m$. Prove that $\\sim$ is an equivalence relation.",
+     "answer": "With $f : \\mathbb{Z} \\to \\mathbb{Z}$, $f(n) = n^2 - 5n$, we have $n \\sim m \\iff f(n) = f(m)$.\nR: $f(n) = f(n)$. S: $f(n) = f(m) \\Rightarrow f(m) = f(n)$. T: $f(n) = f(m)$ and $f(m) = f(p)$ give $f(n) = f(p)$. So $\\sim$ is an equivalence relation (it is $\\sim_f$).",
+     "rubric": [
+      "1p: reformulation as $f(n) = f(m)$",
+      "4p: R, S, T each checked"
+     ],
+     "refs": [
+      "s3 p8",
+      "c8 p10"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 7,
+     "q": "Find $\\hat{0}$, $\\hat{2}$ and, in general, $\\hat{a}$ for $a \\in \\mathbb{Z}$.",
+     "answer": "$n^2 - 5n = a^2 - 5a \\iff (n^2 - a^2) - 5(n - a) = 0 \\iff (n - a)(n + a - 5) = 0 \\iff n = a$ or $n = 5 - a$.\nSo $\\hat{a} = \\{a, 5 - a\\}$; $\\hat{0} = \\{0, 5\\}$, $\\hat{2} = \\{2, 3\\}$.",
+     "rubric": [
+      "3p: factoring $(n - a)(n + a - 5) = 0$",
+      "1p: $\\hat{0} = \\{0, 5\\}$",
+      "1p: $\\hat{2} = \\{2, 3\\}$",
+      "2p: $\\hat{a} = \\{a, 5 - a\\}$"
+     ],
+     "refs": [
+      "s3 p8",
+      "c8 p11"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 4,
+     "q": "Show that every class has exactly two elements and find a system of representatives for $\\sim$.",
+     "answer": "$a = 5 - a$ would give $2a = 5$, impossible in $\\mathbb{Z}$, so $a \\neq 5 - a$ and every class has exactly 2 elements.\nIn $\\{a, 5 - a\\}$ exactly one element is $\\ge 3$ (if $a \\ge 3$ then $5 - a \\le 2$, and if $a \\le 2$ then $5 - a \\ge 3$). So $S = \\{n \\in \\mathbb{Z} \\mid n \\ge 3\\} = \\{3, 4, 5, \\dots\\}$ is a system of representatives.",
+     "rubric": [
+      "1p: each class has 2 elements ($2a = 5$ impossible)",
+      "3p: a correct system of representatives with justification"
+     ],
+     "refs": [
+      "c8 p2",
+      "s3 p7"
+     ]
+    },
+    {
+     "id": "3d",
+     "points": 4,
+     "q": "Is $\\sim$ an order relation on $\\mathbb{Z}$? Justify.",
+     "answer": "No: it is not antisymmetric. $0 \\sim 5$ and $5 \\sim 0$, but $0 \\neq 5$.",
+     "rubric": [
+      "1p: answer no",
+      "3p: a concrete failure of antisymmetry"
+     ],
+     "refs": [
+      "c9 p1",
+      "c7 p2"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "gcd, lcm and Bezout",
+   "points": 25,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 10,
+     "q": "Find $\\gcd(252, 198)$ with Euclid's algorithm and integers $u, v$ with $252u + 198v = \\gcd(252, 198)$.",
+     "answer": "$252 = 198 \\cdot 1 + 54$; $198 = 54 \\cdot 3 + 36$; $54 = 36 \\cdot 1 + 18$; $36 = 18 \\cdot 2 + 0$. So $\\gcd(252, 198) = 18$.\n$18 = 54 - 36 = 54 - (198 - 3 \\cdot 54) = 4 \\cdot 54 - 198 = 4(252 - 198) - 198 = 4 \\cdot 252 - 5 \\cdot 198$.\n$(u, v) = (4, -5)$. Check: $1008 - 990 = 18$.",
+     "rubric": [
+      "4p: Euclid's algorithm correct",
+      "2p: $\\gcd = 18$",
+      "4p: back-substitution giving $(4, -5)$ (or another correct pair)"
+     ],
+     "refs": [
+      "c11 p4",
+      "c11 p5",
+      "c11 p6",
+      "s5 p3",
+      "s5 p4"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 8,
+     "q": "Find all $(u, v) \\in \\mathbb{Z} \\times \\mathbb{Z}$ with $252u + 198v = 18$.",
+     "answer": "Subtract $252 \\cdot 4 + 198 \\cdot (-5) = 18$: $252(u - 4) = -198(v + 5)$. Divide by $18$: $14(u - 4) = -11(v + 5)$.\n$11 \\mid 14(u - 4)$ and $\\gcd(11, 14) = 1$, so $11 \\mid u - 4$: $u = 4 + 11k$, $k \\in \\mathbb{Z}$. Then $14 \\cdot 11k = -11(v + 5)$, so $v = -5 - 14k$.\nSolutions: $\\{(4 + 11k, -5 - 14k) \\mid k \\in \\mathbb{Z}\\}$ (and all of these work: $252 \\cdot 11k - 198 \\cdot 14k = 2772k - 2772k = 0$).",
+     "rubric": [
+      "2p: subtracting the particular solution",
+      "2p: dividing by the gcd ($14$ and $11$)",
+      "2p: $11 \\mid u - 4$ from coprimality",
+      "2p: final set $(4 + 11k, -5 - 14k)$"
+     ],
+     "refs": [
+      "s5 p3",
+      "s5 p4",
+      "c11 p7",
+      "c11 p10"
+     ]
+    },
+    {
+     "id": "4c",
+     "points": 7,
+     "q": "Write the prime factorizations of 252 and 198 and use them to compute $\\gcd(252, 198)$ and $\\text{lcm}(252, 198)$. Check $\\gcd \\cdot \\text{lcm} = 252 \\cdot 198$. Does $252u + 198v = 30$ have integer solutions?",
+     "answer": "$252 = 2^2 \\cdot 3^2 \\cdot 7$, $198 = 2 \\cdot 3^2 \\cdot 11$.\n$\\gcd = 2^{\\min(2,1)} \\cdot 3^2 \\cdot 7^0 \\cdot 11^0 = 18$; $\\text{lcm} = 2^2 \\cdot 3^2 \\cdot 7 \\cdot 11 = 2772$.\n$18 \\cdot 2772 = 49896 = 252 \\cdot 198$.\nNo: 18 divides $252u + 198v$ for all integers $u, v$, but $18 \\nmid 30$.",
+     "rubric": [
+      "2p: both factorizations",
+      "1p: gcd 18 from min exponents",
+      "2p: lcm 2772 from max exponents and the product check",
+      "2p: no solutions, because $18 \\nmid 30$"
+     ],
+     "refs": [
+      "c12 p9",
+      "c11 p11",
+      "c10 p4"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Congruences",
+   "points": 20,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 7,
+     "q": "Find the last two digits of $7^{2026}$.",
+     "answer": "The last two digits are the remainder mod 100. $7^2 = 49$, $7^4 = 2401 \\equiv 1 \\pmod{100}$.\n$2026 = 4 \\cdot 506 + 2$, so $7^{2026} = (7^4)^{506} \\cdot 7^2 \\equiv 49 \\pmod{100}$. The last two digits are 49.\n(Euler also works: $\\varphi(100) = 40$, $2026 = 50 \\cdot 40 + 26$, but the order 4 is quicker.)",
+     "rubric": [
+      "2p: reduce to computing mod 100",
+      "2p: $7^4 \\equiv 1 \\pmod{100}$ (or Euler with $\\varphi(100) = 40$)",
+      "3p: answer 49"
+     ],
+     "refs": [
+      "s6 p6",
+      "c13 p3"
+     ]
+    },
+    {
+     "id": "5b",
+     "points": 6,
+     "q": "Find the remainder of $3^{1000}$ when divided by 13.",
+     "answer": "$3^3 = 27 = 2 \\cdot 13 + 1 \\equiv 1 \\pmod{13}$. $1000 = 3 \\cdot 333 + 1$, so $3^{1000} = (3^3)^{333} \\cdot 3 \\equiv 3$.\n(With Fermat: $3^{12} \\equiv 1$, $1000 = 83 \\cdot 12 + 4$, $3^4 = 81 \\equiv 3$.) Remainder 3.",
+     "rubric": [
+      "3p: a correct reduction of the exponent",
+      "3p: remainder 3"
+     ],
+     "refs": [
+      "s6 p7",
+      "s6 p8",
+      "t2 p12"
+     ]
+    },
+    {
+     "id": "5c",
+     "points": 7,
+     "q": "Prove that $13 \\mid 4^{2n+1} + 3^{n+2}$ for every $n \\in \\mathbb{N}$.",
+     "answer": "$4^{2n+1} = 4 \\cdot 16^n$ and $16 \\equiv 3 \\pmod{13}$, so (congruence is compatible with products) $4^{2n+1} \\equiv 4 \\cdot 3^n$.\n$3^{n+2} = 9 \\cdot 3^n$. Adding: $4^{2n+1} + 3^{n+2} \\equiv 4 \\cdot 3^n + 9 \\cdot 3^n = 13 \\cdot 3^n \\equiv 0 \\pmod{13}$.",
+     "rubric": [
+      "3p: $4^{2n+1} \\equiv 4 \\cdot 3^n \\pmod{13}$",
+      "2p: $3^{n+2} = 9 \\cdot 3^n$",
+      "2p: sum $\\equiv 13 \\cdot 3^n \\equiv 0$"
+     ],
+     "refs": [
+      "c13 p3",
+      "c13 p4"
+     ]
+    }
+   ]
+  }
+ ]
+}

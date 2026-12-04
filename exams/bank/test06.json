@@ -1,0 +1,263 @@
+{
+ "id": "test06",
+ "title": "Practice test 6",
+ "kind": "practice",
+ "focus": "Final: Z_n is a field iff n prime iff domain (proof), gcd of polynomials by Euclid with u and v, Horner, multiplicity and Vieta, irreducibility over Q, R, C, Z_2, Z_3 (Eisenstein), a bijective rational function with image and preimage.",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "When is Z_n a field? (theory)",
+   "points": 15,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 5,
+     "q": "Let $A$ be a commutative ring. Define: a unit of $A$; $A$ is a field; $A$ is a domain. Give $U(\\mathbb{Z}_n)$ in terms of the gcd.",
+     "answer": "$a \\in A$ is a unit (invertible) if $\\exists b \\in A$ with $ab = 1$; $U(A)$ is the set of units.\n$A$ is a field if every nonzero element is invertible. $A$ is a domain if $ab = 0 \\Rightarrow a = 0$ or $b = 0$ (no nonzero zero divisors).\n$U(\\mathbb{Z}_n) = \\{\\hat{x} \\mid \\gcd(x, n) = 1\\}$, with $\\varphi(n)$ elements.",
+     "rubric": [
+      "1p: unit",
+      "1p: field",
+      "1p: domain",
+      "2p: $U(\\mathbb{Z}_n) = \\{\\hat{x} \\mid \\gcd(x, n) = 1\\}$"
+     ],
+     "refs": [
+      "c13 p7",
+      "c13 p8",
+      "c14 p2",
+      "s6 p5"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 10,
+     "q": "Let $n \\ge 2$. Prove that $\\mathbb{Z}_n$ is a domain $\\iff$ $n$ is prime $\\iff$ $\\mathbb{Z}_n$ is a field.",
+     "answer": "Field $\\iff$ prime: $\\mathbb{Z}_n$ is a field $\\iff U(\\mathbb{Z}_n) = \\mathbb{Z}_n \\setminus \\{\\hat{0}\\}$ ($\\hat{0}$ is never invertible) $\\iff \\varphi(n) = n - 1 \\iff$ every $1 \\le x \\le n - 1$ has $\\gcd(x, n) = 1 \\iff n$ has no divisor strictly between 1 and $n$ $\\iff n$ prime.\nPrime $\\Rightarrow$ domain: $\\hat{a}\\hat{b} = \\hat{0} \\iff n \\mid ab$; if $n$ is prime then $n \\mid a$ or $n \\mid b$ (a prime dividing a product divides a factor), i.e. $\\hat{a} = \\hat{0}$ or $\\hat{b} = \\hat{0}$.\nDomain $\\Rightarrow$ prime: if $n$ is not prime, $n = ab$ with $1 < a, b < n$; then $\\hat{a}, \\hat{b} \\neq \\hat{0}$ but $\\hat{a}\\hat{b} = \\hat{n} = \\hat{0}$, so $\\mathbb{Z}_n$ is not a domain.",
+     "rubric": [
+      "4p: field $\\iff$ prime via $\\varphi(n) = n - 1$",
+      "3p: prime $\\Rightarrow$ domain using $p \\mid ab \\Rightarrow p \\mid a$ or $p \\mid b$",
+      "3p: not prime $\\Rightarrow$ zero divisors"
+     ],
+     "refs": [
+      "s6 p5",
+      "s6 p6",
+      "c12 p4",
+      "c13 p8"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "gcd of polynomials",
+   "points": 20,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 12,
+     "q": "Let $f = X^4 + X^3 - X - 1$ and $g = X^3 + X^2 + X + 1$ in $\\mathbb{Q}[X]$. Find $\\gcd(f, g)$ (monic) with Euclid's algorithm.",
+     "answer": "Divide $f$ by $g$: $f = X \\cdot g + r_1$, $r_1 = -X^2 - 2X - 1$ (since $Xg = X^4 + X^3 + X^2 + X$).\nDivide $g$ by $r_1$: $g = (1 - X) \\cdot r_1 + r_2$, $r_2 = 2X + 2$ (since $(1 - X)(-X^2 - 2X - 1) = X^3 + X^2 - X - 1$).\nDivide $r_1$ by $r_2$: $r_1 = \\left(-\\frac{1}{2}X - \\frac{1}{2}\\right)(2X + 2) + 0$.\nThe last nonzero remainder is $2X + 2$; the monic gcd is $\\gcd(f, g) = X + 1$.",
+     "rubric": [
+      "3p: first division (quotient $X$, remainder $-X^2 - 2X - 1$)",
+      "3p: second division (remainder $2X + 2$)",
+      "3p: third division with remainder 0",
+      "3p: monic gcd $X + 1$"
+     ],
+     "refs": [
+      "c16 p4",
+      "c16 p5",
+      "s8 p4",
+      "s8 p5",
+      "c16 p3"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 8,
+     "q": "Find $u, v \\in \\mathbb{Q}[X]$ with $u f + v g = X + 1$. Then factor $f$ and $g$ into irreducibles in $\\mathbb{Q}[X]$ and check the gcd.",
+     "answer": "$2X + 2 = g - (1 - X) r_1 = g - (1 - X)(f - Xg) = (X - 1) f + (1 + X - X^2) g$.\nDivide by 2: $u = \\frac{X - 1}{2}$, $v = \\frac{-X^2 + X + 1}{2}$.\n$f = (X + 1)(X^3 - 1) = (X + 1)(X - 1)(X^2 + X + 1)$; $g = X^2(X + 1) + (X + 1) = (X + 1)(X^2 + 1)$. $X^2 + X + 1$ and $X^2 + 1$ have no rational (even no real) roots, so they are irreducible in $\\mathbb{Q}[X]$ (degree 2).\nThe only common irreducible factor is $X + 1$, confirming $\\gcd(f, g) = X + 1$.",
+     "rubric": [
+      "4p: back-substitution, $u = \\frac{X - 1}{2}$, $v = \\frac{-X^2 + X + 1}{2}$",
+      "3p: factorizations of $f$ and $g$ with irreducibility of the quadratics",
+      "1p: gcd confirmed"
+     ],
+     "refs": [
+      "c16 p3",
+      "c16 p9",
+      "s8 p6"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Roots and multiplicities",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 10,
+     "q": "Let $h = X^4 - 2X^3 - 3X^2 + 8X - 4 \\in \\mathbb{R}[X]$. Using Horner's scheme, show that 1 is a root and find its order; write $h$ as a product of degree-1 polynomials.",
+     "answer": "Horner with 1 on the coefficients $1, -2, -3, 8, -4$: $1, -1, -4, 4, 0$. So $h = (X - 1)(X^3 - X^2 - 4X + 4)$.\nHorner with 1 again on $1, -1, -4, 4$: $1, 0, -4, 0$. So $h = (X - 1)^2 (X^2 - 4)$.\n$X^2 - 4 = (X - 2)(X + 2)$ does not vanish at 1, so 1 is a root of order 2 (double root).\n$h = (X - 1)^2 (X - 2)(X + 2)$.",
+     "rubric": [
+      "3p: first Horner step",
+      "3p: second Horner step",
+      "2p: order 2 justified ($q(1) = -3 \\neq 0$)",
+      "2p: factorization"
+     ],
+     "refs": [
+      "s7 p5",
+      "c15 p11",
+      "c15 p13"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 5,
+     "q": "Check the order of the root 1 with the derivative test (state the test).",
+     "answer": "Test ($\\text{char} K = 0$): $a$ is a root of order $l$ iff $f(a) = f'(a) = \\dots = f^{(l-1)}(a) = 0$ and $f^{(l)}(a) \\neq 0$.\n$h' = 4X^3 - 6X^2 - 6X + 8$, $h'(1) = 0$; $h'' = 12X^2 - 12X - 6$, $h''(1) = -6 \\neq 0$. With $h(1) = 0$: order 2.",
+     "rubric": [
+      "2p: statement of the test",
+      "3p: $h(1) = h'(1) = 0$, $h''(1) = -6 \\neq 0$"
+     ],
+     "refs": [
+      "c15 p12"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 5,
+     "q": "Check Vieta's relations for $h$: the sum and the product of its four roots (with multiplicity).",
+     "answer": "Roots $1, 1, 2, -2$. Sum $= 2 = -\\frac{a_3}{a_4} = -\\frac{-2}{1}$. Product $= 1 \\cdot 1 \\cdot 2 \\cdot (-2) = -4 = (-1)^4 \\frac{a_0}{a_4} = -4$.\n(Sum of products of pairs: $1 + 2 - 2 + 2 - 2 - 4 = -3 = \\frac{a_2}{a_4}$.)",
+     "rubric": [
+      "2p: sum $2$ matches $-a_3/a_4$",
+      "3p: product $-4$ matches $(-1)^4 a_0/a_4$"
+     ],
+     "refs": [
+      "c15 p14"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Irreducibility over Q, R, C and Z_p",
+   "points": 25,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 6,
+     "q": "Show that $X^4 + 4$ has no rational root but is reducible in $\\mathbb{Q}[X]$.",
+     "answer": "For real $x$, $x^4 + 4 \\ge 4 > 0$: no real (so no rational) root.\n$X^4 + 4 = (X^2 + 2)^2 - 4X^2 = (X^2 - 2X + 2)(X^2 + 2X + 2)$, a product of two nonconstant polynomials in $\\mathbb{Q}[X]$: reducible.\n(The rule: no roots implies irreducible, only works in degree 2 and 3.)",
+     "rubric": [
+      "2p: no rational root",
+      "4p: explicit factorization"
+     ],
+     "refs": [
+      "c16 p9",
+      "c16 p10"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 6,
+     "q": "Prove that $2X^5 - 6X^3 + 9X^2 - 15$ is irreducible in $\\mathbb{Q}[X]$. State the criterion used.",
+     "answer": "Eisenstein: if $p$ is prime, $f = a_n X^n + \\dots + a_0 \\in \\mathbb{Z}[X]$, $p \\nmid a_n$, $p \\mid a_i$ for all $i < n$ and $p^2 \\nmid a_0$, then $f$ is irreducible in $\\mathbb{Q}[X]$.\nWith $p = 3$: $3 \\nmid 2$; $3$ divides $0, -6, 9, 0, -15$; $9 \\nmid -15$. So the polynomial is irreducible in $\\mathbb{Q}[X]$.",
+     "rubric": [
+      "3p: statement of Eisenstein's criterion",
+      "3p: verification with $p = 3$"
+     ],
+     "refs": [
+      "c16 p13",
+      "c16 p14"
+     ]
+    },
+    {
+     "id": "4c",
+     "points": 7,
+     "q": "Is $X^3 + X + \\hat{1}$ irreducible in $\\mathbb{Z}_2[X]$? In $\\mathbb{Z}_3[X]$? If it is reducible, factor it into irreducibles.",
+     "answer": "Degree 3: irreducible $\\iff$ no root in the field.\n$\\mathbb{Z}_2$: $f(\\hat{0}) = \\hat{1}$, $f(\\hat{1}) = \\hat{3} = \\hat{1}$: no roots, so irreducible.\n$\\mathbb{Z}_3$: $f(\\hat{1}) = \\hat{3} = \\hat{0}$, so $X - \\hat{1} = X + \\hat{2}$ divides $f$: $X^3 + X + \\hat{1} = (X + \\hat{2})(X^2 + X + \\hat{2})$. The quadratic has no roots in $\\mathbb{Z}_3$ (values $\\hat{2}, \\hat{1}, \\hat{2}$ at $\\hat{0}, \\hat{1}, \\hat{2}$), so it is irreducible.",
+     "rubric": [
+      "1p: degree 3 criterion",
+      "2p: irreducible over $\\mathbb{Z}_2$",
+      "4p: reducible over $\\mathbb{Z}_3$ with the factorization $(X + \\hat{2})(X^2 + X + \\hat{2})$"
+     ],
+     "refs": [
+      "c16 p9",
+      "c16 p14",
+      "c16 p15"
+     ]
+    },
+    {
+     "id": "4d",
+     "points": 6,
+     "q": "Factor $X^4 - 4$ into irreducible polynomials in $\\mathbb{Q}[X]$, $\\mathbb{R}[X]$ and $\\mathbb{C}[X]$.",
+     "answer": "$\\mathbb{Q}[X]$: $(X^2 - 2)(X^2 + 2)$; both irreducible (degree 2, roots $\\pm\\sqrt{2}$, $\\pm i\\sqrt{2}$ not rational).\n$\\mathbb{R}[X]$: $(X - \\sqrt{2})(X + \\sqrt{2})(X^2 + 2)$; $X^2 + 2$ has $\\Delta = -8 < 0$.\n$\\mathbb{C}[X]$: $(X - \\sqrt{2})(X + \\sqrt{2})(X - i\\sqrt{2})(X + i\\sqrt{2})$ (only degree 1 is irreducible over $\\mathbb{C}$).",
+     "rubric": [
+      "2p: over $\\mathbb{Q}$",
+      "2p: over $\\mathbb{R}$",
+      "2p: over $\\mathbb{C}$"
+     ],
+     "refs": [
+      "c16 p10",
+      "c16 p11",
+      "c16 p9"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "A bijection and its inverse",
+   "points": 20,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 8,
+     "q": "Let $f : \\mathbb{R} \\setminus \\{1\\} \\to \\mathbb{R} \\setminus \\{2\\}$, $f(x) = \\frac{2x + 1}{x - 1}$. Prove that $f$ is well defined and bijective, and find $f^{-1}$.",
+     "answer": "Well defined: $\\frac{2x + 1}{x - 1} = 2 \\iff 2x + 1 = 2x - 2$, impossible, so $f(x) \\neq 2$.\nLet $y \\neq 2$. $\\frac{2x + 1}{x - 1} = y \\iff 2x + 1 = yx - y \\iff x(y - 2) = -(y + 1)$ (note $x = 1$ would give $3 = 0$) $\\iff x = \\frac{y + 1}{2 - y}$ (we can divide since $y \\neq 2$).\nSo every $y \\neq 2$ has exactly one preimage, $x = \\frac{y + 1}{2 - y} \\neq 1$: $f$ is bijective and $f^{-1}(y) = \\frac{y + 1}{2 - y}$.",
+     "rubric": [
+      "2p: $f(x) \\neq 2$",
+      "4p: solving $f(x) = y$ uniquely (injective and surjective)",
+      "2p: $f^{-1}(y) = \\frac{y + 1}{2 - y}$"
+     ],
+     "refs": [
+      "c3 p1",
+      "c3 p2",
+      "s3 p3"
+     ]
+    },
+    {
+     "id": "5b",
+     "points": 6,
+     "q": "Find $f((1, 4])$.",
+     "answer": "$f(x) = 2 + \\frac{3}{x - 1}$ is decreasing on $(1, \\infty)$, $f(4) = \\frac{9}{3} = 3$ and $f(x) \\to +\\infty$ as $x \\to 1^+$. So $f((1, 4]) = [3, \\infty)$.",
+     "rubric": [
+      "3p: $f(x) = 2 + \\frac{3}{x - 1}$ decreasing on $(1, \\infty)$",
+      "3p: $[3, \\infty)$"
+     ],
+     "refs": [
+      "c4 p1",
+      "s3 p4"
+     ]
+    },
+    {
+     "id": "5c",
+     "points": 6,
+     "q": "Find $f^{-1}([0, 1])$.",
+     "answer": "$f(x) \\ge 0 \\iff \\frac{2x + 1}{x - 1} \\ge 0 \\iff x \\le -\\frac{1}{2}$ or $x > 1$.\n$f(x) \\le 1 \\iff \\frac{2x + 1}{x - 1} - 1 = \\frac{x + 2}{x - 1} \\le 0 \\iff -2 \\le x < 1$.\nIntersection: $f^{-1}([0, 1]) = [-2, -\\frac{1}{2}]$. (Check: $f(-2) = 1$, $f(-\\frac{1}{2}) = 0$.)",
+     "rubric": [
+      "2p: $f(x) \\ge 0$",
+      "2p: $f(x) \\le 1$",
+      "2p: $[-2, -\\frac{1}{2}]$"
+     ],
+     "refs": [
+      "c4 p1",
+      "s2 p7"
+     ]
+    }
+   ]
+  }
+ ]
+}

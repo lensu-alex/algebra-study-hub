@@ -1,0 +1,280 @@
+{
+ "id": "test01",
+ "title": "Practice test 1",
+ "kind": "practice",
+ "focus": "Midterm in the style of the t2 test models: Diophantine equation 157u + 68v = 1, piecewise function (injective/surjective, image, preimage), equivalence relation x ~ y iff f(x) = f(y), Fermat and Euler powers, image of an intersection.",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "A linear Diophantine equation",
+   "points": 20,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 12,
+     "q": "Using Euclid's algorithm, find $\\gcd(157, 68)$. Then, by back-substitution, find one pair $(u_0, v_0) \\in \\mathbb{Z} \\times \\mathbb{Z}$ with $157u_0 + 68v_0 = 1$.",
+     "answer": "Euclid's algorithm (divide, then divide the divisor by the remainder):\n$157 = 68 \\cdot 2 + 21$\n$68 = 21 \\cdot 3 + 5$\n$21 = 5 \\cdot 4 + 1$\n$5 = 1 \\cdot 5 + 0$\nThe last nonzero remainder is 1, so $\\gcd(157, 68) = 1$.\nBack-substitution (start from the line with remainder 1 and replace the remainders 5, then 21):\n$1 = 21 - 4 \\cdot 5 = 21 - 4(68 - 3 \\cdot 21) = 13 \\cdot 21 - 4 \\cdot 68 = 13(157 - 2 \\cdot 68) - 4 \\cdot 68 = 13 \\cdot 157 - 30 \\cdot 68$.\nSo $(u_0, v_0) = (13, -30)$. Check: $157 \\cdot 13 = 2041$, $68 \\cdot 30 = 2040$, difference 1.",
+     "rubric": [
+      "4p: the divisions of Euclid's algorithm written correctly (quotients 2, 3, 4, 5)",
+      "2p: $\\gcd(157, 68) = 1$ (last nonzero remainder)",
+      "4p: correct back-substitution steps",
+      "2p: $(u_0, v_0) = (13, -30)$ (or another correct pair, checked)"
+     ],
+     "refs": [
+      "t2 p1",
+      "t2 p2",
+      "c11 p4",
+      "c11 p6",
+      "s5 p1"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 8,
+     "q": "Find all pairs $(u, v) \\in \\mathbb{Z} \\times \\mathbb{Z}$ with $157u + 68v = 1$. Justify why your list contains all of them.",
+     "answer": "Subtract $157 \\cdot 13 + 68 \\cdot (-30) = 1$ from $157u + 68v = 1$: $157(u - 13) + 68(v + 30) = 0$, so $157(u - 13) = -68(v + 30)$.\nThen $68 \\mid 157(u - 13)$ and $\\gcd(68, 157) = 1$, so $68 \\mid u - 13$ (if $a \\mid bc$ and $\\gcd(a,b) = 1$ then $a \\mid c$). Write $u - 13 = 68k$, $k \\in \\mathbb{Z}$.\nSubstituting: $157 \\cdot 68k = -68(v + 30)$, so $v + 30 = -157k$.\n$$\\{(u, v) \\in \\mathbb{Z} \\times \\mathbb{Z} \\mid 157u + 68v = 1\\} = \\{(13 + 68k,\\ -30 - 157k) \\mid k \\in \\mathbb{Z}\\}$$\nConversely every such pair works: $157(13 + 68k) + 68(-30 - 157k) = 1 + 157 \\cdot 68k - 68 \\cdot 157k = 1$.",
+     "rubric": [
+      "3p: subtracting the particular solution to get $157(u - 13) = -68(v + 30)$",
+      "2p: using $\\gcd(157, 68) = 1$ to get $68 \\mid u - 13$",
+      "3p: final set $\\{(13 + 68k, -30 - 157k) \\mid k \\in \\mathbb{Z}\\}$ (equivalent forms accepted)"
+     ],
+     "refs": [
+      "t2 p2",
+      "t2 p3",
+      "s5 p2",
+      "c11 p10"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "A piecewise function",
+   "points": 25,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 8,
+     "q": "Let $f : \\mathbb{R} \\to \\mathbb{R}$, $f(x) = x^2 - 6x + 8$ if $x > 2$ and $f(x) = -2x + 4$ if $x \\le 2$. Is $f$ injective? Is $f$ surjective? Justify, and give $\\operatorname{Im} f$.",
+     "answer": "For $x > 2$: $f(x) = (x - 3)^2 - 1$, a parabola with vertex $V(3, -1)$; it decreases on $(2, 3]$ from $f(2^+) = 0$ to $-1$, then increases to $+\\infty$. So $f((2, \\infty)) = [-1, \\infty)$.\nFor $x \\le 2$: $f(x) = -2x + 4$ is decreasing, $f(2) = 0$ and $f(x) \\to +\\infty$ as $x \\to -\\infty$. So $f((-\\infty, 2]) = [0, \\infty)$.\nNot injective: $f(2) = -4 + 4 = 0$ and $f(4) = 16 - 24 + 8 = 0$, with $2 \\neq 4$.\n$\\operatorname{Im} f = [0, \\infty) \\cup [-1, \\infty) = [-1, \\infty) \\neq \\mathbb{R}$, so $f$ is not surjective (e.g. $y = -2$ has no preimage).",
+     "rubric": [
+      "2p: correct study of the two pieces (vertex $(3, -1)$, monotonicity)",
+      "2p: not injective, with an explicit pair such as $f(2) = f(4) = 0$",
+      "2p: $\\operatorname{Im} f = [-1, \\infty)$",
+      "2p: not surjective, with a value that is not attained"
+     ],
+     "refs": [
+      "t2 p3",
+      "t2 p4",
+      "s2 p5",
+      "s2 p6",
+      "c3 p1"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 8,
+     "q": "For the same $f$, find $f((0, 5))$.",
+     "answer": "Split the interval at 2: $(0, 5) = (0, 2] \\cup (2, 5)$ and use $f(U_1 \\cup U_2) = f(U_1) \\cup f(U_2)$.\nOn $(0, 2]$: $f(x) = -2x + 4$ is decreasing, $f(0) = 4$ (not attained, 0 excluded), $f(2) = 0$: $f((0, 2]) = [0, 4)$.\nOn $(2, 5)$: $f(x) = (x - 3)^2 - 1$ goes from $0$ (not attained) down to $f(3) = -1$, then up to $f(5) = 3$ (not attained): $f((2, 5)) = [-1, 3)$.\nSo $f((0, 5)) = [0, 4) \\cup [-1, 3) = [-1, 4)$.",
+     "rubric": [
+      "2p: splitting the interval at $x = 2$",
+      "2p: $f((0, 2]) = [0, 4)$",
+      "2p: $f((2, 5)) = [-1, 3)$ (the minimum $-1$ at $x = 3$ included)",
+      "2p: $f((0, 5)) = [-1, 4)$"
+     ],
+     "refs": [
+      "t2 p5",
+      "s2 p6",
+      "c4 p1",
+      "c4 p3"
+     ]
+    },
+    {
+     "id": "2c",
+     "points": 9,
+     "q": "For the same $f$, find $f^{-1}((0, 3))$.",
+     "answer": "$f^{-1}((0, 3)) = \\{x \\in \\mathbb{R} \\mid 0 < f(x) < 3\\}$; solve on each piece.\n$x \\le 2$: $0 < -2x + 4 < 3 \\iff \\frac{1}{2} < x < 2$; all these satisfy $x \\le 2$: we get $(\\frac{1}{2}, 2)$.\n$x > 2$: $x^2 - 6x + 8 > 0 \\iff (x - 2)(x - 4) > 0 \\iff x < 2$ or $x > 4$, so with $x > 2$: $x > 4$. And $x^2 - 6x + 8 < 3 \\iff x^2 - 6x + 5 < 0 \\iff (x - 1)(x - 5) < 0 \\iff 1 < x < 5$. Together: $(4, 5)$.\n$$f^{-1}((0, 3)) = \\left(\\tfrac{1}{2}, 2\\right) \\cup (4, 5)$$",
+     "rubric": [
+      "3p: the part on $x \\le 2$: $(\\frac{1}{2}, 2)$",
+      "4p: the part on $x > 2$: $(4, 5)$ (both inequalities solved and intersected with $x > 2$)",
+      "2p: final answer $(\\frac{1}{2}, 2) \\cup (4, 5)$"
+     ],
+     "refs": [
+      "t2 p5",
+      "t2 p6",
+      "s2 p6",
+      "c4 p1"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "An equivalence relation given by a function",
+   "points": 25,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 6,
+     "q": "On $\\mathbb{R}$ define $x \\sim y \\iff (x^2 - 6x + 11)^2 = (y^2 - 6y + 11)^2$. Prove that $\\sim$ is an equivalence relation on $\\mathbb{R}$.",
+     "answer": "Let $f : \\mathbb{R} \\to \\mathbb{R}$, $f(x) = (x^2 - 6x + 11)^2$. Then $x \\sim y \\iff f(x) = f(y)$, i.e. $\\sim$ is the relation $\\sim_f$.\nR: $f(x) = f(x)$, so $x \\sim x$ for every $x$.\nS: if $x \\sim y$ then $f(x) = f(y)$, so $f(y) = f(x)$, i.e. $y \\sim x$.\nT: if $x \\sim y$ and $y \\sim z$ then $f(x) = f(y) = f(z)$, so $x \\sim z$.\nReflexive, symmetric and transitive: $\\sim$ is an equivalence relation.",
+     "rubric": [
+      "1p: writing $\\sim$ as $f(x) = f(y)$",
+      "1.5p: reflexivity",
+      "1.5p: symmetry",
+      "2p: transitivity"
+     ],
+     "refs": [
+      "t2 p9",
+      "c8 p1",
+      "c8 p10"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 7,
+     "q": "Find the equivalence classes $\\hat{1}$ and $\\hat{3}$, and in general $\\hat{a}$ for $a \\in \\mathbb{R}$.",
+     "answer": "$x^2 - 6x + 11 = (x - 3)^2 + 2 \\ge 2 > 0$, so both bases are positive and $x \\sim y \\iff x^2 - 6x + 11 = y^2 - 6y + 11 \\iff x^2 - y^2 - 6(x - y) = 0 \\iff (x - y)(x + y - 6) = 0 \\iff y = x$ or $y = 6 - x$.\nSo $\\hat{a} = \\{a, 6 - a\\}$.\n$\\hat{1} = \\{1, 5\\}$ (check: $1 - 6 + 11 = 6 = 25 - 30 + 11$).\n$\\hat{3} = \\{3\\}$ (here $6 - 3 = 3$: the only one-element class).",
+     "rubric": [
+      "2p: reducing to $x^2 - 6x + 11 = y^2 - 6y + 11$ (positive bases)",
+      "2p: factoring to $(x - y)(x + y - 6) = 0$",
+      "1p: $\\hat{1} = \\{1, 5\\}$",
+      "1p: $\\hat{3} = \\{3\\}$",
+      "1p: $\\hat{a} = \\{a, 6 - a\\}$"
+     ],
+     "refs": [
+      "t2 p8",
+      "t2 p9",
+      "c8 p11"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 5,
+     "q": "Give a system of representatives for $\\sim$. Justify.",
+     "answer": "Each class $\\{a, 6 - a\\}$ has exactly one element $\\ge 3$: if $a \\ge 3$ then $6 - a \\le 3$, with equality only when $a = 3$ (and then the class is $\\{3\\}$).\nSo $S = [3, \\infty)$ is a system of representatives: it contains exactly one element of each class. ($(-\\infty, 3]$ also works.)",
+     "rubric": [
+      "2p: correct set, e.g. $[3, \\infty)$",
+      "3p: justification that it meets every class exactly once"
+     ],
+     "refs": [
+      "t2 p8",
+      "t2 p9",
+      "c8 p2"
+     ]
+    },
+    {
+     "id": "3d",
+     "points": 7,
+     "q": "Find $\\operatorname{Im} f$ for $f(x) = (x^2 - 6x + 11)^2$ and give a bijection between the quotient set $\\mathbb{R}/\\sim$ and $\\operatorname{Im} f$. Explain why your map is well defined and bijective.",
+     "answer": "$x^2 - 6x + 11 = (x - 3)^2 + 2$ takes exactly the values $[2, \\infty)$, so $f$ takes exactly the values $[4, \\infty)$: $\\operatorname{Im} f = [4, \\infty)$.\nDefine $F : \\mathbb{R}/\\sim\\ \\to [4, \\infty)$, $F(\\hat{x}) = f(x)$.\nWell defined: if $\\hat{x} = \\hat{y}$ then $x \\sim y$, i.e. $f(x) = f(y)$, so the value does not depend on the representative.\nInjective: $F(\\hat{x}) = F(\\hat{y}) \\Rightarrow f(x) = f(y) \\Rightarrow x \\sim y \\Rightarrow \\hat{x} = \\hat{y}$.\nSurjective: every $y \\in [4, \\infty)$ is $f(x)$ for some $x$, so $y = F(\\hat{x})$.\nThis is the bijection $A/\\sim_f \\to \\operatorname{Im} f$, $\\hat{a} \\mapsto f(a)$ from the course (universal property of the quotient).",
+     "rubric": [
+      "2p: $\\operatorname{Im} f = [4, \\infty)$",
+      "1p: the map $F(\\hat{x}) = f(x)$",
+      "2p: well defined",
+      "2p: injective and surjective"
+     ],
+     "refs": [
+      "t2 p10",
+      "c8 p11",
+      "c8 p15"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Large powers modulo n",
+   "points": 15,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 7,
+     "q": "Find the remainder of $23^{402}$ when divided by 31.",
+     "answer": "31 is prime and $31 \\nmid 23$, so by Fermat's little theorem $23^{30} \\equiv 1 \\pmod{31}$.\n$402 = 13 \\cdot 30 + 12$, so $23^{402} = (23^{30})^{13} \\cdot 23^{12} \\equiv 23^{12} \\pmod{31}$.\n$23^2 = 529 = 17 \\cdot 31 + 2 \\equiv 2$, so $23^{12} = (23^2)^6 \\equiv 2^6 = 64 = 2 \\cdot 31 + 2 \\equiv 2 \\pmod{31}$.\nRemainder: 2.",
+     "rubric": [
+      "2p: Fermat applied correctly ($23^{30} \\equiv 1$)",
+      "2p: reduction of the exponent ($402 = 13 \\cdot 30 + 12$)",
+      "3p: correct computation, remainder 2"
+     ],
+     "refs": [
+      "t2 p11",
+      "t2 p12",
+      "t2 p13",
+      "s6 p8"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 8,
+     "q": "Find the remainder of $47^{250}$ when divided by 36.",
+     "answer": "36 is not prime, so use Euler: $36 = 2^2 \\cdot 3^2$, $\\varphi(36) = 36(1 - \\frac{1}{2})(1 - \\frac{1}{3}) = 12$; $\\gcd(47, 36) = 1$, so $47^{12} \\equiv 1 \\pmod{36}$.\n$250 = 20 \\cdot 12 + 10$, so $47^{250} \\equiv 47^{10} \\pmod{36}$, and $47 \\equiv 11$.\n$11^2 = 121 \\equiv 13$, $11^4 \\equiv 13^2 = 169 \\equiv 25$, $11^8 \\equiv 25^2 = 625 \\equiv 13$, $11^{10} = 11^8 \\cdot 11^2 \\equiv 13 \\cdot 13 = 169 \\equiv 25 \\pmod{36}$.\nRemainder: 25.",
+     "rubric": [
+      "2p: $\\varphi(36) = 12$ and $\\gcd(47, 36) = 1$",
+      "2p: Euler's theorem and $250 = 20 \\cdot 12 + 10$",
+      "1p: $47 \\equiv 11 \\pmod{36}$",
+      "3p: correct powers, remainder 25"
+     ],
+     "refs": [
+      "t2 p13",
+      "t2 p14",
+      "c13 p7",
+      "s5 p8"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Image of an intersection (theory)",
+   "points": 15,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 4,
+     "q": "Let $f : A \\to B$ be a map. Define the image $f(U)$ of a subset $U \\subseteq A$ and the preimage $f^{-1}(V)$ of a subset $V \\subseteq B$.",
+     "answer": "$f(U) = \\{f(x) \\mid x \\in U\\} \\subseteq B$.\n$f^{-1}(V) = \\{x \\in A \\mid f(x) \\in V\\} \\subseteq A$. The preimage always exists, even if $f$ is not bijective.",
+     "rubric": [
+      "2p: definition of $f(U)$",
+      "2p: definition of $f^{-1}(V)$"
+     ],
+     "refs": [
+      "c4 p1"
+     ]
+    },
+    {
+     "id": "5b",
+     "points": 6,
+     "q": "Let $f : A \\to B$ and $A_1, A_2 \\subseteq A$. Prove that $f(A_1 \\cap A_2) \\subseteq f(A_1) \\cap f(A_2)$.",
+     "answer": "Let $y \\in f(A_1 \\cap A_2)$. Then $y = f(x)$ for some $x \\in A_1 \\cap A_2$, so $x \\in A_1$ and $x \\in A_2$.\nFrom $x \\in A_1$: $y = f(x) \\in f(A_1)$; from $x \\in A_2$: $y = f(x) \\in f(A_2)$.\nSo $y \\in f(A_1) \\cap f(A_2)$. Since $y$ was arbitrary, $f(A_1 \\cap A_2) \\subseteq f(A_1) \\cap f(A_2)$.",
+     "rubric": [
+      "2p: takes an arbitrary $y \\in f(A_1 \\cap A_2)$ and writes $y = f(x)$, $x \\in A_1 \\cap A_2$",
+      "3p: deduces $y \\in f(A_1)$ and $y \\in f(A_2)$",
+      "1p: conclusion"
+     ],
+     "refs": [
+      "s2 p8",
+      "c4 p3",
+      "t2 p15"
+     ]
+    },
+    {
+     "id": "5c",
+     "points": 5,
+     "q": "Give an example where the inclusion in 5b is strict. What property of $f$ guarantees equality for all $A_1, A_2$?",
+     "answer": "Take $f : \\mathbb{R} \\to \\mathbb{R}$, $f(x) = x^2$, $A_1 = \\{-1\\}$, $A_2 = \\{1\\}$. Then $A_1 \\cap A_2 = \\emptyset$, so $f(A_1 \\cap A_2) = \\emptyset$, while $f(A_1) \\cap f(A_2) = \\{1\\} \\cap \\{1\\} = \\{1\\}$.\nEquality holds for all $A_1, A_2 \\subseteq A$ if and only if $f$ is injective.",
+     "rubric": [
+      "3p: a correct counterexample (with both sides computed)",
+      "2p: $f$ injective"
+     ],
+     "refs": [
+      "c4 p3",
+      "c4 p4"
+     ]
+    }
+   ]
+  }
+ ]
+}

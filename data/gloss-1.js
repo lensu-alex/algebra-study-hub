@@ -1,0 +1,58 @@
+// Glossary for courses 1-6 (writer 1): [term|alternatives, full name or reading, plain meaning, kind, regex]
+window.HUB_GLOSS = (window.HUB_GLOSS || []).concat([
+  // ---- course 1: sets ----
+  ["set", "a collection of objects", "A collection of objects (its elements), described by listing them or by a property only they have.", "n"],
+  ["element|belongs to", "$x \\in A$, read \"x belongs to A\"", "An object that is in the set; $x \\notin A$ means it is not.", "n"],
+  ["empty set", "$\\emptyset$", "The only set with no elements. Note $\\{\\emptyset\\}$ is not empty: it has one element.", "n"],
+  ["subset|included|inclusion", "$A \\subseteq B$, \"A is included in B\"", "Every element of A is also an element of B.", "n"],
+  ["strict subset|proper subset", "$A \\subset B$ or $A \\subsetneq B$", "In this course: $A \\subseteq B$ and $A \\neq B$.", "n"],
+  ["double inclusion", "$A \\subseteq B$ and $B \\subseteq A$", "The standard way to prove two sets are equal.", "n"],
+  ["natural numbers", "$\\mathbb{N} = \\{0, 1, 2, \\dots\\}$", "In this course 0 is a natural number; some books write $\\mathbb{N}_0$ for the version with 0.", "n"],
+  ["quaternions", "$\\mathbb{H}$", "A number system extending the complex numbers, with 4 real coordinates; multiplication is not commutative.", "n"],
+  ["union", "$A \\cup B$", "Elements in A or in B (or both).", "n"],
+  ["intersection", "$A \\cap B$", "Elements in both A and B.", "n"],
+  ["difference", "$A \\setminus B$", "Elements of A that are not in B.", "n"],
+  ["symmetric difference", "$A \\triangle B$", "Elements in exactly one of A, B: $(A \\setminus B) \\cup (B \\setminus A)$.", "n"],
+  ["complement", "$C_U A = U \\setminus A$", "Everything in the universe U that is not in A.", "n"],
+  ["De Morgan laws|De Morgan", "laws of complements", "$C_U(A \\cup B) = C_U A \\cap C_U B$ and $C_U(A \\cap B) = C_U A \\cup C_U B$.", "n"],
+  ["Venn diagram", "picture of sets as overlapping circles", "Shows how sets overlap; useful to guess identities, not to prove them.", "n"],
+  ["ordered pair", "$(a, b)$", "A pair where order matters: $(a, b) = (c, d)$ iff $a = c$ and $b = d$.", "n"],
+  ["Cartesian product|cartesian product", "$A \\times B$", "The set of all ordered pairs $(a, b)$ with $a \\in A$, $b \\in B$.", "n"],
+  ["power set", "$\\mathcal{P}(A)$ or $2^A$", "The set of all subsets of A; it has $2^n$ elements when A has n.", "n"],
+  ["cardinal|cardinality|card", "$|A|$, $\\#A$, $\\operatorname{card} A$", "The number of elements of a (finite) set.", "n"],
+  ["for all", "$\\forall$", "Universal quantifier: the statement holds for every element.", "n", "\\\\forall|for all"],
+  ["there exists", "$\\exists$ (and $\\exists!$ \"there exists a unique\")", "Existential quantifier: at least one element (exactly one, with !) has the property.", "n", "\\\\exists|there exists"],
+  ["iff", "if and only if, $\\iff$", "Both implications hold: each statement implies the other.", "n"],
+  // ---- course 2: functions ----
+  ["function|map", "$f: A \\to B$", "Domain A, codomain B and a rule giving each $x \\in A$ exactly one $f(x) \\in B$.", "n"],
+  ["domain", "the set A in $f: A \\to B$", "The set of inputs.", "n"],
+  ["codomain", "the set B in $f: A \\to B$", "The set where outputs are allowed to land; not every element must be reached.", "n"],
+  ["image|range|Im f", "$\\operatorname{Im} f = \\{f(x) \\mid x \\in A\\}$", "The outputs actually reached; a subset of the codomain.", "n"],
+  ["composition", "$g \\circ f$, read \"g after f\"", "$(g \\circ f)(x) = g(f(x))$: apply f first, then g.", "n"],
+  ["identity map|identity function", "$1_A$ or $\\mathrm{id}_A$", "The map $A \\to A$, $x \\mapsto x$.", "n"],
+  ["characteristic function", "$\\varphi_A: E \\to \\{0, 1\\}$", "1 on the elements of A, 0 outside A; turns set operations into arithmetic.", "n"],
+  ["w.r.t.", "with respect to", "Relative to a fixed reference set or object."],
+  // ---- course 3: injective, surjective, bijective ----
+  ["injective|one-to-one|injection", "one-to-one map", "Different inputs give different outputs: $f(x_1) = f(x_2) \\Rightarrow x_1 = x_2$.", "n"],
+  ["surjective|onto|surjection", "onto map", "Every element of the codomain is reached: $\\operatorname{Im} f = B$.", "n"],
+  ["bijective|bijection", "one-to-one and onto", "Injective and surjective: every $y \\in B$ has exactly one preimage.", "n"],
+  ["inverse map|inverse", "$f^{-1}: B \\to A$", "For a bijection, the map sending each y back to its unique preimage; $f \\circ f^{-1} = 1_B$, $f^{-1} \\circ f = 1_A$.", "n"],
+  ["invertible", "has a two-sided inverse", "There is $g$ with $f \\circ g = 1_B$ and $g \\circ f = 1_A$; equivalent to bijective.", "n"],
+  ["retract|left inverse", "$r$ with $r \\circ f = 1_A$", "Exists exactly when f is injective.", "n"],
+  ["section|right inverse", "$s$ with $f \\circ s = 1_B$", "Exists exactly when f is surjective.", "n"],
+  ["T.F.A.E.|TFAE", "the following are equivalent", "Each listed statement implies all the others."],
+  ["s.t.", "such that", "Abbreviation used in definitions and proofs."],
+  // ---- course 4: image and preimage ----
+  ["image of a set", "$f(U) = \\{f(x) : x \\in U\\}$", "All outputs of elements of $U \\subseteq A$.", "n"],
+  ["preimage|inverse image", "$f^{-1}(V) = \\{x \\in A : f(x) \\in V\\}$", "All inputs whose output lies in $V \\subseteq B$; defined for every map, bijective or not.", "n"],
+  ["monotone", "preserves inclusion", "Bigger input set gives bigger output set: $U_1 \\subseteq U_2 \\Rightarrow f(U_1) \\subseteq f(U_2)$.", "n"],
+  // ---- course 5: inclusion-exclusion ----
+  ["inclusion-exclusion|PIE|P.I.E.", "principle of inclusion-exclusion", "Size of a union = sum of sizes - sizes of pairwise intersections + triple intersections - ...", "n"],
+  ["induction", "proof by mathematical induction", "Prove P(1) and that P(k) implies P(k+1); then P(n) holds for all n.", "n"],
+  // ---- course 6: index sets ----
+  ["sequence", "$(x_n)_{n \\in \\mathbb{N}}$", "A function $x: \\mathbb{N} \\to M$; $x_n$ means $x(n)$.", "n"],
+  ["index set|indices", "the set I in $(x_i)_{i \\in I}$", "The set of labels used to name the members of a family.", "n"],
+  ["family|indexed family", "$(A_i)_{i \\in I}$", "A function from an index set I; for sets, one set $A_i$ for each index i.", "n"],
+  ["selection function|choice function", "an element of $\\prod_{i \\in I} A_i$", "A function picking one element $x(i) \\in A_i$ from every set of the family.", "n"],
+  ["axiom of choice", "AC", "If $I \\neq \\emptyset$ and all $A_i \\neq \\emptyset$, then $\\prod_{i \\in I} A_i \\neq \\emptyset$.", "n"]
+]);

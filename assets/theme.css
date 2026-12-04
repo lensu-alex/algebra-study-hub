@@ -1,0 +1,4 @@
+/* Algebra: indigo accent. */
+:root { --accent: #34519a; --accent-soft: #dde3f3; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent: #9db4ee; --accent-soft: #232c45; --accent-ink: #10162a; } }
+:root[data-theme="dark"] { --accent: #9db4ee; --accent-soft: #232c45; --accent-ink: #10162a; }

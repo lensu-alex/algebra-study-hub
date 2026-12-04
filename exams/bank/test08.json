@@ -1,0 +1,286 @@
+{
+ "id": "test08",
+ "title": "Practice test 8",
+ "kind": "practice",
+ "focus": "Final: irreducible polynomials (degree 2-3 criterion, proof), characteristic of a domain (proof), Z_6[X] and division in Z_5[X], polynomials over Z_p, rational roots and factoring over Q, R, C, ordered set P({1,2,3}), Bezout and inverse in Z_131.",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Irreducible polynomials (theory)",
+   "points": 15,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 5,
+     "q": "Let $K$ be a field. Define an irreducible polynomial in $K[X]$. Which polynomials are irreducible in $\\mathbb{C}[X]$? In $\\mathbb{R}[X]$?",
+     "answer": "A nonconstant $f \\in K[X]$ is irreducible if it cannot be written as $f = f_1 f_2$ with $f_1, f_2 \\in K[X]$ both nonconstant.\n$\\mathbb{C}[X]$: exactly the polynomials of degree 1 (d'Alembert-Gauss: every nonconstant polynomial has a complex root).\n$\\mathbb{R}[X]$: degree 1, and degree 2 $aX^2 + bX + c$ with $b^2 - 4ac < 0$.",
+     "rubric": [
+      "2p: definition",
+      "1p: over $\\mathbb{C}$",
+      "2p: over $\\mathbb{R}$"
+     ],
+     "refs": [
+      "c16 p7",
+      "c16 p10",
+      "c16 p11"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 10,
+     "q": "Prove: if $f \\in K[X]$ has degree 2 or 3 and no root in $K$, then $f$ is irreducible in $K[X]$. Show by an example that this fails in degree 4.",
+     "answer": "Suppose $f = f_1 f_2$ with $f_1, f_2$ nonconstant. Then $\\deg f_1 + \\deg f_2 = \\deg f \\in \\{2, 3\\}$ (over a field degrees add), so one factor, say $f_1$, has degree 1: $f_1 = aX + b$, $a \\neq 0$.\nThen $\\alpha = -b a^{-1} \\in K$ is a root of $f_1$, hence $f(\\alpha) = f_1(\\alpha) f_2(\\alpha) = 0$: $f$ has a root in $K$, contradiction.\nDegree 4: $(X^2 - 2)(X^2 - 3)$ has no rational root ($\\pm\\sqrt{2}, \\pm\\sqrt{3} \\notin \\mathbb{Q}$) but is reducible in $\\mathbb{Q}[X]$. (Also $(X^2 + 1)^2$ in $\\mathbb{R}[X]$.)",
+     "rubric": [
+      "3p: a factorization would contain a factor of degree 1",
+      "4p: a degree-1 factor gives a root $-b a^{-1} \\in K$",
+      "3p: correct degree-4 counterexample"
+     ],
+     "refs": [
+      "c16 p9",
+      "c16 p10",
+      "c15 p7"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Rings: characteristic, zero divisors, division",
+   "points": 20,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 7,
+     "q": "Define the characteristic of a ring $A$. Give $\\text{char}(\\mathbb{Z})$ and $\\text{char}(\\mathbb{Z}_{12})$. Prove: if $A$ is a domain with $\\text{char}(A) = n > 0$, then $n$ is prime.",
+     "answer": "$\\text{char}(A) = n$ if $n$ is the smallest positive integer with $n \\cdot 1 = 1 + \\dots + 1 = 0$ ($n$ terms); $\\text{char}(A) = 0$ if no such $n$ exists.\n$\\text{char}(\\mathbb{Z}) = 0$, $\\text{char}(\\mathbb{Z}_{12}) = 12$.\nProof: $n \\neq 1$ since $1 \\neq 0$. If $n = ab$ with $1 < a, b < n$, then $(a \\cdot 1)(b \\cdot 1) = (ab) \\cdot 1 = n \\cdot 1 = 0$. In a domain this forces $a \\cdot 1 = 0$ or $b \\cdot 1 = 0$, contradicting the minimality of $n$. So $n$ is prime.",
+     "rubric": [
+      "2p: definition",
+      "1p: the two examples",
+      "4p: proof (factor $n$, zero product, minimality)"
+     ],
+     "refs": [
+      "c14 p1",
+      "c14 p2"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 5,
+     "q": "In $\\mathbb{Z}_6[X]$ compute $(\\hat{2}X + \\hat{1})(\\hat{3}X + \\hat{1})$. Why does $\\deg(fg) = \\deg f + \\deg g$ fail here? When does equality hold?",
+     "answer": "$(\\hat{2}X + \\hat{1})(\\hat{3}X + \\hat{1}) = \\hat{6}X^2 + \\hat{5}X + \\hat{1} = \\hat{5}X + \\hat{1}$: degree 1, not 2.\nThe coefficient of $X^{\\deg f + \\deg g}$ is $LC(f) \\cdot LC(g) = \\hat{2} \\cdot \\hat{3} = \\hat{0}$: zero divisors in $\\mathbb{Z}_6$.\nEquality holds when $LC(f) LC(g) \\neq 0$, e.g. when $A$ is a domain, or one leading coefficient is a unit (monic polynomials).",
+     "rubric": [
+      "2p: product $\\hat{5}X + \\hat{1}$",
+      "2p: explanation via $LC(f) LC(g) = \\hat{0}$",
+      "1p: when equality holds"
+     ],
+     "refs": [
+      "c15 p7",
+      "c14 p2"
+     ]
+    },
+    {
+     "id": "2c",
+     "points": 8,
+     "q": "In $\\mathbb{Z}_5[X]$ divide $f = X^4 + \\hat{2}X^3 + X + \\hat{3}$ by $g = \\hat{2}X^2 + \\hat{1}$ (quotient and remainder). Why is the division possible?",
+     "answer": "Possible because $\\mathbb{Z}_5$ is a field ($LC(g) = \\hat{2}$ is invertible, $\\hat{2}^{-1} = \\hat{3}$).\nStep 1: $X^4 : \\hat{2}X^2 = \\hat{3}X^2$; $\\hat{3}X^2 \\cdot g = X^4 + \\hat{3}X^2$; $f - X^4 - \\hat{3}X^2 = \\hat{2}X^3 + \\hat{2}X^2 + X + \\hat{3}$.\nStep 2: $\\hat{2}X^3 : \\hat{2}X^2 = X$; $X \\cdot g = \\hat{2}X^3 + X$; remainder so far $\\hat{2}X^2 + \\hat{3}$.\nStep 3: $\\hat{2}X^2 : \\hat{2}X^2 = \\hat{1}$; subtract $g$: $\\hat{2}$.\n$q = \\hat{3}X^2 + X + \\hat{1}$, $r = \\hat{2}$. Check: $g q = \\hat{6}X^4 + \\hat{2}X^3 + \\hat{5}X^2 + X + \\hat{1} = X^4 + \\hat{2}X^3 + X + \\hat{1}$, plus $\\hat{2}$ gives $f$.",
+     "rubric": [
+      "1p: $LC(g)$ invertible",
+      "5p: correct steps",
+      "2p: $q = \\hat{3}X^2 + X + \\hat{1}$, $r = \\hat{2}$"
+     ],
+     "refs": [
+      "c15 p8",
+      "c13 p8"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Polynomials over Z_p",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 8,
+     "q": "Is $X^3 + \\hat{2}X + \\hat{1}$ irreducible in $\\mathbb{Z}_5[X]$? Justify.",
+     "answer": "Degree 3, so it is irreducible iff it has no root in $\\mathbb{Z}_5$.\nValues: $\\hat{0} \\mapsto \\hat{1}$; $\\hat{1} \\mapsto \\hat{4}$; $\\hat{2} \\mapsto \\widehat{13} = \\hat{3}$; $\\hat{3} \\mapsto \\widehat{34} = \\hat{4}$; $\\hat{4} \\mapsto \\widehat{73} = \\hat{3}$.\nNo root, so it is irreducible in $\\mathbb{Z}_5[X]$.",
+     "rubric": [
+      "2p: degree 3 criterion",
+      "4p: the five values",
+      "2p: conclusion"
+     ],
+     "refs": [
+      "c16 p9",
+      "c16 p14"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 6,
+     "q": "How many polynomials of degree 2 are there in $\\mathbb{Z}_2[X]$? Which of them are irreducible?",
+     "answer": "Degree 2: $X^2 + aX + b$ with $a, b \\in \\mathbb{Z}_2$ (the leading coefficient must be $\\hat{1}$): $(2 - 1) \\cdot 2^2 = 4$ polynomials.\n$X^2 = X \\cdot X$, $X^2 + \\hat{1} = (X + \\hat{1})^2$, $X^2 + X = X(X + \\hat{1})$ are reducible (they have roots). $X^2 + X + \\hat{1}$ takes the value $\\hat{1}$ at $\\hat{0}$ and $\\hat{1}$: no root, so it is the only irreducible one.",
+     "rubric": [
+      "2p: 4 polynomials",
+      "2p: the three reducible ones with factorizations",
+      "2p: $X^2 + X + \\hat{1}$ irreducible"
+     ],
+     "refs": [
+      "c16 p14",
+      "c16 p15",
+      "c16 p9"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 6,
+     "q": "Show that the polynomial $X^3 - X \\in \\mathbb{Z}_3[X]$ is not the zero polynomial, but its polynomial function $\\mathbb{Z}_3 \\to \\mathbb{Z}_3$ is the zero function. Explain with Fermat's theorem.",
+     "answer": "$X^3 - X$ has nonzero coefficients, so it is not the zero polynomial (polynomials are equal iff all their coefficients are equal).\nFor $a \\in \\{0, 1, 2\\}$: $0 - 0 = 0$, $1 - 1 = 0$, $8 - 2 = 6 \\equiv 0$. In general $a^3 \\equiv a \\pmod 3$ by Fermat ($a^2 \\equiv 1$ if $3 \\nmid a$).\nSo a polynomial over $\\mathbb{Z}_p$ is not determined by its function.",
+     "rubric": [
+      "2p: not the zero polynomial",
+      "3p: function is zero (values or Fermat)",
+      "1p: conclusion"
+     ],
+     "refs": [
+      "c16 p15",
+      "c15 p2",
+      "s6 p8"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Factoring over Q, R and C",
+   "points": 20,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 10,
+     "q": "Let $f = 2X^4 + X^3 + 3X^2 + 2X - 2 \\in \\mathbb{Z}[X]$. Find its rational roots (state the theorem you use).",
+     "answer": "Rational root theorem: if $\\frac{u}{v}$ with $\\gcd(u, v) = 1$ is a root of $f \\in \\mathbb{Z}[X]$, then $u \\mid a_0$ and $v \\mid a_n$. Here $u \\mid -2$, $v \\mid 2$: candidates $\\pm 1, \\pm 2, \\pm \\frac{1}{2}$.\n$f(1) = 6$, $f(-1) = 2 - 1 + 3 - 2 - 2 = 0$, $f(2) = 54$, $f(-2) = 30$, $f(\\frac{1}{2}) = \\frac{1}{8} + \\frac{1}{8} + \\frac{3}{4} + 1 - 2 = 0$, $f(-\\frac{1}{2}) = -\\frac{9}{4}$.\nRational roots: $-1$ and $\\frac{1}{2}$.",
+     "rubric": [
+      "3p: statement and list of candidates",
+      "5p: evaluation of the candidates",
+      "2p: roots $-1$ and $\\frac{1}{2}$"
+     ],
+     "refs": [
+      "s7 p4",
+      "s8 p8"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 10,
+     "q": "Factor $f$ into irreducible polynomials in $\\mathbb{Q}[X]$, $\\mathbb{R}[X]$ and $\\mathbb{C}[X]$.",
+     "answer": "Horner with $-1$ on $2, 1, 3, 2, -2$: $2, -1, 4, -2, 0$, so $f = (X + 1)(2X^3 - X^2 + 4X - 2)$.\n$2X^3 - X^2 + 4X - 2 = X^2(2X - 1) + 2(2X - 1) = (2X - 1)(X^2 + 2)$.\n$\\mathbb{Q}[X]$ and $\\mathbb{R}[X]$: $f = (X + 1)(2X - 1)(X^2 + 2)$; $X^2 + 2$ has $\\Delta = -8 < 0$, so no real roots and it is irreducible.\n$\\mathbb{C}[X]$: $f = 2(X + 1)(X - \\frac{1}{2})(X - i\\sqrt{2})(X + i\\sqrt{2})$.",
+     "rubric": [
+      "3p: Horner step",
+      "2p: factoring the cubic",
+      "3p: factorization over $\\mathbb{Q}$ and $\\mathbb{R}$ with irreducibility of $X^2 + 2$",
+      "2p: over $\\mathbb{C}$"
+     ],
+     "refs": [
+      "s7 p5",
+      "c16 p11",
+      "c16 p10"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Ordered sets",
+   "points": 10,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 6,
+     "q": "Let $M = \\{1, 2, 3\\}$ and consider $(\\mathcal{P}(M), \\subseteq)$. How many elements and how many covering pairs (edges of the Hasse diagram) are there? For $Q = \\mathcal{P}(M) \\setminus \\{\\emptyset, M\\}$, find the minimal and maximal elements and say whether $Q$ has a minimum or a maximum.",
+     "answer": "$|\\mathcal{P}(M)| = 2^3 = 8$. $A \\lessdot B$ iff $B = A \\cup \\{x\\}$ with $x \\notin A$: $\\emptyset$ has 3 covers, each 1-element set 2, each 2-element set 1: $3 + 3 \\cdot 2 + 3 \\cdot 1 = 12$ edges.\nIn $Q$: minimal elements $\\{1\\}, \\{2\\}, \\{3\\}$; maximal elements $\\{1,2\\}, \\{1,3\\}, \\{2,3\\}$. No minimum and no maximum (several minimal and several maximal elements).",
+     "rubric": [
+      "1p: 8 elements",
+      "2p: 12 covering pairs",
+      "2p: minimal and maximal elements of $Q$",
+      "1p: no minimum / maximum"
+     ],
+     "refs": [
+      "c9 p2",
+      "c9 p4",
+      "c9 p6",
+      "c9 p7",
+      "c1 p7"
+     ]
+    },
+    {
+     "id": "5b",
+     "points": 4,
+     "q": "Is $g : (\\mathcal{P}(M), \\subseteq) \\to (\\mathbb{N}, \\le)$, $g(A) = |A|$ monotone? Is it an isomorphism of ordered sets?",
+     "answer": "Monotone: $A \\subseteq B \\Rightarrow |A| \\le |B|$.\nNot an isomorphism: it is not even injective ($g(\\{1\\}) = g(\\{2\\}) = 1$) nor surjective onto $\\mathbb{N}$.",
+     "rubric": [
+      "2p: monotone",
+      "2p: not an isomorphism, with reason"
+     ],
+     "refs": [
+      "c9 p5"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Bezout and an inverse modulo a prime",
+   "points": 15,
+   "parts": [
+    {
+     "id": "6a",
+     "points": 8,
+     "q": "Find $u, v \\in \\mathbb{Z}$ with $131u + 48v = 1$ using Euclid's algorithm.",
+     "answer": "$131 = 48 \\cdot 2 + 35$; $48 = 35 \\cdot 1 + 13$; $35 = 13 \\cdot 2 + 9$; $13 = 9 \\cdot 1 + 4$; $9 = 4 \\cdot 2 + 1$; $4 = 1 \\cdot 4$.\n$1 = 9 - 2 \\cdot 4 = 9 - 2(13 - 9) = 3 \\cdot 9 - 2 \\cdot 13 = 3(35 - 2 \\cdot 13) - 2 \\cdot 13 = 3 \\cdot 35 - 8 \\cdot 13 = 3 \\cdot 35 - 8(48 - 35) = 11 \\cdot 35 - 8 \\cdot 48 = 11(131 - 2 \\cdot 48) - 8 \\cdot 48 = 11 \\cdot 131 - 30 \\cdot 48$.\n$(u, v) = (11, -30)$. Check: $1441 - 1440 = 1$.",
+     "rubric": [
+      "3p: Euclid's algorithm",
+      "4p: back-substitution",
+      "1p: $(11, -30)$"
+     ],
+     "refs": [
+      "c11 p4",
+      "c11 p6",
+      "t2 p1",
+      "t2 p2"
+     ]
+    },
+    {
+     "id": "6b",
+     "points": 4,
+     "q": "Find all integer solutions of $131u + 48v = 1$.",
+     "answer": "$131(u - 11) = -48(v + 30)$, $\\gcd(131, 48) = 1$, so $48 \\mid u - 11$: $u = 11 + 48k$, $v = -30 - 131k$, $k \\in \\mathbb{Z}$.",
+     "rubric": [
+      "2p: coprimality argument",
+      "2p: $(11 + 48k, -30 - 131k)$"
+     ],
+     "refs": [
+      "t2 p2",
+      "s5 p2"
+     ]
+    },
+    {
+     "id": "6c",
+     "points": 3,
+     "q": "131 is prime. Find $\\hat{48}^{-1}$ in the field $\\mathbb{Z}_{131}$ and the remainder of $48^{260}$ divided by 131.",
+     "answer": "From $11 \\cdot 131 - 30 \\cdot 48 = 1$: $\\widehat{-30} \\cdot \\hat{48} = \\hat{1}$, so $\\hat{48}^{-1} = \\widehat{-30} = \\widehat{101}$.\nFermat: $48^{130} \\equiv 1 \\pmod{131}$, so $48^{260} = (48^{130})^2 \\equiv 1$. Remainder 1.",
+     "rubric": [
+      "2p: inverse $\\widehat{101}$",
+      "1p: remainder 1"
+     ],
+     "refs": [
+      "s6 p3",
+      "s6 p8",
+      "c13 p8"
+     ]
+    }
+   ]
+  }
+ ]
+}

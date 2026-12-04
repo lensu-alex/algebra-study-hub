@@ -1,0 +1,280 @@
+{
+ "source": "https://github.com/DanielRusu25/Collage-Classes/blob/main/Algebra/",
+ "docs": [
+  {
+   "id": "c1",
+   "pdf": "Sets.pdf",
+   "src": "Courses/Sets.pdf",
+   "kind": "lecture",
+   "n": 1,
+   "label": "Course 1",
+   "title": "Sets",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "c2",
+   "pdf": "Functions.pdf",
+   "src": "Courses/Functions.pdf",
+   "kind": "lecture",
+   "n": 2,
+   "label": "Course 2",
+   "title": "Functions",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "c3",
+   "pdf": "Special cases of functions.pdf",
+   "src": "Courses/Special cases of functions.pdf",
+   "kind": "lecture",
+   "n": 3,
+   "label": "Course 3",
+   "title": "Special cases of functions",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "c4",
+   "pdf": "The image and the preimage for a function.pdf",
+   "src": "Courses/The image and the preimage for a function.pdf",
+   "kind": "lecture",
+   "n": 4,
+   "label": "Course 4",
+   "title": "The image and the preimage of a function",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "c5",
+   "pdf": "Principale of InclusionExclusion.pdf",
+   "src": "Courses/Principale of InclusionExclusion.pdf",
+   "kind": "lecture",
+   "n": 5,
+   "label": "Course 5",
+   "title": "The principle of inclusion and exclusion",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "c6",
+   "pdf": "Index sets.pdf",
+   "src": "Courses/Index sets.pdf",
+   "kind": "lecture",
+   "n": 6,
+   "label": "Course 6",
+   "title": "Index sets",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "c7",
+   "pdf": "Relations.pdf",
+   "src": "Courses/Relations.pdf",
+   "kind": "lecture",
+   "n": 7,
+   "label": "Course 7",
+   "title": "Relations",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "c8",
+   "pdf": "Equivalence relations.pdf",
+   "src": "Courses/Equivalence relations.pdf",
+   "kind": "lecture",
+   "n": 8,
+   "label": "Course 8",
+   "title": "Equivalence relations",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "c9",
+   "pdf": "Order relations.pdf",
+   "src": "Courses/Order relations.pdf",
+   "kind": "lecture",
+   "n": 9,
+   "label": "Course 9",
+   "title": "Order relations",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "c10",
+   "pdf": "Arithmetc over Z.pdf",
+   "src": "Courses/Arithmetc over Z.pdf",
+   "kind": "lecture",
+   "n": 10,
+   "label": "Course 10",
+   "title": "Arithmetic over Z",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "c11",
+   "pdf": "The GCD and LCM.pdf",
+   "src": "Courses/The GCD and LCM.pdf",
+   "kind": "lecture",
+   "n": 11,
+   "label": "Course 11",
+   "title": "The GCD and LCM",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "c12",
+   "pdf": "Prime numbers.pdf",
+   "src": "Courses/Prime numbers.pdf",
+   "kind": "lecture",
+   "n": 12,
+   "label": "Course 12",
+   "title": "Prime numbers",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "c13",
+   "pdf": "Modular arithmetic the ring Zn.pdf",
+   "src": "Courses/Modular arithmetic the ring Zn.pdf",
+   "kind": "lecture",
+   "n": 13,
+   "label": "Course 13",
+   "title": "Modular arithmetic, the ring Zn",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "c14",
+   "pdf": "Rings.pdf",
+   "src": "Courses/Rings.pdf",
+   "kind": "lecture",
+   "n": 14,
+   "label": "Course 14",
+   "title": "Rings",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "c15",
+   "pdf": "Polynomials_261124_224345.pdf",
+   "src": "Courses/Polynomials_261124_224345.pdf",
+   "kind": "lecture",
+   "n": 15,
+   "label": "Course 15",
+   "title": "Polynomials",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "c16",
+   "pdf": "Divisibility in KX_261124_224343.pdf",
+   "src": "Courses/Divisibility in KX_261124_224343.pdf",
+   "kind": "lecture",
+   "n": 16,
+   "label": "Course 16",
+   "title": "Divisibility in K[X]",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "s1",
+   "pdf": "Seminar 1.pdf",
+   "src": "Seminars/Seminar 1.pdf",
+   "kind": "seminar",
+   "n": 1,
+   "label": "Seminar 1",
+   "title": "Seminar 1",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "s2",
+   "pdf": "Seminar 2.pdf",
+   "src": "Seminars/Seminar 2.pdf",
+   "kind": "seminar",
+   "n": 2,
+   "label": "Seminar 2",
+   "title": "Seminar 2",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "s3",
+   "pdf": "Seminar 3.pdf",
+   "src": "Seminars/Seminar 3.pdf",
+   "kind": "seminar",
+   "n": 3,
+   "label": "Seminar 3",
+   "title": "Seminar 3",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "s4",
+   "pdf": "Seminar 4.pdf",
+   "src": "Seminars/Seminar 4.pdf",
+   "kind": "seminar",
+   "n": 4,
+   "label": "Seminar 4",
+   "title": "Seminar 4",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "s5",
+   "pdf": "Seminar 5.pdf",
+   "src": "Seminars/Seminar 5.pdf",
+   "kind": "seminar",
+   "n": 5,
+   "label": "Seminar 5",
+   "title": "Seminar 5",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "s6",
+   "pdf": "Seminar 6.pdf",
+   "src": "Seminars/Seminar 6.pdf",
+   "kind": "seminar",
+   "n": 6,
+   "label": "Seminar 6",
+   "title": "Seminar 6",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "s7",
+   "pdf": "Seminar 7.pdf",
+   "src": "Seminars/Seminar 7.pdf",
+   "kind": "seminar",
+   "n": 7,
+   "label": "Seminar 7",
+   "title": "Seminar 7",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "s8",
+   "pdf": "Seminar 8.pdf",
+   "src": "Seminars/Seminar 8.pdf",
+   "kind": "seminar",
+   "n": 8,
+   "label": "Seminar 8",
+   "title": "Seminar 8",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "t2",
+   "pdf": "tutoring-2.pdf",
+   "kind": "tutoring",
+   "n": 2,
+   "label": "Tutoring 2",
+   "title": "Tutoring 2: solved test models",
+   "blurb": "Solved test problems from a tutoring session held by older students (14 November).",
+   "topics": [],
+   "url": "https://151fmi.com/materials/algebra/tutoring-2.pdf"
+  }
+ ]
+}

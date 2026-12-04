@@ -1,0 +1,264 @@
+{
+ "id": "test07",
+ "title": "Practice test 7",
+ "kind": "practice",
+ "focus": "Final: division with remainder in Z (uniqueness proof), infinitely many primes, gcd/lcm from factorizations, Vieta and the rational root theorem, a cubic with prescribed remainders, Z_54 and Z_12, Q as a quotient of Z x Z*.",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Division with remainder in Z (theory)",
+   "points": 15,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 5,
+     "q": "State the theorem of division with remainder in $\\mathbb{Z}$. Find the quotient and remainder of $-47$ divided by $6$, and of $47$ divided by $-6$.",
+     "answer": "For $a, b \\in \\mathbb{Z}$, $b \\neq 0$, there exist unique $q, r \\in \\mathbb{Z}$ with $a = bq + r$ and $0 \\le r < |b|$.\n$-47 = 6 \\cdot (-8) + 1$: $q = -8$, $r = 1$ (not $q = -7$, $r = -5$: the remainder must be $\\ge 0$).\n$47 = (-6) \\cdot (-7) + 5$: $q = -7$, $r = 5$.",
+     "rubric": [
+      "2p: statement with $0 \\le r < |b|$ and uniqueness",
+      "2p: $q = -8$, $r = 1$",
+      "1p: $q = -7$, $r = 5$"
+     ],
+     "refs": [
+      "c10 p5",
+      "c10 p8"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 10,
+     "q": "Prove the uniqueness of $q$ and $r$ in the theorem.",
+     "answer": "Assume $a = bq + r = bq_1 + r_1$ with $0 \\le r, r_1 < |b|$. Then $b(q - q_1) = r_1 - r$.\nSince $0 \\le r, r_1 < |b|$, we have $|r_1 - r| < |b|$, so $|b| \\cdot |q - q_1| < |b|$.\nIf $q \\neq q_1$ then $|q - q_1| \\ge 1$ and $|b| \\le |b| \\cdot |q - q_1| < |b|$, a contradiction. So $q = q_1$.\nThen $r_1 - r = b \\cdot 0 = 0$, so $r = r_1$.",
+     "rubric": [
+      "3p: subtracting the two writings: $b(q - q_1) = r_1 - r$",
+      "3p: $|r_1 - r| < |b|$",
+      "3p: contradiction if $q \\neq q_1$",
+      "1p: $r = r_1$"
+     ],
+     "refs": [
+      "c10 p7"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Prime numbers",
+   "points": 15,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 8,
+     "q": "Prove that there are infinitely many prime numbers.",
+     "answer": "Assume $p_1, p_2, \\dots, p_n$ are all the (positive) primes, and let $t = p_1 p_2 \\cdots p_n + 1 \\ge 3$.\nEach $p_i$ divides $p_1 \\cdots p_n$; if $p_i \\mid t$ it would divide $t - p_1 \\cdots p_n = 1$, impossible. So $p_i \\nmid t$ for all $i$.\nBut $t \\ge 2$ is a product of primes (fundamental theorem of arithmetic), so some prime divides $t$, and it must be one of the $p_i$. Contradiction: there are infinitely many primes.",
+     "rubric": [
+      "2p: assumption and the number $t$",
+      "3p: no $p_i$ divides $t$",
+      "3p: $t$ has a prime factor, contradiction"
+     ],
+     "refs": [
+      "c12 p7",
+      "c12 p5"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 7,
+     "q": "Let $n = 360$ and $m = 756$. Write their prime factorizations and compute $\\gcd(n, m)$, $\\text{lcm}(n, m)$ and the number of positive divisors of $n$.",
+     "answer": "$360 = 2^3 \\cdot 3^2 \\cdot 5$, $756 = 2^2 \\cdot 3^3 \\cdot 7$.\n$\\gcd = 2^2 \\cdot 3^2 = 36$ (minimum exponents), $\\text{lcm} = 2^3 \\cdot 3^3 \\cdot 5 \\cdot 7 = 7560$ (maximum exponents). Check: $36 \\cdot 7560 = 272160 = 360 \\cdot 756$.\nDivisors of 360: $2^{b_1} 3^{b_2} 5^{b_3}$ with $0 \\le b_1 \\le 3$, $0 \\le b_2 \\le 2$, $0 \\le b_3 \\le 1$: $4 \\cdot 3 \\cdot 2 = 24$.",
+     "rubric": [
+      "2p: factorizations",
+      "1.5p: gcd 36",
+      "1.5p: lcm 7560",
+      "2p: 24 divisors"
+     ],
+     "refs": [
+      "c12 p8",
+      "c12 p9",
+      "c11 p11"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Vieta's relations",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 4,
+     "q": "Let $x_1, x_2, x_3 \\in \\mathbb{C}$ be the roots of $f = X^3 - 2X^2 + 3X - 5$. Write Vieta's relations for $f$.",
+     "answer": "$x_1 + x_2 + x_3 = -\\frac{-2}{1} = 2$; $x_1x_2 + x_1x_3 + x_2x_3 = \\frac{3}{1} = 3$; $x_1x_2x_3 = (-1)^3 \\cdot \\frac{-5}{1} = 5$.",
+     "rubric": [
+      "1p: sum 2",
+      "1.5p: pair sum 3",
+      "1.5p: product 5"
+     ],
+     "refs": [
+      "c15 p14"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 10,
+     "q": "Compute $x_1^2 + x_2^2 + x_3^2$, $\\frac{1}{x_1} + \\frac{1}{x_2} + \\frac{1}{x_3}$ and $x_1^3 + x_2^3 + x_3^3$.",
+     "answer": "$x_1^2 + x_2^2 + x_3^2 = (x_1 + x_2 + x_3)^2 - 2(x_1x_2 + x_1x_3 + x_2x_3) = 4 - 6 = -2$ (negative, so not all roots are real).\n$\\frac{1}{x_1} + \\frac{1}{x_2} + \\frac{1}{x_3} = \\frac{x_2x_3 + x_1x_3 + x_1x_2}{x_1x_2x_3} = \\frac{3}{5}$.\nEach root satisfies $x_i^3 = 2x_i^2 - 3x_i + 5$. Adding: $\\sum x_i^3 = 2 \\cdot (-2) - 3 \\cdot 2 + 3 \\cdot 5 = 5$.",
+     "rubric": [
+      "3p: $\\sum x_i^2 = -2$",
+      "3p: $\\sum 1/x_i = 3/5$",
+      "4p: $\\sum x_i^3 = 5$"
+     ],
+     "refs": [
+      "c15 p14"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 6,
+     "q": "Show that $f$ has no rational root and deduce that $f$ is irreducible in $\\mathbb{Q}[X]$.",
+     "answer": "Rational root theorem: a rational root $\\frac{u}{v}$ ($\\gcd(u, v) = 1$) of a polynomial in $\\mathbb{Z}[X]$ has $u \\mid a_0 = -5$ and $v \\mid a_n = 1$. Candidates: $\\pm 1, \\pm 5$.\n$f(1) = -3$, $f(-1) = -11$, $f(5) = 85$, $f(-5) = -195$: none is 0.\n$f$ has degree 3 and no root in $\\mathbb{Q}$, so it is irreducible in $\\mathbb{Q}[X]$ (a factorization would contain a degree-1 factor, i.e. a rational root).",
+     "rubric": [
+      "2p: candidates from the rational root theorem",
+      "2p: checking the four values",
+      "2p: degree 3 + no root $\\Rightarrow$ irreducible"
+     ],
+     "refs": [
+      "s7 p4",
+      "c16 p9",
+      "s8 p8"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "A polynomial with prescribed remainders",
+   "points": 20,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 14,
+     "q": "Find all $f \\in \\mathbb{R}[X]$ of degree at most 3 whose remainder when divided by $X - 1$ is 5 and whose remainder when divided by $(X + 1)^2$ is $2X + 1$.",
+     "answer": "Write $f = aX^3 + bX^2 + cX + d$.\nRemainder 5 by $X - 1$: $f(1) = 5$, i.e. $a + b + c + d = 5$.\n$f = (X + 1)^2 q + 2X + 1$: at $X = -1$: $f(-1) = -1$, i.e. $-a + b - c + d = -1$. Differentiating, $f' = 2(X + 1)q + (X + 1)^2 q' + 2$, so $f'(-1) = 2$: $3a - 2b + c = 2$.\nAdding the first two: $2b + 2d = 4$, $b = 2 - d$. Subtracting: $2a + 2c = 6$, $a + c = 3$. The third: $3a + c = 2 + 2b = 6 - 2d$, so $2a = 3 - 2d$.\nWith $d = t \\in \\mathbb{R}$: $a = \\frac{3}{2} - t$, $b = 2 - t$, $c = \\frac{3}{2} + t$, $d = t$:\n$$f = \\left(\\tfrac{3}{2} - t\\right)X^3 + (2 - t)X^2 + \\left(\\tfrac{3}{2} + t\\right)X + t, \\quad t \\in \\mathbb{R}$$",
+     "rubric": [
+      "2p: $f(1) = 5$",
+      "2p: $f(-1) = -1$",
+      "3p: $f'(-1) = 2$ via the derivative of the division identity",
+      "5p: solving the system",
+      "2p: the family with parameter $t$"
+     ],
+     "refs": [
+      "s8 p1",
+      "s8 p2",
+      "s8 p3",
+      "c15 p10",
+      "c15 p12"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 6,
+     "q": "Which polynomial of the family is divisible by $X$? Which one has degree less than 3?",
+     "answer": "$X \\mid f \\iff f(0) = d = 0$, so $t = 0$: $f = \\frac{3}{2}X^3 + 2X^2 + \\frac{3}{2}X$.\nDegree $< 3 \\iff a = \\frac{3}{2} - t = 0 \\iff t = \\frac{3}{2}$: $f = \\frac{1}{2}X^2 + 3X + \\frac{3}{2}$ (degree 2).",
+     "rubric": [
+      "3p: $t = 0$ and the polynomial",
+      "3p: $t = \\frac{3}{2}$ and the polynomial"
+     ],
+     "refs": [
+      "c15 p10",
+      "c15 p3"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Computing in Z_54 and Z_12",
+   "points": 15,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 8,
+     "q": "Using that $\\hat{17}^{-1} = \\hat{35}$ in $\\mathbb{Z}_{54}$ (check it), solve $17x \\equiv 5 \\pmod{54}$.",
+     "answer": "Check: $17 \\cdot 35 = 595 = 11 \\cdot 54 + 1$, so $\\hat{17} \\cdot \\hat{35} = \\hat{1}$.\nMultiply $\\hat{17}x = \\hat{5}$ by $\\hat{35}$: $x = \\widehat{175} = \\widehat{175 - 3 \\cdot 54} = \\hat{13}$.\nCheck: $17 \\cdot 13 = 221 = 4 \\cdot 54 + 5$. All integer solutions: $x = 13 + 54k$, $k \\in \\mathbb{Z}$.",
+     "rubric": [
+      "2p: check of the inverse",
+      "4p: $x = \\hat{13}$",
+      "2p: check and all integer solutions"
+     ],
+     "refs": [
+      "s6 p3",
+      "s6 p4"
+     ]
+    },
+    {
+     "id": "5b",
+     "points": 7,
+     "q": "List $U(\\mathbb{Z}_{12})$ and the inverse of each unit. List the nonzero zero divisors of $\\mathbb{Z}_{12}$.",
+     "answer": "$U(\\mathbb{Z}_{12}) = \\{\\hat{1}, \\hat{5}, \\hat{7}, \\hat{11}\\}$ (the $x$ with $\\gcd(x, 12) = 1$; $\\varphi(12) = 4$).\nEach is its own inverse: $5^2 = 25 \\equiv 1$, $7^2 = 49 \\equiv 1$, $11^2 = 121 \\equiv 1 \\pmod{12}$.\nNonzero zero divisors: $\\hat{2}, \\hat{3}, \\hat{4}, \\hat{6}, \\hat{8}, \\hat{9}, \\hat{10}$ (e.g. $\\hat{2} \\cdot \\hat{6} = \\hat{0}$, $\\hat{3} \\cdot \\hat{4} = \\hat{0}$, $\\hat{8} \\cdot \\hat{3} = \\hat{0}$, $\\hat{9} \\cdot \\hat{4} = \\hat{0}$, $\\hat{10} \\cdot \\hat{6} = \\hat{0}$).",
+     "rubric": [
+      "2p: the four units",
+      "2p: inverses",
+      "3p: zero divisors with examples"
+     ],
+     "refs": [
+      "c13 p7",
+      "c13 p8",
+      "c14 p2"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Building Q as a quotient set",
+   "points": 15,
+   "parts": [
+    {
+     "id": "6a",
+     "points": 8,
+     "q": "On $\\mathbb{Z} \\times \\mathbb{Z}^*$ define $(a, b) \\sim (c, d) \\iff ad = bc$. Prove that $\\sim$ is an equivalence relation.",
+     "answer": "R: $ab = ba$, so $(a,b) \\sim (a,b)$. S: $ad = bc \\Rightarrow cb = da$, so $(c,d) \\sim (a,b)$.\nT: let $(a,b) \\sim (c,d)$ and $(c,d) \\sim (e,f)$: $ad = bc$ and $cf = de$. Multiply the first by $f$: $adf = bcf = b(de) = bde$. So $d(af - be) = 0$, and $d \\neq 0$ (since $d \\in \\mathbb{Z}^*$) gives $af = be$, i.e. $(a,b) \\sim (e,f)$.",
+     "rubric": [
+      "2p: reflexive and symmetric",
+      "6p: transitive, using $d \\neq 0$ to cancel"
+     ],
+     "refs": [
+      "c8 p16",
+      "c8 p1"
+     ]
+    },
+    {
+     "id": "6b",
+     "points": 4,
+     "q": "Find the class of $(2, 3)$.",
+     "answer": "$(a, b) \\sim (2, 3) \\iff 3a = 2b$. Then $2 \\mid 3a$ and $\\gcd(2, 3) = 1$, so $2 \\mid a$: $a = 2k$, and then $b = 3k$, with $k \\neq 0$ because $b \\neq 0$.\n$\\widehat{(2,3)} = \\{(2k, 3k) \\mid k \\in \\mathbb{Z}^*\\}$: all fractions equal to $\\frac{2}{3}$.",
+     "rubric": [
+      "2p: condition $3a = 2b$",
+      "2p: $\\{(2k, 3k) \\mid k \\in \\mathbb{Z}^*\\}$"
+     ],
+     "refs": [
+      "c8 p16",
+      "c11 p10"
+     ]
+    },
+    {
+     "id": "6c",
+     "points": 3,
+     "q": "Give a system of representatives for $\\sim$.",
+     "answer": "$S = \\{(a, b) \\in \\mathbb{Z} \\times \\mathbb{N}^* \\mid \\gcd(a, b) = 1\\}$: every fraction has exactly one reduced form with positive denominator (for $a = 0$ this is $(0, 1)$).",
+     "rubric": [
+      "3p: reduced fractions with positive denominator"
+     ],
+     "refs": [
+      "c8 p2",
+      "c11 p7"
+     ]
+    }
+   ]
+  }
+ ]
+}

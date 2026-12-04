@@ -1,0 +1,18 @@
+# Handoff
+
+**State (2026-12-04):** Algebra study hub built from the CSA/TTCS hubs, for Dumitru I. Stamate's Algebraic
+Structures in Computer Science. Content complete for all 16 course-note documents, seminars 1-8 and tutoring 2.
+
+- Source: handwritten notes from github.com/DanielRusu25/Collage-Classes (Algebra/) + 151fmi.com tutoring-2.pdf.
+  210 pages, each with a transcript (data/text-*.js) and an explanation (data/notes-*.js); KaTeX for math (offline).
+- 216 quiz questions, 193 theory flashcards, 161 formula-sheet rows, 262 glossary terms, 104 practice exercises
+  with hints and solutions (#/drills), 8 practice tests (exams/bank/test01-08.json, modelled on the tutoring test
+  models: Diophantine equation, piecewise function, equivalence relation, powers mod n, double-inclusion proof)
+  graded by the local Claude grader on port 8644 ("Algebra Tests" shortcut via sh exams/make-shortcut.sh).
+- App code (assets/app.js, app.css, math.js, exams.html, exams/server.py, tools/*) is identical to
+  ~/Projects/calculus-study-hub; course settings live in data/hub.js and assets/theme.css. Change both repos together.
+
+**Next:** when new notes appear in the Collage-Classes repo, add them (README.txt). No real past papers were found
+online; if the user gets some, translate them into exams/bank/past-*.json.
+
+**Machine-specific:** pdfs/ and .venv exist only on the Mac (gitignored). exams/results/ is private, synced via `proj data`.

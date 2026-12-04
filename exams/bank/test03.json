@@ -1,0 +1,270 @@
+{
+ "id": "test03",
+ "title": "Practice test 3",
+ "kind": "practice",
+ "focus": "Midterm: Bezout for 391 and 299, a bijective piecewise function and its inverse, divisibility as an order (Hasse diagram of D60), properties and closures of a relation, composition of injective/surjective maps (proofs).",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Bezout and a Diophantine equation",
+   "points": 20,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 10,
+     "q": "Find $d = \\gcd(391, 299)$ with Euclid's algorithm and one pair $(u_0, v_0) \\in \\mathbb{Z} \\times \\mathbb{Z}$ with $391u_0 + 299v_0 = d$.",
+     "answer": "$391 = 299 \\cdot 1 + 92$; $299 = 92 \\cdot 3 + 23$; $92 = 23 \\cdot 4 + 0$. So $d = 23$.\n$23 = 299 - 3 \\cdot 92 = 299 - 3(391 - 299) = 4 \\cdot 299 - 3 \\cdot 391$.\n$(u_0, v_0) = (-3, 4)$. Check: $-1173 + 1196 = 23$.",
+     "rubric": [
+      "4p: Euclid's algorithm",
+      "2p: $d = 23$",
+      "4p: back-substitution, $(u_0, v_0) = (-3, 4)$"
+     ],
+     "refs": [
+      "c11 p4",
+      "c11 p6",
+      "s5 p3"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 6,
+     "q": "Find all $(u, v) \\in \\mathbb{Z} \\times \\mathbb{Z}$ with $391u + 299v = 23$.",
+     "answer": "$391 = 23 \\cdot 17$, $299 = 23 \\cdot 13$. Dividing by 23 the equation becomes $17u + 13v = 1$, with particular solution $(-3, 4)$.\n$17(u + 3) = -13(v - 4)$; $\\gcd(13, 17) = 1$, so $13 \\mid u + 3$: $u = -3 + 13k$, and then $v = 4 - 17k$, $k \\in \\mathbb{Z}$.\nSolutions: $\\{(-3 + 13k,\\ 4 - 17k) \\mid k \\in \\mathbb{Z}\\}$.",
+     "rubric": [
+      "2p: reduction to $17u + 13v = 1$ (or equivalent)",
+      "2p: coprimality argument",
+      "2p: final set"
+     ],
+     "refs": [
+      "s5 p4",
+      "c11 p7",
+      "c11 p10"
+     ]
+    },
+    {
+     "id": "1c",
+     "points": 4,
+     "q": "Which solution of $391u + 299v = 23$ has the smallest positive $u$? Does $391u + 299v = 50$ have integer solutions?",
+     "answer": "$u = -3 + 13k > 0 \\iff k \\ge 1$; $k = 1$ gives $(u, v) = (10, -13)$ (check: $3910 - 3887 = 23$).\n$391u + 299v$ is always a multiple of 23 and $23 \\nmid 50$: no solutions.",
+     "rubric": [
+      "2p: $(10, -13)$",
+      "2p: no solutions since $23 \\nmid 50$"
+     ],
+     "refs": [
+      "c10 p4",
+      "c11 p8"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "A bijective piecewise function",
+   "points": 25,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 10,
+     "q": "Let $f : \\mathbb{R} \\to \\mathbb{R}$, $f(x) = 3x - 1$ if $x < 1$ and $f(x) = x^2 + 1$ if $x \\ge 1$. Prove that $f$ is bijective.",
+     "answer": "On $(-\\infty, 1)$: $3x - 1$ is strictly increasing, with values $(-\\infty, 2)$ ($3 \\cdot 1 - 1 = 2$ is not attained).\nOn $[1, \\infty)$: $x^2 + 1$ is strictly increasing (since $x \\ge 1 > 0$), with values $[2, \\infty)$ ($f(1) = 2$, and $x^2 + 1 \\to \\infty$).\nInjective: inside each piece $f$ is strictly increasing, and a value from the first piece is $< 2 \\le$ any value from the second, so two different points never have the same image (in fact $f$ is strictly increasing on $\\mathbb{R}$).\nSurjective: $\\operatorname{Im} f = (-\\infty, 2) \\cup [2, \\infty) = \\mathbb{R}$. So $f$ is bijective.",
+     "rubric": [
+      "3p: image of each piece, $(-\\infty, 2)$ and $[2, \\infty)$",
+      "4p: injectivity justified (monotone pieces and disjoint images)",
+      "3p: surjectivity, $\\operatorname{Im} f = \\mathbb{R}$"
+     ],
+     "refs": [
+      "s3 p1",
+      "s3 p2",
+      "s3 p3",
+      "c3 p1"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 7,
+     "q": "Find $f^{-1} : \\mathbb{R} \\to \\mathbb{R}$.",
+     "answer": "Let $y \\in \\mathbb{R}$; solve $f(x) = y$.\nIf $y < 2$, $x$ must be in the first piece: $3x - 1 = y \\iff x = \\frac{y + 1}{3}$ (and indeed $x < 1$).\nIf $y \\ge 2$: $x^2 + 1 = y$ with $x \\ge 1$ gives $x = \\sqrt{y - 1}$ (the root $-\\sqrt{y-1}$ is $< 1$ and rejected).\n$f^{-1}(y) = \\frac{y + 1}{3}$ for $y < 2$, and $f^{-1}(y) = \\sqrt{y - 1}$ for $y \\ge 2$.",
+     "rubric": [
+      "3p: case $y < 2$",
+      "3p: case $y \\ge 2$ with the right sign of the square root",
+      "1p: the inverse written as one piecewise map"
+     ],
+     "refs": [
+      "s3 p3",
+      "s3 p4",
+      "c3 p2"
+     ]
+    },
+    {
+     "id": "2c",
+     "points": 8,
+     "q": "Find $f((0, 3))$ and $f^{-1}([1, 5])$.",
+     "answer": "$f$ is strictly increasing and continuous ($3 \\cdot 1 - 1 = 2 = f(1)$), so $f((0, 3)) = (f(0), f(3)) = (-1, 10)$.\nCheck by pieces: $f((0, 1)) = (-1, 2)$, $f([1, 3)) = [2, 10)$, union $(-1, 10)$.\n$f^{-1}([1, 5]) = [f^{-1}(1), f^{-1}(5)] = [\\frac{2}{3}, 2]$: for $x < 1$, $1 \\le 3x - 1$ gives $x \\ge \\frac{2}{3}$; for $x \\ge 1$, $x^2 + 1 \\le 5$ gives $x \\le 2$.",
+     "rubric": [
+      "4p: $f((0, 3)) = (-1, 10)$",
+      "4p: $f^{-1}([1, 5]) = [\\frac{2}{3}, 2]$"
+     ],
+     "refs": [
+      "s3 p4",
+      "c4 p1"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Divisibility as an order",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 6,
+     "q": "Prove that divisibility $\\mid$ is an order relation on $\\mathbb{N}$. Is it an order relation on $\\mathbb{Z}$?",
+     "answer": "R: $x = 1 \\cdot x$, so $x \\mid x$.\nT: $y = k_1 x$, $z = k_2 y$ give $z = (k_1 k_2) x$, so $x \\mid z$.\nA: let $x \\mid y$ and $y \\mid x$ in $\\mathbb{N}$: $y = k_1 x$, $x = k_2 y$, so $x = k_1 k_2 x$. If $x \\neq 0$ then $k_1 k_2 = 1$, and since $x, y \\ge 0$ we get $k_1 = k_2 = 1$, $x = y$. If $x = 0$ then $y = k_1 \\cdot 0 = 0 = x$.\nOn $\\mathbb{Z}$ it is not antisymmetric: $2 \\mid -2$ and $-2 \\mid 2$ but $2 \\neq -2$. So it is not an order on $\\mathbb{Z}$.",
+     "rubric": [
+      "1p: reflexive",
+      "1p: transitive",
+      "2p: antisymmetric on $\\mathbb{N}$ (including the case $x = 0$)",
+      "2p: fails on $\\mathbb{Z}$ with a counterexample"
+     ],
+     "refs": [
+      "s4 p7",
+      "c10 p1",
+      "c10 p2",
+      "c10 p3",
+      "c9 p1"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 8,
+     "q": "Let $D_{60}$ be the set of positive divisors of 60, ordered by divisibility. List $D_{60}$ and all covering pairs $a \\lessdot b$ (the edges of the Hasse diagram). Give the minimum and the maximum.",
+     "answer": "$D_{60} = \\{1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60\\}$ (12 divisors, $60 = 2^2 \\cdot 3 \\cdot 5$).\n$a \\lessdot b$ exactly when $b/a$ is prime. The 20 covering pairs: $1 \\lessdot 2, 3, 5$; $2 \\lessdot 4, 6, 10$; $3 \\lessdot 6, 15$; $4 \\lessdot 12, 20$; $5 \\lessdot 10, 15$; $6 \\lessdot 12, 30$; $10 \\lessdot 20, 30$; $12 \\lessdot 60$; $15 \\lessdot 30$; $20 \\lessdot 60$; $30 \\lessdot 60$.\nMinimum: 1 (divides everything). Maximum: 60 (divisible by everything in $D_{60}$).",
+     "rubric": [
+      "1p: $D_{60}$ listed",
+      "5p: covering pairs (deduct 1p per missing or wrong pair)",
+      "2p: minimum 1, maximum 60"
+     ],
+     "refs": [
+      "s4 p8",
+      "s4 p9",
+      "c9 p3",
+      "c9 p4",
+      "c9 p6"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 6,
+     "q": "Consider $PD(60) = D_{60} \\setminus \\{1, 60\\}$ with divisibility. Find its minimal and maximal elements. Does it have a minimum or a maximum? Is the order total?",
+     "answer": "Minimal: 2, 3, 5 (the primes; nothing in $PD(60)$ properly divides them). Maximal: 12, 20, 30 (no element of $PD(60)$ is a proper multiple of them).\nNo minimum (2 and 3 are both minimal; a minimum would be the only minimal element) and no maximum (three maximal elements).\nNot total: 2 and 3 are not comparable.",
+     "rubric": [
+      "2p: minimal 2, 3, 5",
+      "2p: maximal 12, 20, 30",
+      "1p: no minimum / maximum, justified",
+      "1p: not total, with an incomparable pair"
+     ],
+     "refs": [
+      "s4 p10",
+      "c9 p6",
+      "c9 p7"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Properties and closures of a relation",
+   "points": 15,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 6,
+     "q": "On $M = \\{1, 2, 3\\}$ let $\\rho = \\{(1,1), (1,2), (2,3), (3,1)\\}$. Decide whether $\\rho$ is reflexive, symmetric, antisymmetric, transitive. Justify each answer.",
+     "answer": "Reflexive: no, $(2,2) \\notin \\rho$.\nSymmetric: no, $(1,2) \\in \\rho$ but $(2,1) \\notin \\rho$.\nAntisymmetric: yes; the only pairs with $x \\neq y$ are $(1,2), (2,3), (3,1)$ and none of their reverses is in $\\rho$.\nTransitive: no, $(1,2), (2,3) \\in \\rho$ but $(1,3) \\notin \\rho$.",
+     "rubric": [
+      "1.5p: R no",
+      "1.5p: S no",
+      "1.5p: A yes",
+      "1.5p: T no"
+     ],
+     "refs": [
+      "s3 p5",
+      "c7 p2"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 9,
+     "q": "Compute $\\rho \\circ \\rho$, the reflexive closure, the symmetric closure and the transitive closure of $\\rho$.",
+     "answer": "$\\rho \\circ \\rho = \\{(x,z) \\mid \\exists y: (x,y) \\in \\rho, (y,z) \\in \\rho\\} = \\{(1,1), (1,2), (1,3), (2,1), (3,1), (3,2)\\}$.\nReflexive closure $\\rho \\cup \\Delta_M = \\{(1,1), (2,2), (3,3), (1,2), (2,3), (3,1)\\}$.\nSymmetric closure $\\rho \\cup \\rho^{-1} = \\{(1,1), (1,2), (2,1), (2,3), (3,2), (3,1), (1,3)\\}$.\nTransitive closure $\\rho \\cup \\rho^2 \\cup \\rho^3 \\cup \\dots$: $\\rho \\cup \\rho^2 = \\{(1,1), (1,2), (1,3), (2,1), (2,3), (3,1), (3,2)\\}$ misses only $(2,2)$ and $(3,3)$; $\\rho^3$ contains $(2,2)$ (from $(2,3) \\in \\rho$, $(3,2) \\in \\rho^2$) and $(3,3)$ (from $(3,1) \\in \\rho$, $(1,3) \\in \\rho^2$). So the transitive closure is $M \\times M$ (all 9 pairs): $1 \\to 2 \\to 3 \\to 1$ is a cycle through all elements.",
+     "rubric": [
+      "3p: $\\rho \\circ \\rho$ correct",
+      "1.5p: reflexive closure",
+      "1.5p: symmetric closure",
+      "3p: transitive closure $= M \\times M$"
+     ],
+     "refs": [
+      "s3 p6",
+      "s3 p7",
+      "c7 p1"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Composition of functions (theory)",
+   "points": 20,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 5,
+     "q": "Define: injective, surjective and bijective map $f : A \\to B$; the image $\\operatorname{Im} f$.",
+     "answer": "Injective: $\\forall x_1, x_2 \\in A$, $f(x_1) = f(x_2) \\Rightarrow x_1 = x_2$ (equivalently $x_1 \\neq x_2 \\Rightarrow f(x_1) \\neq f(x_2)$).\nSurjective: $\\forall y \\in B$ $\\exists x \\in A$ with $f(x) = y$, i.e. $\\operatorname{Im} f = B$.\nBijective: injective and surjective. $\\operatorname{Im} f = \\{f(x) \\mid x \\in A\\}$.",
+     "rubric": [
+      "2p: injective",
+      "2p: surjective",
+      "1p: bijective and $\\operatorname{Im} f$"
+     ],
+     "refs": [
+      "c3 p1",
+      "c2 p1"
+     ]
+    },
+    {
+     "id": "5b",
+     "points": 8,
+     "q": "Let $f : A \\to B$ and $g : B \\to C$. Prove: (i) if $g \\circ f$ is injective then $f$ is injective; (ii) if $g \\circ f$ is surjective then $g$ is surjective.",
+     "answer": "(i) Let $x_1, x_2 \\in A$ with $f(x_1) = f(x_2)$. Applying $g$: $g(f(x_1)) = g(f(x_2))$, i.e. $(g \\circ f)(x_1) = (g \\circ f)(x_2)$. Since $g \\circ f$ is injective, $x_1 = x_2$. So $f$ is injective.\n(ii) Let $z \\in C$. Since $g \\circ f$ is surjective there is $x \\in A$ with $g(f(x)) = z$. Then $y = f(x) \\in B$ satisfies $g(y) = z$. So $g$ is surjective.",
+     "rubric": [
+      "4p: (i)",
+      "4p: (ii)"
+     ],
+     "refs": [
+      "c3 p3",
+      "c3 p6"
+     ]
+    },
+    {
+     "id": "5c",
+     "points": 7,
+     "q": "Let $f : \\mathbb{N} \\to \\mathbb{N}$, $f(n) = n + 1$, and $g : \\mathbb{N} \\to \\mathbb{N}$, $g(0) = 0$, $g(n) = n - 1$ for $n \\ge 1$. Compute $g \\circ f$ and $f \\circ g$. Which of $f$, $g$, $g \\circ f$, $f \\circ g$ are injective, surjective?",
+     "answer": "$(g \\circ f)(n) = g(n + 1) = n$, so $g \\circ f = 1_{\\mathbb{N}}$: bijective.\n$(f \\circ g)(0) = f(0) = 1$, $(f \\circ g)(n) = n$ for $n \\ge 1$: not injective ($0 \\mapsto 1$, $1 \\mapsto 1$), not surjective (0 is not attained).\n$f$ is injective ($n + 1 = m + 1 \\Rightarrow n = m$) but not surjective ($0 \\notin \\operatorname{Im} f$). $g$ is surjective ($g(n + 1) = n$) but not injective ($g(0) = g(1) = 0$).\nThis agrees with 5b: $g \\circ f$ injective forces $f$ injective, $g \\circ f$ surjective forces $g$ surjective, but not the other way round.",
+     "rubric": [
+      "2p: $g \\circ f = 1_{\\mathbb{N}}$",
+      "2p: $f \\circ g$ and its properties",
+      "3p: properties of $f$ and $g$ with justification"
+     ],
+     "refs": [
+      "c3 p3",
+      "s2 p4",
+      "c3 p4"
+     ]
+    }
+   ]
+  }
+ ]
+}

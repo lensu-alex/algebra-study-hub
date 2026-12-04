@@ -1,0 +1,304 @@
+{
+ "id": "test04",
+ "title": "Practice test 4",
+ "kind": "practice",
+ "focus": "Midterm: gcd definition and Bezout-type proofs, Diophantine equation 203u + 77v = 14, equivalence relation on R* x R (lines through 0), set identities, characteristic functions, families of sets, ordered pairs, Fermat and Euler.",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "The gcd (theory)",
+   "points": 15,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 4,
+     "q": "Let $a, b \\in \\mathbb{Z}$. Define a greatest common divisor of $a$ and $b$. Why are any two greatest common divisors of $a$ and $b$ equal up to sign?",
+     "answer": "$d \\in \\mathbb{Z}$ is a gcd of $a$ and $b$ if (1) $d \\mid a$ and $d \\mid b$, and (2) every $d_1 \\in \\mathbb{Z}$ with $d_1 \\mid a$ and $d_1 \\mid b$ satisfies $d_1 \\mid d$.\nIf $d, d'$ are both gcds then by (2) $d \\mid d'$ and $d' \\mid d$, so they are associated in divisibility: $d' = \\pm d$. By convention $\\gcd(a,b)$ is the nonnegative one.",
+     "rubric": [
+      "2p: the two conditions of the definition",
+      "2p: $d \\mid d'$ and $d' \\mid d \\Rightarrow d' = \\pm d$"
+     ],
+     "refs": [
+      "c11 p1",
+      "c11 p2",
+      "c10 p2"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 6,
+     "q": "Prove: $\\gcd(a, b) = 1 \\iff$ there exist $u, v \\in \\mathbb{Z}$ with $ua + vb = 1$.",
+     "answer": "$\\Rightarrow$: by the extended Euclidean algorithm there are $u, v$ with $ua + vb = \\gcd(a, b) = 1$.\n$\\Leftarrow$: assume $ua + vb = 1$. If $d \\mid a$ and $d \\mid b$ then $d \\mid ua + vb = 1$, so $d = \\pm 1$. The only common divisors are $\\pm 1$, hence $\\gcd(a, b) = 1$.",
+     "rubric": [
+      "2p: $\\Rightarrow$ via extended Euclid (Bezout)",
+      "4p: $\\Leftarrow$: a common divisor divides the combination, hence divides 1"
+     ],
+     "refs": [
+      "c11 p7",
+      "c11 p4",
+      "c10 p4"
+     ]
+    },
+    {
+     "id": "1c",
+     "points": 5,
+     "q": "Prove: if $a \\mid bc$ and $\\gcd(a, b) = 1$, then $a \\mid c$.",
+     "answer": "From $\\gcd(a, b) = 1$: $1 = ua + vb$ for some $u, v \\in \\mathbb{Z}$. Multiply by $c$: $c = u \\cdot ac + v \\cdot bc$.\n$a \\mid ac$ and $a \\mid bc$, so $a$ divides the linear combination $u \\cdot ac + v \\cdot bc = c$.",
+     "rubric": [
+      "2p: Bezout relation for $a, b$",
+      "2p: multiplying by $c$",
+      "1p: conclusion via linear combinations"
+     ],
+     "refs": [
+      "c11 p10",
+      "c10 p4"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "A Diophantine equation with gcd 7",
+   "points": 20,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 10,
+     "q": "Find $\\gcd(203, 77)$ with Euclid's algorithm and one pair $(u_0, v_0)$ of integers with $203u_0 + 77v_0 = 14$.",
+     "answer": "$203 = 77 \\cdot 2 + 49$; $77 = 49 \\cdot 1 + 28$; $49 = 28 \\cdot 1 + 21$; $28 = 21 \\cdot 1 + 7$; $21 = 7 \\cdot 3 + 0$. $\\gcd = 7$.\n$7 = 28 - 21 = 28 - (49 - 28) = 2 \\cdot 28 - 49 = 2(77 - 49) - 49 = 2 \\cdot 77 - 3 \\cdot 49 = 2 \\cdot 77 - 3(203 - 2 \\cdot 77) = 8 \\cdot 77 - 3 \\cdot 203$.\nSo $203 \\cdot (-3) + 77 \\cdot 8 = 7$; multiplying by 2: $(u_0, v_0) = (-6, 16)$ (check: $-1218 + 1232 = 14$).",
+     "rubric": [
+      "4p: Euclid's algorithm, gcd 7",
+      "4p: back-substitution $7 = -3 \\cdot 203 + 8 \\cdot 77$",
+      "2p: multiplying by 2: $(-6, 16)$"
+     ],
+     "refs": [
+      "c11 p4",
+      "c11 p6",
+      "s5 p3",
+      "t2 p1"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 6,
+     "q": "Find all integer solutions of $203u + 77v = 14$.",
+     "answer": "Dividing by 7: $29u + 11v = 2$. Subtract $29 \\cdot (-6) + 11 \\cdot 16 = 2$: $29(u + 6) = -11(v - 16)$.\n$\\gcd(29, 11) = 1$, so $11 \\mid u + 6$: $u = -6 + 11k$, then $v = 16 - 29k$, $k \\in \\mathbb{Z}$.\nSolutions: $\\{(-6 + 11k,\\ 16 - 29k) \\mid k \\in \\mathbb{Z}\\}$.",
+     "rubric": [
+      "2p: division by the gcd",
+      "2p: coprimality argument",
+      "2p: final set"
+     ],
+     "refs": [
+      "s5 p4",
+      "t2 p2",
+      "t2 p3"
+     ]
+    },
+    {
+     "id": "2c",
+     "points": 4,
+     "q": "Is there a solution of $203u + 77v = 14$ with $u > 0$ and $v > 0$? Justify.",
+     "answer": "$u = -6 + 11k > 0 \\iff k \\ge 1$; $v = 16 - 29k > 0 \\iff k \\le 0$. Both cannot hold, so there is no such solution.\n(Directly: $u, v \\ge 1$ would give $203u + 77v \\ge 280 > 14$.)",
+     "rubric": [
+      "2p: conditions on $k$",
+      "2p: conclusion: no solution"
+     ],
+     "refs": [
+      "s5 p2"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "An equivalence relation on pairs",
+   "points": 25,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 6,
+     "q": "On $M = \\mathbb{R}^* \\times \\mathbb{R}$ define $(x, y) \\sim (a, b) \\iff \\frac{y}{x} = \\frac{b}{a}$. Prove that $\\sim$ is an equivalence relation.",
+     "answer": "Let $f : M \\to \\mathbb{R}$, $f(x, y) = \\frac{y}{x}$ (defined since $x \\neq 0$). Then $(x, y) \\sim (a, b) \\iff f(x, y) = f(a, b)$.\nR: $f(x,y) = f(x,y)$. S: $f(x,y) = f(a,b) \\Rightarrow f(a,b) = f(x,y)$. T: $f(x,y) = f(a,b)$ and $f(a,b) = f(m,n)$ give $f(x,y) = f(m,n)$. So $\\sim = \\sim_f$ is an equivalence relation.",
+     "rubric": [
+      "2p: reformulation with $f(x, y) = y/x$",
+      "4p: R, S, T"
+     ],
+     "refs": [
+      "c8 p10",
+      "s4 p4",
+      "t2 p6",
+      "t2 p7"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 7,
+     "q": "Find the class of $(1, 2)$ and the class of a general $(a, b) \\in M$. Describe them geometrically.",
+     "answer": "$(x, y) \\sim (1, 2) \\iff \\frac{y}{x} = 2 \\iff y = 2x$: $\\widehat{(1, 2)} = \\{(x, 2x) \\mid x \\in \\mathbb{R}^*\\}$, the line $y = 2x$ without the origin.\n$\\widehat{(a, b)} = \\{(x, \\frac{b}{a} x) \\mid x \\in \\mathbb{R}^*\\}$: the line through the origin with slope $\\frac{b}{a}$, without the origin (it has two pieces, $x > 0$ and $x < 0$).",
+     "rubric": [
+      "3p: $\\widehat{(1,2)}$",
+      "3p: $\\widehat{(a,b)}$",
+      "1p: geometric description (non-vertical line through 0 minus the origin)"
+     ],
+     "refs": [
+      "t2 p8",
+      "s4 p5",
+      "s4 p6"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 6,
+     "q": "Give a system of representatives for $\\sim$ and justify it.",
+     "answer": "$S = \\{(1, t) \\mid t \\in \\mathbb{R}\\}$. Each class $\\widehat{(a,b)}$ contains exactly one point with $x = 1$, namely $(1, \\frac{b}{a})$: it is in the class since $\\frac{b/a}{1} = \\frac{b}{a}$, and any $(1, t)$ in the class has $t = \\frac{b}{a}$.",
+     "rubric": [
+      "3p: correct set",
+      "3p: existence and uniqueness of the representative in each class"
+     ],
+     "refs": [
+      "c8 p2",
+      "s4 p4"
+     ]
+    },
+    {
+     "id": "3d",
+     "points": 6,
+     "q": "Show that the quotient set $M/\\sim$ is in bijection with $\\mathbb{R}$.",
+     "answer": "$\\operatorname{Im} f = \\mathbb{R}$: $f(1, t) = t$ for every $t \\in \\mathbb{R}$.\n$F : M/\\sim\\ \\to \\mathbb{R}$, $F(\\widehat{(x,y)}) = \\frac{y}{x}$. Well defined: equal classes mean $\\frac{y}{x} = \\frac{b}{a}$. Injective: $F(\\widehat{(x,y)}) = F(\\widehat{(a,b)}) \\Rightarrow (x,y) \\sim (a,b)$. Surjective: $t = F(\\widehat{(1,t)})$.\nThis is the general bijection $A/\\sim_f \\to \\operatorname{Im} f$ from the course.",
+     "rubric": [
+      "1p: $\\operatorname{Im} f = \\mathbb{R}$",
+      "2p: the map and well-definedness",
+      "3p: injective and surjective"
+     ],
+     "refs": [
+      "c8 p11",
+      "c8 p15",
+      "t2 p10"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Sets, characteristic functions, families of sets",
+   "points": 20,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 5,
+     "q": "Prove by double inclusion: $A \\setminus (B \\cup C) = (A \\setminus B) \\cap (A \\setminus C)$.",
+     "answer": "$\\subseteq$: let $x \\in A \\setminus (B \\cup C)$: $x \\in A$ and $x \\notin B \\cup C$, so $x \\notin B$ and $x \\notin C$. Then $x \\in A \\setminus B$ and $x \\in A \\setminus C$.\n$\\supseteq$: let $x \\in (A \\setminus B) \\cap (A \\setminus C)$: $x \\in A$, $x \\notin B$, $x \\notin C$, so $x \\notin B \\cup C$ and $x \\in A \\setminus (B \\cup C)$.\n(This is De Morgan's law $C_A(B \\cup C) = C_A B \\cap C_A C$ applied inside $A$.)",
+     "rubric": [
+      "2.5p: first inclusion",
+      "2.5p: second inclusion"
+     ],
+     "refs": [
+      "c1 p3",
+      "c1 p5",
+      "c1 p2"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 5,
+     "q": "Let $E$ be a set, $A, B \\subseteq E$ and $\\varphi_A$ the characteristic function of $A$. Show that $\\varphi_{A \\triangle B} = \\varphi_A + \\varphi_B - 2\\varphi_A \\varphi_B$.",
+     "answer": "Check the value at each $x \\in E$ in the four cases.\n$x \\in A$, $x \\in B$: right side $1 + 1 - 2 = 0$; $x \\notin A \\triangle B$, so the left side is 0.\n$x \\in A$, $x \\notin B$: $1 + 0 - 0 = 1$, and $x \\in A \\setminus B \\subseteq A \\triangle B$. Symmetric for $x \\in B \\setminus A$: 1.\n$x \\notin A$, $x \\notin B$: $0 = 0$.\nAlternatively: $A \\triangle B = (A \\cup B) \\setminus (A \\cap B)$, so $\\varphi_{A \\triangle B} = \\varphi_{A \\cup B} - \\varphi_{A \\cap B} = (\\varphi_A + \\varphi_B - \\varphi_A\\varphi_B) - \\varphi_A\\varphi_B$.",
+     "rubric": [
+      "4p: all four cases (or a correct algebraic derivation)",
+      "1p: conclusion that the functions are equal"
+     ],
+     "refs": [
+      "c2 p3",
+      "c2 p4",
+      "c1 p3"
+     ]
+    },
+    {
+     "id": "4c",
+     "points": 6,
+     "q": "Compute $\\bigcup_{n \\ge 1} \\left[\\frac{1}{n}, 3 - \\frac{1}{n}\\right]$ and $\\bigcap_{n \\ge 1} \\left(-\\frac{1}{n}, 2 + \\frac{1}{n}\\right)$.",
+     "answer": "Union: every interval is inside $(0, 3)$. Conversely, for $x \\in (0, 3)$ choose $n$ with $\\frac{1}{n} \\le \\min(x, 3 - x)$; then $x \\in [\\frac{1}{n}, 3 - \\frac{1}{n}]$. So the union is $(0, 3)$.\nIntersection: $[0, 2]$ is inside every $(-\\frac{1}{n}, 2 + \\frac{1}{n})$. If $x < 0$, choose $n$ with $\\frac{1}{n} \\le -x$, then $x \\notin (-\\frac{1}{n}, \\dots)$; if $x > 2$, choose $\\frac{1}{n} \\le x - 2$. So the intersection is $[0, 2]$.",
+     "rubric": [
+      "3p: union $= (0, 3)$ with justification",
+      "3p: intersection $= [0, 2]$ with justification"
+     ],
+     "refs": [
+      "c6 p2",
+      "c6 p1"
+     ]
+    },
+    {
+     "id": "4d",
+     "points": 4,
+     "q": "In the seminar the ordered pair is defined as $(a, b) = \\{a, \\{a, b\\}\\}$. Write $(1, 2)$ and $(2, 1)$ as sets and explain why they are different. How many elements does $\\mathcal{P}(\\{1, 2\\} \\times \\{1, 2\\})$ have?",
+     "answer": "$(1, 2) = \\{1, \\{1, 2\\}\\}$ and $(2, 1) = \\{2, \\{2, 1\\}\\} = \\{2, \\{1, 2\\}\\}$. $1 \\in (1, 2)$ but $1 \\notin (2, 1)$ (since $1 \\neq 2$ and $1 \\neq \\{1, 2\\}$), so they differ.\n$\\{1, 2\\} \\times \\{1, 2\\}$ has 4 elements, so its power set has $2^4 = 16$ elements.",
+     "rubric": [
+      "2p: the two sets and why they differ",
+      "2p: $2^4 = 16$"
+     ],
+     "refs": [
+      "s1 p1",
+      "s1 p2",
+      "c1 p6",
+      "c1 p7"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Fermat and Euler",
+   "points": 20,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 7,
+     "q": "Find the remainder of $123^{321}$ when divided by 7.",
+     "answer": "$123 = 17 \\cdot 7 + 4$, so $123^{321} \\equiv 4^{321} \\pmod 7$.\n$7 \\nmid 4$, Fermat: $4^6 \\equiv 1$. In fact already $4^3 = 64 = 9 \\cdot 7 + 1 \\equiv 1$.\n$321 = 3 \\cdot 107$, so $4^{321} = (4^3)^{107} \\equiv 1$. Remainder 1.",
+     "rubric": [
+      "2p: $123 \\equiv 4 \\pmod 7$",
+      "2p: Fermat (or $4^3 \\equiv 1$)",
+      "3p: remainder 1"
+     ],
+     "refs": [
+      "t2 p15",
+      "t2 p11",
+      "s6 p8"
+     ]
+    },
+    {
+     "id": "5b",
+     "points": 8,
+     "q": "Find the remainder of $2^{100}$ when divided by 45.",
+     "answer": "$45 = 3^2 \\cdot 5$, $\\varphi(45) = 45 \\cdot \\frac{2}{3} \\cdot \\frac{4}{5} = 24$, $\\gcd(2, 45) = 1$, so Euler gives $2^{24} \\equiv 1 \\pmod{45}$.\n$100 = 4 \\cdot 24 + 4$, so $2^{100} \\equiv 2^4 = 16 \\pmod{45}$. Remainder 16.",
+     "rubric": [
+      "3p: $\\varphi(45) = 24$",
+      "2p: Euler's theorem with $\\gcd(2, 45) = 1$",
+      "3p: remainder 16"
+     ],
+     "refs": [
+      "t2 p14",
+      "c13 p7",
+      "s5 p8"
+     ]
+    },
+    {
+     "id": "5c",
+     "points": 5,
+     "q": "Prove that $7 \\mid n^7 - n$ for every $n \\in \\mathbb{Z}$.",
+     "answer": "If $7 \\mid n$ then $7 \\mid n(n^6 - 1) = n^7 - n$.\nIf $7 \\nmid n$, Fermat gives $n^6 \\equiv 1 \\pmod 7$, so $n^7 - n = n(n^6 - 1) \\equiv n \\cdot 0 = 0$.\nIn both cases $7 \\mid n^7 - n$.",
+     "rubric": [
+      "2p: case $7 \\mid n$",
+      "3p: case $7 \\nmid n$ with Fermat"
+     ],
+     "refs": [
+      "s6 p8",
+      "c12 p4"
+     ]
+    }
+   ]
+  }
+ ]
+}
