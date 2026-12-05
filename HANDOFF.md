@@ -1,5 +1,7 @@
 # Handoff
 
+**Last change (2026-12-05):** exams.html also works without the local server (GitHub Pages): it reads `exams/bank/index.json` + the papers, you take a paper and mark yourself against the model answer and rubric (scores in localStorage). Run `python3 exams/make-index.py` after adding or removing a paper in exams/bank/.
+
 **State (2026-12-04):** Algebra study hub built from the CSA/TTCS hubs, for Dumitru I. Stamate's Algebraic
 Structures in Computer Science. Public repo, live on GitHub Pages: https://lensu-alex.github.io/algebra-study-hub/ (published
 2026-12-04 with the user's approval; credit to Daniel Rusu on the home page). Content complete for all 16 course-note documents, seminars 1-8 and tutoring 2.
