@@ -1,6 +1,10 @@
 # Handoff
 
-**Last change (2026-12-09):** (1) Collage-Classes updated Algebra/Courses/Rings.pdf on 2026-12-06 (week 10): c14 grew
+**Later 2026-12-09:** exercises are grouped by COURSE: each seminar/tutoring exercise is filed under the course it
+practises (data/drill-lessons.js, HUB_DRILL_LESSON id → course; check.js requires an entry for every one).
+Fermat/Euler and the rational root theorem are not stated in any course yet; those exercises sit under c13 / c16.
+
+**Earlier 2026-12-09:** (1) Collage-Classes updated Algebra/Courses/Rings.pdf on 2026-12-06 (week 10): c14 grew
 from 2 to 20 pages; all of them now have transcript, notes, typed slide, quiz/theory/formulas/glossary (writer-3 files).
 (2) Practice page (#/drills): 349 exercises for EVERY course, seminar and tutoring 2, grouped by lesson, with levels
 (Easy/Medium/Hard); the 65 exercises actually solved in the seminars/tutoring are typed out and highlighted
