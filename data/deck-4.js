@@ -309,8 +309,8 @@ s6: {
   ],
   2: [
     "# 17 in U(ℤ₅₄): number of units and Euclid",
-    "1. Prove that $\\hat{17}\\in U(\\mathbb{Z}_{54})$.",
-    "2. Find the inverse of $\\hat{17}$.",
+    "1. Prove that $\\widehat{17}\\in U(\\mathbb{Z}_{54})$.",
+    "2. Find the inverse of $\\widehat{17}$.",
     "3. $|U(\\mathbb{Z}_{54})|=\\,?$",
     "[sol] **3)** Factor: $54=2\\cdot27=2\\cdot3^3$ (divide repeatedly: $54\\,|\\,2$, $27\\,|\\,3$, $9\\,|\\,3$, $3\\,|\\,3$, $1$).",
     "| $$ |U(\\mathbb{Z}_{54})|=\\varphi(54)=54\\left(1-\\frac12\\right)\\left(1-\\frac13\\right)=54\\cdot\\frac12\\cdot\\frac23=18 $$",
@@ -322,16 +322,16 @@ s6: {
     "# The inverse of 17 in ℤ₅₄ is 35",
     "$17u+54v=1$:",
     "$$ \\begin{aligned} 1&=3-2\\cdot1=3-(17-3\\cdot5)\\\\ &=3-17+3\\cdot5=6\\cdot3-17\\\\ &=6\\cdot(54-17\\cdot3)-17\\\\ &=6\\cdot54-18\\cdot17-17\\\\ &=6\\cdot54-19\\cdot17=1 \\end{aligned} $$",
-    "$$ \\widehat{6\\cdot54}-\\widehat{19\\cdot17}=\\hat1 \\iff \\widehat{-19}\\cdot\\hat{17}=\\hat1 $$",
-    "$\\iff$ the inverse of $\\hat{17}$ is $\\widehat{-19}=\\widehat{54-19}=\\hat{35}$.",
+    "$$ \\widehat{6\\cdot54}-\\widehat{19\\cdot17}=\\hat1 \\iff \\widehat{-19}\\cdot\\widehat{17}=\\hat1 $$",
+    "$\\iff$ the inverse of $\\widehat{17}$ is $\\widehat{-19}=\\widehat{54-19}=\\widehat{35}$.",
     "## Same thing with congruences",
     "$$ \\underbrace{6\\cdot54}_{\\equiv\\,0}-19\\cdot17\\equiv1 \\pmod{54} \;\\Rightarrow\; -19\\cdot17\\equiv1 \\pmod{54} $$",
     "$-19$ is the inverse of $17$ modulo $54$:",
-    "$$ \\hat{17}^{-1}=\\widehat{-19}=\\hat{35} $$"
+    "$$ \\widehat{17}^{-1}=\\widehat{-19}=\\widehat{35} $$"
   ],
   4: [
     "# Why gcd = 1 means invertible in ℤₙ",
-    "[sol] **1)** Since $\\gcd(17,54)=1$ $\\Rightarrow$ $\\hat{17}\\in U(\\mathbb{Z}_{54})$.",
+    "[sol] **1)** Since $\\gcd(17,54)=1$ $\\Rightarrow$ $\\widehat{17}\\in U(\\mathbb{Z}_{54})$.",
     "[thm] For $\\hat a\\in\\mathbb{Z}_n$: $\\hat a\\in U(\\mathbb{Z}_n)\\iff\\gcd(a,n)=1$.",
     "To find the inverse, find one pair with",
     "$$ u\\cdot a+v\\cdot n=1 $$",

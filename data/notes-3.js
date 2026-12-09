@@ -118,7 +118,7 @@ c13: {
     "$\\hat{x}\\hat{y} = \\hat{1}$ means $xy + kn = 1$ for some integers $y, k$. By Bezout this happens exactly when $\\gcd(x, n) = 1$.",
     "! $U(\\mathbb{Z}_n) = \\{\\hat{x} \\mid \\gcd(x, n) = 1\\}$ and $|U(\\mathbb{Z}_n)| = \\varphi(n)$, **Euler's function** = how many of $0, 1, \\dots, n-1$ are coprime to $n$.",
     "! If $n = p_1^{a_1} \\cdots p_t^{a_t}$ then $\\varphi(n) = n\\left(1 - \\frac{1}{p_1}\\right) \\cdots \\left(1 - \\frac{1}{p_t}\\right)$.",
-    "- Example: $\\varphi(12) = 12 \\cdot \\frac{1}{2} \\cdot \\frac{2}{3} = 4$: the units are $\\hat{1}, \\hat{5}, \\hat{7}, \\hat{11}$.",
+    "- Example: $\\varphi(12) = 12 \\cdot \\frac{1}{2} \\cdot \\frac{2}{3} = 4$: the units are $\\hat{1}, \\hat{5}, \\hat{7}, \\widehat{11}$.",
     "- Finding an inverse: in $\\mathbb{Z}_7$, $\\hat{3} \\cdot \\hat{5} = \\widehat{15} = \\hat{1}$, so $\\hat{3}^{-1} = \\hat{5}$. For bigger numbers use the extended Euclidean algorithm to get $xy + kn = 1$."
   ],
   8: [

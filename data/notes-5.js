@@ -69,7 +69,7 @@ window.HUB_NOTES = Object.assign(window.HUB_NOTES || {}, {
       "Check: $-350 + 315 + 36 = 1$. (The notes reuse the letters $u, v, w$ for the numbers 70, 21, 18; they are not the coefficients here.)"
     ],
     2: [
-      "**Exercise:** 1) prove $\\hat{17} \\in U(\\mathbb{Z}_{54})$, 2) find its inverse, 3) compute $|U(\\mathbb{Z}_{54})|$.",
+      "**Exercise:** 1) prove $\\widehat{17} \\in U(\\mathbb{Z}_{54})$, 2) find its inverse, 3) compute $|U(\\mathbb{Z}_{54})|$.",
       "Notation: $\\hat{a}$ is the residue class of $a$ modulo $n$, $\\mathbb{Z}_n = \\{\\hat{0}, \\ldots, \\widehat{n-1}\\}$, and $U(\\mathbb{Z}_n)$ is the set of **units**: classes with a multiplicative inverse. $|X|$ is the number of elements.",
       "**3) Method: $|U(\\mathbb{Z}_n)| = \\varphi(n)$.** Factor $54 = 2 \\cdot 3^3$ (the column on the left is repeated division by primes), so $\\varphi(54) = 54 \\cdot \\frac{1}{2} \\cdot \\frac{2}{3} = 18$.",
       "**2) First step:** Euclid's algorithm for $\\gcd(17, 54)$: remainders $3, 2, 1, 0$, so the gcd is 1. (Same divisions as in seminar 5, page 1.)",
@@ -77,13 +77,13 @@ window.HUB_NOTES = Object.assign(window.HUB_NOTES || {}, {
     ],
     3: [
       "**Finding the inverse with extended Euclid.** Back-substitution gives $1 = 6 \\cdot 54 - 19 \\cdot 17$.",
-      "- Read this equation modulo 54: the term $6 \\cdot 54$ becomes $\\hat{0}$, so $\\widehat{-19} \\cdot \\hat{17} = \\hat{1}$.",
-      "- So $\\hat{17}^{-1} = \\widehat{-19} = \\widehat{54 - 19} = \\hat{35}$.",
+      "- Read this equation modulo 54: the term $6 \\cdot 54$ becomes $\\hat{0}$, so $\\widehat{-19} \\cdot \\widehat{17} = \\hat{1}$.",
+      "- So $\\widehat{17}^{-1} = \\widehat{-19} = \\widehat{54 - 19} = \\widehat{35}$.",
       "Check: $17 \\cdot 35 = 595 = 11 \\cdot 54 + 1$.",
       "! To invert $\\hat{a}$ in $\\mathbb{Z}_n$: find $ua + vn = 1$ with extended Euclid; then $\\hat{a}^{-1} = \\hat{u}$ (shift $u$ into $0, \\ldots, n-1$ if negative)."
     ],
     4: [
-      "**1)** Since $\\gcd(17, 54) = 1$, $\\hat{17}$ is a unit. The general argument:",
+      "**1)** Since $\\gcd(17, 54) = 1$, $\\widehat{17}$ is a unit. The general argument:",
       "- If $\\gcd(a, n) = 1$, Bezout gives $u a + v n = 1$. In $\\mathbb{Z}_n$, $\\hat{n} = \\hat{0}$, so $\\hat{u} \\cdot \\hat{a} + \\hat{0} = \\hat{1}$, i.e. $\\hat{a}^{-1} = \\hat{u}$.",
       "- (Conversely, if $\\hat{u}\\hat{a} = \\hat{1}$ then $ua - 1$ is a multiple of $n$, so any common divisor of $a$ and $n$ divides 1.)",
       "So the same Bezout equation proves invertibility (part 1) and gives the inverse (part 2)."

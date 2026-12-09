@@ -7,7 +7,7 @@ window.HUB_META = Object.assign(window.HUB_META || {}, {
   },
   s6: {
     title: "Seminar 6: units in Zn, Fermat and Carmichael numbers",
-    blurb: "Solved exercises on invertible classes in $\\mathbb{Z}_n$ (the inverse of $\\hat{17}$ in $\\mathbb{Z}_{54}$), when $\\mathbb{Z}_n$ is a field, last digits of huge powers, Fermat's theorem and primality test, and why 561 is a Carmichael number.",
+    blurb: "Solved exercises on invertible classes in $\\mathbb{Z}_n$ (the inverse of $\\widehat{17}$ in $\\mathbb{Z}_{54}$), when $\\mathbb{Z}_n$ is a field, last digits of huge powers, Fermat's theorem and primality test, and why 561 is a Carmichael number.",
     topics: ["gcd of three numbers", "inverse in Zn", "number of units, phi(n)", "Zn is a field iff n is prime", "last digits of a power", "Fermat's little theorem", "Fermat primality test", "Carmichael numbers"]
   },
   s7: {
