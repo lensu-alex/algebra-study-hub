@@ -1,10 +1,19 @@
 # Handoff
 
+**Last change (2026-12-09):** (1) Collage-Classes updated Algebra/Courses/Rings.pdf on 2026-12-06 (week 10): c14 grew
+from 2 to 20 pages; all of them now have transcript, notes, typed slide, quiz/theory/formulas/glossary (writer-3 files).
+(2) Practice page (#/drills): 349 exercises for EVERY course, seminar and tutoring 2, grouped by lesson, with levels
+(Easy/Medium/Hard); the 65 exercises actually solved in the seminars/tutoring are typed out and highlighted
+"From Seminar N" (field orig). Format: tools/EXERCISE-GUIDE.md; new files data/drills-11..15.js; old drills got frozen
+ids so saved progress survives. check.js validates drills, skips exams/bank/index.json. Fixed the t2 p9 note
+(Im f is not a system of representatives). Note: 151fmi.com links "Polynomials.pdf" but the repo file is still
+Polynomials_261124_224345.pdf, so our link is right.
+
 **Last change (2026-12-05):** exams.html also works without the local server (GitHub Pages): it reads `exams/bank/index.json` + the papers, you take a paper and mark yourself against the model answer and rubric (scores in localStorage). Run `python3 exams/make-index.py` after adding or removing a paper in exams/bank/.
 
 **State (2026-12-04):** Algebra study hub built from the CSA/TTCS hubs, for Dumitru I. Stamate's Algebraic
 Structures in Computer Science. Public repo, live on GitHub Pages: https://lensu-alex.github.io/algebra-study-hub/ (published
-2026-12-04 with the user's approval; credit to Daniel Rusu on the home page). Content complete for all 16 course-note documents, seminars 1-8 and tutoring 2.
+2026-12-04 with the user's approval; credit to Daniel Rusu on the home page). Content complete (as of 2026-12-09, Rings with 20 pages) for all 16 course-note documents, seminars 1-8 and tutoring 2.
 
 - Source: handwritten notes from github.com/DanielRusu25/Collage-Classes (Algebra/) + 151fmi.com tutoring-2.pdf.
   210 pages, each shown as a typed slide (data/deck-*.js; the scan is behind

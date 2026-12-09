@@ -143,6 +143,132 @@ c14: {
     "! If $A$ is a domain, then $\\text{char} A$ is 0 or a prime. Reason: if $\\text{char} A = ab$ with $1 < a, b$, then $(a \\cdot 1)(b \\cdot 1) = 0$ with both factors nonzero.",
     "- $\\mathbb{Z}_n$ is a domain $\\iff$ $n$ is prime.",
     "The notes say \"no trivial zero divisors\"; the intended phrase is \"no nontrivial zero divisors\" (0 itself is the trivial one)."
+  ],
+  3: [
+    "A new lecture (week 10) starts here: the formal definition of a **ring**, which pages 1-2 already used.",
+    "! A **ring** $(A, +, \\cdot)$ is a nonempty set with two operations $A \\times A \\to A$ such that: 1) $(A, +)$ is an abelian group, 2) $(A, \\cdot)$ is a monoid, 3) $\\cdot$ distributes over $+$ (next page).",
+    "$A \\times A \\to A$ says the operation takes two elements of $A$ and returns an element of $A$. $\\forall$ = \"for all\", $\\exists$ = \"there exists\", s.th. = such that.",
+    "- Abelian group: $+$ is associative, has a neutral element $0$, every $x$ has an opposite $-x$ with $x + (-x) = 0$, and $x + y = y + x$.",
+    "- The notes call $-x$ the \"symmetric\" of $x$: the general word for the inverse with respect to an operation. Example in $\\mathbb{Z}$: the symmetric of 5 is $-5$."
+  ],
+  4: [
+    "Continues the ring definition.",
+    "- 2) $(A, \\cdot)$ is a **monoid**: $\\cdot$ is associative and has a neutral element $1$ ($x \\cdot 1 = 1 \\cdot x = x$). Elements need NOT have inverses for $\\cdot$.",
+    "- 3) **Distributivity** on both sides: $x(y + z) = xy + xz$ and $(y + z)x = yx + zx$. Both are needed because $\\cdot$ may not be commutative.",
+    "! A ring is **commutative** if also $xy = yx$ for all $x, y$.",
+    "- $\\mathbb{Z}_n, \\mathbb{Z}, \\mathbb{Q}, \\mathbb{R}, \\mathbb{C}$ are commutative rings. $\\mathbb{H}$, the **quaternions** $a + bi + cj + dk$ with $i^2 = j^2 = k^2 = ijk = -1$, is a ring that is not commutative: $ij = k$ but $ji = -k$."
+  ],
+  5: [
+    "- $(\\mathbb{N}, +, \\cdot)$ is not a ring: $(\\mathbb{N}, +)$ is not a group, since e.g. 3 has no opposite in $\\mathbb{N}$.",
+    "! A **field** is a ring with $0 \\neq 1$ in which every nonzero $x$ is invertible: some $x'$ (written $x^{-1}$) has $x x' = x' x = 1$.",
+    "! $U(A)$ = the set of invertible elements (**units**) of $A$. Properties: $1 \\in U(A)$; a product of units is a unit, with $(xy)^{-1} = y^{-1} x^{-1}$ (order reversed); $(U(A), \\cdot)$ is a group.",
+    "- Examples: $U(\\mathbb{Z}) = \\{1, -1\\}$; $U(\\mathbb{Z}_6) = \\{\\hat{1}, \\hat{5}\\}$; $U(\\mathbb{Q}) = \\mathbb{Q} \\setminus \\{0\\}$.",
+    "The notes write \"i.e. X is invertible\"; they mean the element $x$."
+  ],
+  6: [
+    "Proof of the properties of $U(A)$ from the previous page.",
+    "- 1) $1 \\cdot 1 = 1$, so $1$ is its own inverse.",
+    "- 2) To show that $y^{-1} x^{-1}$ is the inverse of $xy$, multiply and regroup (associativity): $(xy)(y^{-1}x^{-1}) = x(yy^{-1})x^{-1} = xx^{-1} = 1$, and the same in the other order.",
+    "- 3) (not written out) $U(A)$ is a group: products stay in $U(A)$, $1 \\in U(A)$, associativity comes from the ring, and the inverse of a unit is again a unit.",
+    "! A ring $A$ is a field $\\iff 0 \\neq 1$ and $U(A) = A \\setminus \\{0\\}$.",
+    "The notes write \"$0 \\neq A$\" in the remark; it should be $0 \\neq 1$ (equivalently $A \\neq \\{0\\}$)."
+  ],
+  7: [
+    "! A **subring** of $A$ is a nonempty $B \\subseteq A$ closed under subtraction and multiplication ($x - y, xy \\in B$) that contains $1$. It is then a ring with the same operations.",
+    "- Example: $\\mathbb{Z} \\subseteq \\mathbb{Q}$ is a subring. The even numbers $2\\mathbb{Z}$ are closed under $-$ and $\\cdot$ but are not a subring, since $1 \\notin 2\\mathbb{Z}$.",
+    "$0_A$, $1_A$ just mean the zero and the one of the ring $A$, useful when several rings appear at once.",
+    "- $\\mathbb{Z}$ is not a field (2 has no inverse in $\\mathbb{Z}$). $\\mathbb{Q}, \\mathbb{R}, \\mathbb{C}$ are commutative fields. $\\mathbb{H}$ is a non-commutative field (also called a skew field): the definition on page 5 does not ask for commutativity.",
+    "- $\\mathbb{Z}_n$ is a field $\\iff n$ is prime (course 13).",
+    "- $\\mathbb{Q}(i)$ is even a field: $\\frac{1}{a + bi} = \\frac{a - bi}{a^2 + b^2}$ still has rational parts."
+  ],
+  8: [
+    "! The **Gaussian integers** $\\mathbb{Z}[i] = \\{a + bi \\mid a, b \\in \\mathbb{Z}\\}$ form a ring that is not a field. Its units are $U(\\mathbb{Z}[i]) = \\{1, -1, i, -i\\}$.",
+    "- Why only these: if $(a + bi)(c + di) = 1$, taking $|\\cdot|^2$ gives $(a^2 + b^2)(c^2 + d^2) = 1$, so $a^2 + b^2 = 1$. For example 2 is not a unit, since $\\frac{1}{2} \\notin \\mathbb{Z}[i]$.",
+    "- The notes first write $\\mathbb{Z}(i)$, then $\\mathbb{Z}[i]$; the usual notation is $\\mathbb{Z}[i]$.",
+    "! If $A$ is commutative, the polynomial ring $A[X]$ is a commutative ring, but never a field (for $A \\neq \\{0\\}$): $X$ has no inverse.",
+    "- Proof idea: if $X \\cdot f = 1$ with $f = a_n X^n + \\dots + a_0$, $a_n \\neq 0$, then $a_n X^{n+1} + \\dots + a_0 X = 1$; comparing the coefficients of $X^{n+1}$ gives $a_n = 0$ (next page). Even quicker: the free term is 0 on the left and 1 on the right.",
+    "The notes write $n \\geq 1$; only $n \\geq 0$ is known ($f$ could be a constant), and the argument works the same."
+  ],
+  9: [
+    "End of the proof: the coefficients of $X^{n+1}$ must agree, so $a_n = 0$, contradicting $a_n \\neq 0$. Hence $X \\notin U(A[X])$.",
+    "- Homework $U(A[X])$: if $A = K$ is a field, the units of $K[X]$ are exactly the nonzero constants, because $\\deg(fg) = \\deg f + \\deg g$ and $\\deg 1 = 0$. Over other rings there can be more: in $\\mathbb{Z}_4[X]$, $(\\hat{1} + \\hat{2}X)^2 = \\hat{1}$.",
+    "! $M_n(A)$, the $n \\times n$ matrices with entries in $A$, with matrix addition and multiplication, is a ring. For $n \\geq 2$ it is **not commutative**.",
+    "- Example in $M_2(\\mathbb{Z})$: $\\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}\\begin{pmatrix} 1 & 0 \\\\ 1 & 1 \\end{pmatrix} = \\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix}$, but in the other order the product is $\\begin{pmatrix} 1 & 1 \\\\ 1 & 2 \\end{pmatrix}$.",
+    "$(a_{ij})_{i,j = \\overline{1,n}}$ is the matrix with entry $a_{ij}$ in row $i$, column $j$; $\\overline{1,n}$ means \"from 1 to $n$\"."
+  ],
+  10: [
+    "! The **product ring** $A_1 \\times A_2$: pairs, with $+$ and $\\cdot$ done in each coordinate separately. Its zero is $(0, 0)$, its one is $(1, 1)$.",
+    "- Example in $\\mathbb{Z}_2 \\times \\mathbb{Z}_3$: $(\\hat{1}, \\hat{2}) + (\\hat{1}, \\hat{2}) = (\\hat{0}, \\hat{1})$ and $(\\hat{1}, \\hat{2}) \\cdot (\\hat{1}, \\hat{2}) = (\\hat{1}, \\hat{1})$.",
+    "- Exercise: $U(A_1 \\times A_2) = U(A_1) \\times U(A_2)$, because $(a_1, a_2)(b_1, b_2) = (1, 1)$ means $a_1 b_1 = 1$ and $a_2 b_2 = 1$. E.g. $U(\\mathbb{Z}_4 \\times \\mathbb{Z}_3)$ has $2 \\cdot 2 = 4$ elements.",
+    "! $A_1 \\times A_2$ (both nonzero) is never a field, even if $A_1$ and $A_2$ are fields: $(1, 0) \\cdot (0, 1) = (0, 0)$, so $(1, 0)$ is a nonzero zero divisor and cannot be invertible.",
+    "The notes write \"neutral element for $-$\" for $(1_{A_1}, 1_{A_2})$; it is the neutral element for $\\cdot$. They also write \"$A_1$ or $A_2$ are fields\"; meant \"$A_1$ and $A_2$\"."
+  ],
+  11: [
+    "- The **zero ring** $\\{0\\}$ is the only ring where $0 = 1$. The condition $0 \\neq 1$ in the field definition excludes it.",
+    "! A **ring homomorphism** $f: A_1 \\to A_2$ respects both operations and the one: $f(x + y) = f(x) + f(y)$, $f(xy) = f(x) f(y)$, $f(1_{A_1}) = 1_{A_2}$. A bijective one is a **ring isomorphism**. (\"Morfism de inele\" is Romanian for ring morphism.)",
+    "- Examples: $\\mathbb{Z} \\to \\mathbb{Z}_n$, $x \\mapsto \\hat{x}$ is a ring homomorphism (onto, not one-to-one). Complex conjugation $a + bi \\mapsto a - bi$ is a ring isomorphism $\\mathbb{C} \\to \\mathbb{C}$.",
+    "- Non-example: $f(x) = 2x$ on $\\mathbb{Z}$ respects $+$, but $f(1) = 2 \\neq 1$ and $f(1 \\cdot 1) = 2 \\neq 4 = f(1) f(1)$.",
+    "The notes write $f(1_{A_1}) = f(1_{A_2})$, which makes no sense ($f$ is not defined on $A_2$); it should be $f(1_{A_1}) = 1_{A_2}$."
+  ],
+  12: [
+    "! A composition of ring homomorphisms is a ring homomorphism; the inverse of a ring isomorphism is a ring isomorphism; a composition of isomorphisms is an isomorphism.",
+    "- The inverse of a composition reverses the order: $(g \\circ f)^{-1} = f^{-1} \\circ g^{-1}$ (undo $g$ first, then $f$; like taking off shoes before socks). The notes write $g^{-1} \\circ f^{-1}$, which is wrong: it is not even defined, since $f^{-1}$ lands in $A_1$ and $g^{-1}$ needs an input from $A_3$.",
+    "! A ring homomorphism between fields is always **injective**. Reason: if $x \\neq 0$ then $1 = f(1) = f(x x^{-1}) = f(x) f(x^{-1})$, so $f(x) \\neq 0$. Then $f(x) = f(y) \\Rightarrow f(x - y) = 0 \\Rightarrow x = y$.",
+    "(It is enough that $A_1$ is a field and $A_2 \\neq \\{0\\}$.) The notes also write $g: A_2 \\to a_3$; meant $A_3$."
+  ],
+  13: [
+    "New section: special elements of a commutative ring.",
+    "! $e$ is **idempotent** if $e^2 = e$. $0$ and $1$ always are. $\\text{Idem}(A)$ is the set of idempotents.",
+    "! $e$ idempotent $\\iff 1 - e$ idempotent: $(1 - e)^2 = 1 - 2e + e^2 = 1 - 2e + e = 1 - e$ (the notes stop just before using $e^2 = e$).",
+    "- Homework: in $\\mathbb{Z}_6$ the idempotents are $\\hat{0}, \\hat{1}, \\hat{3}, \\hat{4}$ ($9 \\equiv 3$, $16 \\equiv 4$; note $\\hat{4} = \\hat{1} - \\hat{3}$). In $\\mathbb{Z}_{20}$: $\\hat{0}, \\hat{1}, \\hat{5}, \\widehat{16}$ ($25 \\equiv 5$, $256 \\equiv 16$).",
+    "- Method: test every $x$ with $x^2 \\equiv x \\pmod{n}$, i.e. $n \\mid x(x - 1)$.",
+    "- If $e^2 = e$ then $e^3 = e \\cdot e^2 = e \\cdot e = e$, and by induction $e^k = e$ for every $k \\geq 1$."
+  ],
+  14: [
+    "! $x$ is **nilpotent** if $x^n = 0$ for some $n \\geq 1$; then all higher powers are 0 too. $N(A)$ = set of nilpotents.",
+    "- Examples: in $\\mathbb{Z}_8$, $\\hat{2}^3 = \\hat{0}$, and $N(\\mathbb{Z}_8) = \\{\\hat{0}, \\hat{2}, \\hat{4}, \\hat{6}\\}$. In $\\mathbb{Z}_{20}$, $\\widehat{10}^2 = \\hat{0}$. In $\\mathbb{Z}_6$ only $\\hat{0}$ is nilpotent.",
+    "- Homework idea: if $x_1^a = 0$ and $x_2^b = 0$, expand $(x_1 + x_2)^{a+b}$ with the binomial formula (page 16). Each term contains $x_1^i x_2^j$ with $i + j = a + b$, so $i \\geq a$ or $j \\geq b$, and the term is 0.",
+    "! $x$ is a **zero divisor** if $xy = 0$ for some $y \\neq 0$. With this wording 0 itself counts; the interesting ones are the nonzero ones.",
+    "! A commutative ring with no nonzero zero divisors is a **domain** (integral ring): $xy = 0 \\Rightarrow x = 0$ or $y = 0$. Usually one also asks $0 \\neq 1$. Examples: $\\mathbb{Z}$, every field, $\\mathbb{Z}_p$. Non-example: $\\mathbb{Z}_6$."
+  ],
+  15: [
+    "The characteristic again (defined on page 1), now written with $n \\cdot 1_A$.",
+    "! $\\text{char}(A) = \\min\\{n \\in \\mathbb{N}^* : n \\cdot 1_A = 0_A\\}$ if such an $n$ exists, otherwise $\\text{char}(A) = 0$ (the notes leave out the \"otherwise 0\" case here).",
+    "! **Proposition:** if $A$ is a domain, then $\\text{char} A$ is 0 or a prime.",
+    "- Proof by contradiction: suppose $\\text{char} A = n = n_1 n_2$ with $1 < n_1, n_2 < n$. Grouping the $n$ ones into $n_1$ groups of $n_2$ (distributivity) gives $n \\cdot 1_A = (n_1 \\cdot 1_A)(n_2 \\cdot 1_A)$. Continued on the next page.",
+    "- $n = 1$ cannot happen: it would mean $1 = 0$, the zero ring, which is not a domain."
+  ],
+  16: [
+    "End of the proof: $(n_1 \\cdot 1_A)(n_2 \\cdot 1_A) = 0$ in a domain forces $n_1 \\cdot 1_A = 0$ or $n_2 \\cdot 1_A = 0$, impossible since $n_1, n_2 < n$ and $n$ is the smallest such number. So $n$ is prime.",
+    "! Rule of signs: $x(-y) = (-x)y = -xy$ in every ring.",
+    "! **Binomial formula** when $xy = yx$: $(x + y)^n = \\sum_{k=0}^{n} C_n^k x^{n-k} y^k$, where $C_n^k = \\binom{n}{k}$ (\"$n$ choose $k$\").",
+    "- Commutativity matters: in general $(x + y)^2 = x^2 + xy + yx + y^2$, which is $x^2 + 2xy + y^2$ only if $xy = yx$ (false e.g. for matrices).",
+    "! If $xy = yx$ and $\\text{char} A = p$ is prime, then $(x + y)^p = x^p + y^p$ (the \"freshman's dream\").",
+    "- Example in $\\mathbb{Z}_5$: $(\\hat{1} + \\hat{2})^5 = \\hat{3}^5 = \\widehat{243} = \\hat{3}$ and $\\hat{1}^5 + \\hat{2}^5 = \\hat{1} + \\widehat{32} = \\hat{3}$."
+  ],
+  17: [
+    "Proof of $(x + y)^p = x^p + y^p$: in the binomial expansion every middle term vanishes, because $p$ divides $C_p^k$ for $1 \\leq k \\leq p - 1$ and $p \\cdot 1_A = 0$.",
+    "- Why $p \\mid C_p^k$: $C_p^k = p \\cdot \\frac{(p-1)!}{k!(p-k)!}$. Since $k, p - k < p$, no factor of $k!(p-k)!$ is divisible by the prime $p$, so $\\gcd(p, k!(p-k)!) = 1$. Then $k!(p-k)!$ divides $p \\cdot (p-1)!$ and is coprime to $p$, so it divides $(p-1)!$.",
+    "- Example: $C_5^1, \\dots, C_5^4 = 5, 10, 10, 5$, all multiples of 5. For a non-prime it fails: $C_4^2 = 6$ is not a multiple of 4.",
+    "- Applying the rule twice gives $(x + y)^{p^2} = x^{p^2} + y^{p^2}$, and in general $(x + y)^{p^k} = x^{p^k} + y^{p^k}$.",
+    "The notes write $C_n^k \\cdot 1_A$ in the first line and $(p - k!)$ in one denominator; meant $C_p^k$ and $(p - k)!$."
+  ],
+  18: [
+    "New topic: congruences of polynomials, the analogue of $\\mathbb{Z}_n$ for polynomials.",
+    "! Fix a **monic** $f \\in A[X]$ of degree $n \\geq 1$. Then $f_1 \\equiv f_2 \\bmod f \\iff f \\mid f_1 - f_2$, i.e. $f_1 - f_2 = f \\cdot g$ for some $g \\in A[X]$.",
+    "! This is an **equivalence relation** (the notes write \"equivalence class\"), and $f_1 \\equiv f_2 \\bmod f$ iff $f_1, f_2$ leave the same remainder when divided by $f$.",
+    "- The note-taker's question \"because $f$ is monic, such remainder always exists?\": yes. Division with remainder by $g$ works whenever $LC(g)$ is invertible (course 15), and here $LC(f) = 1$.",
+    "! $A[X]/(f)$ is the set of classes $\\hat{f_1}$ (the quotient set).",
+    "- Example in $\\mathbb{R}[X]$ with $f = X^2 + 1$: $X^3 + 2X + 1 \\equiv X + 1$, because $X^3 + 2X + 1 = X(X^2 + 1) + (X + 1)$."
+  ],
+  19: [
+    "! Every class of $A[X]/(f)$ contains exactly one polynomial of degree $< n = \\deg f$ (the remainder), so these polynomials $b_{n-1} X^{n-1} + \\dots + b_0$ form a **system of representatives**.",
+    "! Operations: $\\hat{f_1} + \\hat{f_2} = \\widehat{f_1 + f_2}$ and $\\hat{f_1} \\cdot \\hat{f_2} = \\widehat{f_1 f_2}$. They are **well defined**: the result does not depend on which polynomial we pick from each class (same idea as in $\\mathbb{Z}_n$).",
+    "- Example in $\\mathbb{R}[X]/(X^2 + 1)$: $\\widehat{2 + 3X} \\cdot \\widehat{1 + X} = \\widehat{3X^2 + 5X + 2} = \\widehat{5X - 1}$, since $X^2 \\equiv -1$. This is complex multiplication $(2 + 3i)(1 + i) = -1 + 5i$ with $X$ playing the role of $i$.",
+    "The page ends mid-sentence (\"from the ...\", meaning \"from the class\")."
+  ],
+  20: [
+    "This page is blank."
   ]
 },
 c15: {

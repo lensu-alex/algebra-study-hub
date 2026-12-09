@@ -302,9 +302,9 @@ window.HUB_NOTES = Object.assign(window.HUB_NOTES || {}, {
     9: [
       "**Problem (type: relation defined by a function, the \"kernel\" of $f$).** On $\\mathbb{R}$: $x \\sim y \\iff (x^2 + 2x + 5)^2 = (y^2 + 2y + 5)^2$, i.e. $f(x) = f(y)$ for $f(x) = (x^2 + 2x + 5)^2$. This relation is written $\\sim_f$.",
       "- **a)** R, S, T follow directly from the properties of $=$: $f(x) = f(x)$; $f(x) = f(y) \\Rightarrow f(y) = f(x)$; $f(x) = f(y)$ and $f(y) = f(z)$ give $f(x) = f(z)$.",
-      "- **c)** A system of representatives can be taken as the image: $\\operatorname{Im} f = [16, +\\infty)$, by the universal property of the quotient (\"prop. de universalitate\").",
+      "- **c)** The notes write $S = \\operatorname{Im} f = [16, +\\infty)$, citing the universal property (\"prop. de universalitate\"). That property says the classes are in bijection with $\\operatorname{Im} f$, but $\\operatorname{Im} f$ is not a system of representatives: the class $\\{0, -2\\}$ has no element in $[16, +\\infty)$. A correct system is $[-1, +\\infty)$ (see below).",
       "- Why 16: $x^2 + 2x + 5 = (x+1)^2 + 4 \\ge 4$, with minimum 4 at $x = -1$, and squaring keeps the order for positive numbers, so $f(x) \\ge 16$, and every value $\\ge 16$ is reached.",
-      "Concretely, $f(x) = f(y) \\iff (x+1)^2 = (y+1)^2 \\iff y = x$ or $y = -2 - x$, so each class is $\\{x, -2 - x\\}$, and $[-1, +\\infty)$ is also a system of representatives.",
+      "Concretely, $f(x) = f(y) \\iff (x+1)^2 = (y+1)^2 \\iff y = x$ or $y = -2 - x$, so each class is $\\{x, -2 - x\\}$, and $[-1, +\\infty)$ contains exactly one element of each class: a system of representatives.",
       "! Any function $f$ defines the equivalence $x \\sim_f y \\iff f(x) = f(y)$; its classes are the nonempty preimages $f^{-1}(\\{c\\})$."
     ],
     10: [
