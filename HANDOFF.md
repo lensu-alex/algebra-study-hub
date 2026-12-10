@@ -1,5 +1,7 @@
 # Handoff
 
+**2026-12-10:** practice exercises no longer show the method (field `topic`) next to the title; it is now the first hint ("Method: …"), before the written hints. Code in assets/app.js (hintsOf), same in both hubs.
+
 **Later 2026-12-09:** exercises are grouped by COURSE: each seminar/tutoring exercise is filed under the course it
 practises (data/drill-lessons.js, HUB_DRILL_LESSON id → course; check.js requires an entry for every one).
 Fermat/Euler and the rational root theorem are not stated in any course yet; those exercises sit under c13 / c16.
