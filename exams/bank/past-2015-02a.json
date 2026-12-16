@@ -1,0 +1,129 @@
+{
+ "id": "past-2015-02a",
+ "title": "Exam 6 Feb 2015 · variant 1",
+ "kind": "past",
+ "focus": "Real exam paper, Algebra, 06.02.2015 (first variant), from the collection subiecte-examene-vechi.pdf in github.com/Fusneica-FlorentinCristian/FMI-UniBuc, translated. The original prints no points: here every part is worth 15 (90 in total) and no time is given (2 hours suggested). Older, longer version of the course (groups were taught in sem. I). Topics: injective/surjective, the equivalence x² + 7x = y² + 7y, reflexive closure, a permutation in S13, Euler's theorem, cyclic groups. Permutations and cyclic groups are not in the notes yet.",
+ "minutes": 120,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Injectivity and the relation x² + 7x = y² + 7y",
+   "points": 30,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 15,
+     "q": "Define an injective function. Decide (with arguments) whether $f : \\mathbb{R}^2 \\to \\mathbb{R}$, $f(x, y) = 3xe^y$ is surjective.\nOn $\\mathbb{R}$ consider $x \\rho y \\iff x^2 + 7x = y^2 + 7y$. Show that $\\rho$ is an equivalence relation.",
+     "answer": "Injective: $f(u) = f(v) \\Rightarrow u = v$.\n$f$ is **surjective**: for $t \\in \\mathbb{R}$, $f(t/3, 0) = 3 \\cdot \\frac{t}{3} \\cdot e^0 = t$. (It is not injective: $f(0, 0) = f(0, 1) = 0$.)\n$\\rho$: with $g(x) = x^2 + 7x$, $x \\rho y \\iff g(x) = g(y)$, the relation \"same image under $g$\", which is always an equivalence: reflexive $g(x) = g(x)$, symmetric, transitive by the properties of $=$.",
+     "rubric": [
+      "3p: definition of injective",
+      "5p: surjective, with $f(t/3, 0) = t$",
+      "7p: $\\rho$ is reflexive, symmetric, transitive"
+     ],
+     "refs": [
+      "c3 p1",
+      "c8 p10",
+      "s3 p8"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 15,
+     "q": "For the relation $\\rho$ above: find the class $\\hat{\\sqrt 2}$, describe the quotient set $\\mathbb{R}/\\rho$ and give a complete and independent system of representatives.",
+     "answer": "$x^2 + 7x = y^2 + 7y \\iff (x - y)(x + y + 7) = 0 \\iff y = x$ or $y = -7 - x$.\nSo $\\hat x = \\{x, -7 - x\\}$: two elements, symmetric about $-\\frac{7}{2}$, except $\\widehat{-7/2} = \\{-\\frac{7}{2}\\}$.\n$\\hat{\\sqrt 2} = \\{\\sqrt 2, -7 - \\sqrt 2\\}$.\n$\\mathbb{R}/\\rho = \\{\\{x, -7 - x\\} : x \\ge -\\frac{7}{2}\\}$ (pairs of points symmetric about $-\\frac 72$).\nSystem of representatives: $[-\\frac{7}{2}, \\infty)$ (each class has exactly one element $\\ge -\\frac 72$); $(-\\infty, -\\frac 72]$ also works.",
+     "rubric": [
+      "4p: factorization $(x - y)(x + y + 7) = 0$",
+      "3p: $\\hat{\\sqrt 2} = \\{\\sqrt 2, -7 - \\sqrt 2\\}$",
+      "4p: description of $\\mathbb{R}/\\rho$ (incl. the class of $-7/2$)",
+      "4p: representatives $[-7/2, \\infty)$"
+     ],
+     "refs": [
+      "c8 p1",
+      "c8 p2",
+      "s3 p8"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Reflexive closure; a permutation in S13",
+   "points": 30,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 15,
+     "q": "Define: reflexive relation, reflexive closure of a relation. Given a relation $\\rho$ on a set $A$, what is its reflexive closure?",
+     "answer": "$\\rho \\subseteq A \\times A$ is reflexive if $x \\rho x$ for all $x \\in A$, i.e. $\\Delta_A = \\{(x, x) : x \\in A\\} \\subseteq \\rho$.\nThe reflexive closure of $\\rho$ is the smallest reflexive relation on $A$ containing $\\rho$ (the intersection of all reflexive relations containing $\\rho$).\nIt equals $\\rho \\cup \\Delta_A$: this is reflexive and contains $\\rho$, and every reflexive relation containing $\\rho$ contains $\\Delta_A$ and $\\rho$, hence $\\rho \\cup \\Delta_A$.",
+     "rubric": [
+      "4p: reflexive",
+      "5p: reflexive closure = smallest reflexive relation containing $\\rho$",
+      "6p: it is $\\rho \\cup \\Delta_A$, with the minimality argument"
+     ],
+     "refs": [
+      "c7 p1",
+      "c7 p2",
+      "s3 p6"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 15,
+     "q": "Let $\\sigma = \\begin{pmatrix} 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 \\\\ 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 2 & 3 & 1 \\end{pmatrix} \\in S_{13}$. Write $\\sigma$ as a product of transpositions and as a product of disjoint cycles. Compute $\\sigma^{4}$, $\\sigma^{-1}$, $\\varepsilon(\\sigma)$, $\\operatorname{ord}(\\sigma)$ and $\\sigma^{1025}$.",
+     "answer": "Following $1 \\to \\sigma(1) \\to \\dots$ until it closes, then the smallest unused number:\n$$\\sigma = (1\\,4\\,7\\,10\\,13)(2\\,5\\,8\\,11)(3\\,6\\,9\\,12).$$\nTranspositions, using $(a_1\\,a_2 \\dots a_k) = (a_1\\,a_k)(a_1\\,a_{k-1}) \\cdots (a_1\\,a_2)$ (composition from right to left):\n$$\\sigma = (1\\,13)(1\\,10)(1\\,7)(1\\,4)(2\\,11)(2\\,8)(2\\,5)(3\\,12)(3\\,9)(3\\,6)$$\n(10 transpositions).\nSign: $\\varepsilon(\\sigma) = (-1)^{10} = +1$ (a $k$-cycle has sign $(-1)^{k-1}$).\nOrder: $\\operatorname{ord}(\\sigma) = \\operatorname{lcm}(5, 4, 4) = 20$.\nInverse: reverse each cycle: $\\sigma^{-1} = (1\\,13\\,10\\,7\\,4)(2\\,11\\,8\\,5)(3\\,12\\,9\\,6)$.\n$\\sigma^{4}$: raise each cycle separately (a $k$-cycle to the power $m$ depends only on $m \\bmod k$): $\\sigma^{4} = (1\\,13\\,10\\,7\\,4)$.\n$\\sigma^{1025}$: since $\\sigma^{20} = e$ and $1025 = 20 \\cdot 51 + 5$, $\\sigma^{1025} = \\sigma^{5} = (2\\,5\\,8\\,11)(3\\,6\\,9\\,12)$.",
+     "rubric": [
+      "3p: disjoint cycles $(1\\,4\\,7\\,10\\,13)(2\\,5\\,8\\,11)(3\\,6\\,9\\,12)$",
+      "2p: a correct product of transpositions",
+      "2p: $\\varepsilon(\\sigma) = +1$ and $\\operatorname{ord}(\\sigma) = 20$",
+      "2p: $\\sigma^{-1}$ correct",
+      "2p: $\\sigma^{4}$ correct",
+      "4p: $\\sigma^{1025} = \\sigma^{5}$ reduced mod the order and computed"
+     ],
+     "refs": [],
+     "note": "Permutations are not in the course notes yet."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Euler; cyclic groups",
+   "points": 30,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 15,
+     "q": "Euler's theorem: statement and proof.",
+     "answer": "**Statement.** If $n \\ge 2$ and $a \\in \\mathbb{Z}$ with $\\gcd(a, n) = 1$, then $a^{\\varphi(n)} \\equiv 1 \\pmod n$.\n**Proof.** $\\gcd(a, n) = 1$ means $\\hat a \\in U(\\mathbb{Z}_n)$, the group of units of $\\mathbb{Z}_n$, which has $\\varphi(n)$ elements.\nGroup proof: by Lagrange, $\\operatorname{ord}(\\hat a)$ divides $|U(\\mathbb{Z}_n)| = \\varphi(n)$, so $\\hat a^{\\varphi(n)} = \\hat 1$.\nElementary proof: let $U(\\mathbb{Z}_n) = \\{\\hat r_1, \\dots, \\hat r_k\\}$, $k = \\varphi(n)$. Multiplication by $\\hat a$ is injective on $U(\\mathbb{Z}_n)$ (cancel by $\\hat a^{-1}$), hence a bijection, so $\\{\\hat a\\hat r_1, \\dots, \\hat a\\hat r_k\\} = \\{\\hat r_1, \\dots, \\hat r_k\\}$. Multiplying all elements: $\\hat a^k \\prod \\hat r_i = \\prod \\hat r_i$, and $\\prod \\hat r_i$ is a unit, so $\\hat a^k = \\hat 1$.",
+     "rubric": [
+      "4p: correct statement (with $\\gcd(a,n) = 1$)",
+      "3p: $\\hat a \\in U(\\mathbb{Z}_n)$, $|U(\\mathbb{Z}_n)| = \\varphi(n)$",
+      "6p: the argument (Lagrange, or the bijection $x \\mapsto ax$ and the product)",
+      "2p: conclusion"
+     ],
+     "refs": [
+      "c13 p7",
+      "s5 p7",
+      "s6 p7",
+      "t2 p11",
+      "t2 p14"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 15,
+     "q": "Decide whether the groups $\\mathbb{Z}_6 \\times \\mathbb{Z}_7$, $\\mathbb{Z}_6 \\times \\mathbb{Z}_8$ and $\\mathbb{R}$ (with $+$) are cyclic. Justify.",
+     "answer": "- $\\mathbb{Z}_6 \\times \\mathbb{Z}_7$: $\\gcd(6, 7) = 1$, so $(\\hat 1, \\hat 1)$ has order $\\operatorname{lcm}(6, 7) = 42 = |\\mathbb{Z}_6 \\times \\mathbb{Z}_7|$. **Cyclic** ($\\cong \\mathbb{Z}_{42}$).\n- $\\mathbb{Z}_6 \\times \\mathbb{Z}_8$: every element has order dividing $\\operatorname{lcm}(6, 8) = 24 < 48$, so no element generates it. **Not cyclic**.\n- $(\\mathbb{R}, +)$: a cyclic group $\\langle a \\rangle = a\\mathbb{Z}$ is countable, while $\\mathbb{R}$ is not (or: $\\frac{a}{2} \\notin a\\mathbb{Z}$ for $a \\ne 0$). **Not cyclic**.",
+     "rubric": [
+      "5p: $\\mathbb{Z}_6\\times\\mathbb{Z}_7$ cyclic (element of order 42)",
+      "5p: $\\mathbb{Z}_6\\times\\mathbb{Z}_8$ not cyclic (max order 24)",
+      "5p: $\\mathbb{R}$ not cyclic"
+     ],
+     "refs": [],
+     "note": "Groups are not in the course notes yet."
+    }
+   ]
+  }
+ ],
+ "date": "2015-02-06"
+}

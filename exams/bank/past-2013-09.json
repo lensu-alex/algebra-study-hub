@@ -1,0 +1,120 @@
+{
+ "id": "past-2013-09",
+ "title": "Exam 18 Sep 2013 (retake)",
+ "kind": "past",
+ "focus": "Real exam paper, Algebra, 18.09.2013 (September session, first variant), from the collection subiecte-examene-vechi.pdf in github.com/Fusneica-FlorentinCristian/FMI-UniBuc, translated. The original prints no points: here every part is worth 15 (90 in total) and no time is given (2 hours suggested). Older, longer version of the course (groups were taught in sem. I). Topics: subgroups of Z20, a permutation in S13, Z_mn ≅ Z_m × Z_n, elements of order 12 in Z180, one-sided ideals, idempotents of Z900. Groups and ideals are not in the notes yet.",
+ "minutes": 120,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Subgroups of Z20; a permutation in S13",
+   "points": 30,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 15,
+     "q": "Define a subgroup and list the subgroups of $\\mathbb{Z}_{20}$.",
+     "answer": "$H \\subseteq G$ is a subgroup of the group $(G, \\cdot)$ if $H \\ne \\emptyset$ and $x, y \\in H \\Rightarrow xy^{-1} \\in H$ (equivalently: $e \\in H$, closed under the operation and inverses), so $H$ is a group with the induced operation.\n$\\mathbb{Z}_{20}$ is cyclic, so it has exactly one subgroup of each order $d \\mid 20$, namely $\\langle \\widehat{20/d} \\rangle$. Divisors of 20: $1, 2, 4, 5, 10, 20$. Subgroups (6):\n$\\{\\hat 0\\}$, $\\langle \\widehat{10} \\rangle = \\{\\hat 0, \\widehat{10}\\}$, $\\langle \\hat 5 \\rangle = \\{\\hat 0, \\hat 5, \\widehat{10}, \\widehat{15}\\}$, $\\langle \\hat 4 \\rangle$ (5 elements), $\\langle \\hat 2 \\rangle$ (10 elements), $\\mathbb{Z}_{20}$.",
+     "rubric": [
+      "5p: definition of a subgroup",
+      "4p: one subgroup for each divisor of 20 (cyclic group)",
+      "6p: the 6 subgroups listed"
+     ],
+     "refs": [],
+     "note": "Groups are not in the course notes yet."
+    },
+    {
+     "id": "1b",
+     "points": 15,
+     "q": "Let $\\sigma = \\begin{pmatrix} 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 \\\\ 9 & 10 & 1 & 6 & 8 & 2 & 3 & 11 & 7 & 12 & 5 & 4 & 13 \\end{pmatrix} \\in S_{13}$. Write $\\sigma$ as a product of transpositions and as a product of disjoint cycles. Compute $\\sigma^{3}$, $\\sigma^{-1}$, $\\varepsilon(\\sigma)$, $\\operatorname{ord}(\\sigma)$ and $\\sigma^{1907}$.",
+     "answer": "Following $1 \\to \\sigma(1) \\to \\dots$ until it closes, then the smallest unused number:\n$$\\sigma = (1\\,9\\,7\\,3)(2\\,10\\,12\\,4\\,6)(5\\,8\\,11).$$\nTranspositions, using $(a_1\\,a_2 \\dots a_k) = (a_1\\,a_k)(a_1\\,a_{k-1}) \\cdots (a_1\\,a_2)$ (composition from right to left):\n$$\\sigma = (1\\,3)(1\\,7)(1\\,9)(2\\,6)(2\\,4)(2\\,12)(2\\,10)(5\\,11)(5\\,8)$$\n(9 transpositions).\nSign: $\\varepsilon(\\sigma) = (-1)^{9} = -1$ (a $k$-cycle has sign $(-1)^{k-1}$).\nOrder: $\\operatorname{ord}(\\sigma) = \\operatorname{lcm}(4, 5, 3) = 60$.\nInverse: reverse each cycle: $\\sigma^{-1} = (1\\,3\\,7\\,9)(2\\,6\\,4\\,12\\,10)(5\\,11\\,8)$.\n$\\sigma^{3}$: raise each cycle separately (a $k$-cycle to the power $m$ depends only on $m \\bmod k$): $\\sigma^{3} = (1\\,3\\,7\\,9)(2\\,4\\,10\\,6\\,12)$.\n$\\sigma^{1907}$: since $\\sigma^{60} = e$ and $1907 = 60 \\cdot 31 + 47$, $\\sigma^{1907} = \\sigma^{47} = (1\\,3\\,7\\,9)(2\\,12\\,6\\,10\\,4)(5\\,11\\,8)$.",
+     "rubric": [
+      "3p: disjoint cycles $(1\\,9\\,7\\,3)(2\\,10\\,12\\,4\\,6)(5\\,8\\,11)$",
+      "2p: a correct product of transpositions",
+      "2p: $\\varepsilon(\\sigma) = -1$ and $\\operatorname{ord}(\\sigma) = 60$",
+      "2p: $\\sigma^{-1}$ correct",
+      "2p: $\\sigma^{3}$ correct",
+      "4p: $\\sigma^{1907} = \\sigma^{47}$ reduced mod the order and computed"
+     ],
+     "refs": [],
+     "note": "Permutations are not in the course notes yet."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Z_mn ≅ Z_m × Z_n; elements of order 12 in Z180",
+   "points": 30,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 15,
+     "q": "Prove that, for $m, n \\in \\mathbb{N}^*$, if $\\mathbb{Z}_{mn} \\simeq \\mathbb{Z}_m \\times \\mathbb{Z}_n$ (as groups) then $\\gcd(m, n) = 1$.",
+     "answer": "$\\mathbb{Z}_{mn}$ is cyclic: $\\hat 1$ has order $mn$. An isomorphism preserves orders, so $\\mathbb{Z}_m \\times \\mathbb{Z}_n$ would have an element of order $mn$.\nBut for every $(a, b) \\in \\mathbb{Z}_m \\times \\mathbb{Z}_n$, with $l = \\operatorname{lcm}(m, n)$: $l(a, b) = (la, lb) = (0, 0)$ because $m \\mid l$ and $n \\mid l$. So every element has order dividing $l$, hence at most $l$.\nThen $mn \\le l = \\frac{mn}{\\gcd(m, n)}$, which forces $\\gcd(m, n) = 1$.",
+     "rubric": [
+      "4p: $\\mathbb{Z}_{mn}$ has an element of order $mn$ and isomorphisms preserve orders",
+      "6p: every element of $\\mathbb{Z}_m \\times \\mathbb{Z}_n$ is killed by $\\operatorname{lcm}(m,n)$",
+      "5p: $mn \\le \\operatorname{lcm}(m,n) = mn/\\gcd(m,n)$, so $\\gcd = 1$"
+     ],
+     "refs": [
+      "c11 p11"
+     ],
+     "note": "Groups are not in the course notes yet."
+    },
+    {
+     "id": "2b",
+     "points": 15,
+     "q": "Find the elements of order 12 in $\\mathbb{Z}_{180}$.",
+     "answer": "$\\operatorname{ord}(\\hat k) = \\frac{180}{\\gcd(k, 180)}$. Order 12 $\\iff \\gcd(k, 180) = 15 \\iff k = 15j$ with $\\gcd(j, 12) = 1$, $0 \\le j < 12$, i.e. $j \\in \\{1, 5, 7, 11\\}$.\nElements: $\\widehat{15}, \\widehat{75}, \\widehat{105}, \\widehat{165}$ ($\\varphi(12) = 4$ of them, the generators of the subgroup $\\langle \\widehat{15} \\rangle$ of order 12).",
+     "rubric": [
+      "5p: $\\operatorname{ord}(\\hat k) = 180/\\gcd(k,180)$",
+      "4p: $\\gcd(k, 180) = 15$",
+      "6p: $15, 75, 105, 165$"
+     ],
+     "refs": [],
+     "note": "Groups are not in the course notes yet."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "One-sided ideals; idempotents of Z900",
+   "points": 30,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 15,
+     "q": "Give an example of a right ideal that is not a left ideal.",
+     "answer": "In $M_2(\\mathbb{R})$ take $I = \\left\\{\\begin{pmatrix} a & b \\\\ 0 & 0 \\end{pmatrix} : a, b \\in \\mathbb{R}\\right\\}$ (second row zero).\nRight ideal: it is an additive subgroup and $\\begin{pmatrix} a & b \\\\ 0 & 0 \\end{pmatrix} M$ still has second row zero for any $M$.\nNot a left ideal: $\\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix}\\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix} = \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix} \\notin I$.",
+     "rubric": [
+      "5p: a correct example (noncommutative ring)",
+      "5p: proof it is a right ideal",
+      "5p: counterexample for left ideal"
+     ],
+     "refs": [
+      "c14 p9"
+     ],
+     "note": "Ideals are not in the course notes yet."
+    },
+    {
+     "id": "3b",
+     "points": 15,
+     "q": "Find the idempotent elements of the ring $\\mathbb{Z}_{900}$.",
+     "answer": "$900 = 4 \\cdot 9 \\cdot 25$, and by the CRT $\\mathbb{Z}_{900} \\cong \\mathbb{Z}_4 \\times \\mathbb{Z}_9 \\times \\mathbb{Z}_{25}$. In $\\mathbb{Z}_{p^k}$ the only idempotents are $0, 1$ ($e(e - 1) \\equiv 0$ and $e$, $e - 1$ are coprime, so $p^k$ divides one of them). So there are $2^3 = 8$ idempotents: $e \\bmod 4, 9, 25 \\in \\{0, 1\\}$ each.\nSolving the congruences:\n$(0,0,0) \\to 0$, $(1,1,1) \\to 1$, $(1,0,0) \\to 225$, $(0,1,0) \\to 100$, $(0,0,1) \\to 576$, $(1,1,0) \\to 325$, $(1,0,1) \\to 801$, $(0,1,1) \\to 676$.\nIdempotents: $\\hat 0, \\hat 1, \\widehat{100}, \\widehat{225}, \\widehat{325}, \\widehat{576}, \\widehat{676}, \\widehat{801}$. (Check e.g. $225^2 = 50625 = 56 \\cdot 900 + 225$.)",
+     "rubric": [
+      "4p: $e(e-1) \\equiv 0$ and the CRT splitting",
+      "3p: 8 idempotents",
+      "8p: the 8 values $0, 1, 100, 225, 325, 576, 676, 801$"
+     ],
+     "refs": [
+      "c14 p13",
+      "c14 p10",
+      "c13 p7"
+     ]
+    }
+   ]
+  }
+ ],
+ "date": "2013-09-18"
+}

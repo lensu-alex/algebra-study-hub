@@ -1,0 +1,278 @@
+{
+ "id": "past-2025-s13",
+ "title": "Exam 27 Jan 2025 · series 13",
+ "kind": "past",
+ "focus": "Real exam paper, Algebraic Structures in Computer Science, series 13, 27.01.2025 (photo shared in github.com/tudororor/FMI-UNIBUC-LICENTA-INFO-GRUPA-34-2024-2027), translated. Original: 9 points + 1 point given, 2 h 30 min; points here are ×10. Topics: piecewise function, 12!, Bezout and an order in U(Z50), division and inverse in R[x]/(g), factoring over Z2, orders in Z3×Z5×Z12, a permutation in S12. Groups and permutations (6, 7) are not in the notes yet.",
+ "minutes": 150,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "A piecewise function",
+   "points": 15,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 7,
+     "q": "Let $f : \\mathbb{R} \\to \\mathbb{R}$,\n$$f(x) = \\begin{cases} x + 2, & x \\le -1 \\\\ -\\frac{2}{3}x + \\frac{4}{3}, & -1 < x \\le 5 \\\\ x^2 - 2x - 20, & x > 5. \\end{cases}$$\nIs $f$ injective? Is it surjective?",
+     "answer": "Image of each branch:\n- $x \\le -1$: $x + 2$ is increasing, so the branch takes all values in $(-\\infty, 1]$.\n- $-1 < x \\le 5$: $-\\frac{2}{3}x + \\frac{4}{3}$ is decreasing; at $x \\to -1^+$ it tends to $2$ (not reached), at $x = 5$ it equals $-2$. Image $[-2, 2)$.\n- $x > 5$: the parabola $x^2 - 2x - 20$ has vertex at $x = 1$, so it is increasing on $(5, \\infty)$; at $x = 5$ it would be $-5$ (not reached). Image $(-5, \\infty)$.\n\n**Not injective:** $f(-2) = 0$, $f(2) = -\\frac{4}{3} + \\frac{4}{3} = 0$ and $f(1 + \\sqrt{21}) = 0$ (since $1 + \\sqrt{21} \\approx 5.58 > 5$ is a root of $x^2 - 2x - 20$). So $0$ has three preimages.\n\n**Surjective:** $\\operatorname{Im} f = (-\\infty, 1] \\cup [-2, 2) \\cup (-5, \\infty) = \\mathbb{R}$ (already the first and the last branch cover $\\mathbb{R}$). So $f$ is surjective, not injective.",
+     "rubric": [
+      "3p: the image of each branch: $(-\\infty,1]$, $[-2,2)$, $(-5,\\infty)$",
+      "2p: not injective, with two points with the same value (e.g. $f(-2) = f(2) = 0$)",
+      "2p: surjective, because the union of the images is $\\mathbb{R}$"
+     ],
+     "refs": [
+      "c3 p1",
+      "s2 p5",
+      "s3 p1",
+      "s3 p3",
+      "t2 p4"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 8,
+     "q": "Find $f([-3, 6])$ and $f^{-1}((0, 1])$.",
+     "answer": "**$f([-3, 6])$**, branch by branch:\n- $[-3, -1]$: $x + 2$ gives $[-1, 1]$.\n- $(-1, 5]$: gives $[-2, 2)$.\n- $(5, 6]$: increasing from $-5$ (not reached) to $f(6) = 36 - 12 - 20 = 4$, so $(-5, 4]$.\nUnion: $f([-3, 6]) = (-5, 4]$.\n\n**$f^{-1}((0, 1])$**, solve $0 < f(x) \\le 1$ on each branch:\n- $x \\le -1$: $0 < x + 2 \\le 1 \\iff -2 < x \\le -1$.\n- $-1 < x \\le 5$: $0 < -\\frac{2}{3}x + \\frac{4}{3} \\le 1 \\iff \\frac{1}{2} \\le x < 2$ (inside $(-1, 5]$).\n- $x > 5$: $x^2 - 2x - 20 > 0 \\iff x > 1 + \\sqrt{21}$, and $x^2 - 2x - 20 \\le 1 \\iff x^2 - 2x - 21 \\le 0 \\iff x \\le 1 + \\sqrt{22}$. So $(1 + \\sqrt{21}, 1 + \\sqrt{22}]$.\n$$f^{-1}((0, 1]) = (-2, -1] \\cup \\left[\\tfrac{1}{2}, 2\\right) \\cup (1 + \\sqrt{21}, 1 + \\sqrt{22}].$$",
+     "rubric": [
+      "4p: $f([-3,6]) = (-5, 4]$ (branch images $[-1,1]$, $[-2,2)$, $(-5,4]$)",
+      "1p: $(-2, -1]$ from the first branch",
+      "1p: $[1/2, 2)$ from the second branch",
+      "2p: $(1+\\sqrt{21}, 1+\\sqrt{22}]$ from the third branch"
+     ],
+     "refs": [
+      "c4 p1",
+      "c4 p2",
+      "s2 p6",
+      "s3 p4",
+      "t2 p5",
+      "t2 p6"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Trailing zeros of 12!",
+   "points": 10,
+   "parts": [
+    {
+     "id": "2",
+     "points": 10,
+     "q": "Find the largest natural number $k$ such that $10^k$ divides $N = 12!$. What are the last three digits of $N$ before its trailing zeros?",
+     "answer": "Prime factorization (Legendre): the exponent of $2$ in $12!$ is $\\lfloor 12/2 \\rfloor + \\lfloor 12/4 \\rfloor + \\lfloor 12/8 \\rfloor = 6 + 3 + 1 = 10$; the exponent of $5$ is $\\lfloor 12/5 \\rfloor = 2$. So $12! = 2^{10} \\cdot 3^5 \\cdot 5^2 \\cdot 7 \\cdot 11$.\n$10^k = 2^k 5^k$ divides $N$ iff $k \\le \\min(10, 2) = 2$. So $k = 2$.\nThen $N / 100 = 2^8 \\cdot 3^5 \\cdot 7 \\cdot 11 = 4790016$, and it is not divisible by 10. Its last three digits: $N/100 \\bmod 1000 = 16$, i.e. $\\mathbf{016}$ (indeed $12! = 479001600$).\nMod-1000 computation without the full product: $2^8 \\cdot 3^5 = 256 \\cdot 243 = 62208 \\equiv 208$, $208 \\cdot 77 = 16016 \\equiv 16 \\pmod{1000}$.",
+     "rubric": [
+      "3p: exponents of 2 and 5 in $12!$ (10 and 2)",
+      "3p: $k = 2$",
+      "4p: last three digits before the zeros: 016 (from $N/100 \\equiv 16 \\pmod{1000}$)"
+     ],
+     "refs": [
+      "c12 p5",
+      "c12 p8",
+      "c12 p9"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Bezout coefficients and an order in U(Z50)",
+   "points": 15,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 5,
+     "q": "Let $a = 29$, $b = 50$, $d = \\gcd(a, b)$. Find the smallest $u \\in \\mathbb{N}$ for which there is $v \\in \\mathbb{Z}$ with $ua + vb = d$.",
+     "answer": "Euclid: $50 = 29 \\cdot 1 + 21$, $29 = 21 \\cdot 1 + 8$, $21 = 8 \\cdot 2 + 5$, $8 = 5 + 3$, $5 = 3 + 2$, $3 = 2 + 1$. So $d = 1$.\nBack-substitution gives $1 = 19 \\cdot 29 - 11 \\cdot 50$ (check: $551 - 550 = 1$).\nAll solutions: $u = 19 + 50k$, $v = -11 - 29k$, $k \\in \\mathbb{Z}$ (because $\\gcd(29, 50) = 1$).\nThe smallest $u \\in \\mathbb{N}$: $k = 0$, $u = 19$ (with $v = -11$).",
+     "rubric": [
+      "2p: $d = 1$ and one Bezout pair, e.g. $(19, -11)$",
+      "2p: general solution $u = 19 + 50k$, $v = -11 - 29k$",
+      "1p: smallest natural $u = 19$"
+     ],
+     "refs": [
+      "c11 p4",
+      "c11 p6",
+      "s5 p1",
+      "s5 p2"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 5,
+     "q": "Find the smallest $v \\in \\mathbb{N}$ for which there is $u \\in \\mathbb{Z}$ with $ua + vb = d$.",
+     "answer": "From $v = -11 - 29k \\ge 0$ we need $k \\le -1$; the smallest such $v$ is at $k = -1$: $v = 18$, $u = -31$.\nCheck: $29 \\cdot (-31) + 50 \\cdot 18 = -899 + 900 = 1$. So $v = 18$.",
+     "rubric": [
+      "3p: uses the general solution to find the range of $k$",
+      "2p: $v = 18$ (with $u = -31$)"
+     ],
+     "refs": [
+      "s5 p2",
+      "t2 p3"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 5,
+     "q": "Find the order of the element $\\widehat{29}$ in the multiplicative group $(U(\\mathbb{Z}_{50}), \\cdot)$ of the invertible elements of the ring $\\mathbb{Z}_{50}$.",
+     "answer": "$\\gcd(29, 50) = 1$, so $\\widehat{29} \\in U(\\mathbb{Z}_{50})$, a group with $\\varphi(50) = 50 \\cdot \\frac{1}{2} \\cdot \\frac{4}{5} = 20$ elements. The order divides 20 (Lagrange), so it is one of $1, 2, 4, 5, 10, 20$.\nPowers mod 50: $29^2 = 841 \\equiv 41$, $29^4 \\equiv 41^2 = 1681 \\equiv 31$, $29^5 \\equiv 31 \\cdot 29 = 899 \\equiv 49 = -1$, so $29^{10} \\equiv 1$.\n$29^1, 29^2, 29^5 \\ne 1$ and $29^4 \\ne 1$, $29^{10} = 1$, so $\\operatorname{ord}(\\widehat{29}) = 10$.",
+     "rubric": [
+      "1p: $|U(\\mathbb{Z}_{50})| = \\varphi(50) = 20$, so the order divides 20",
+      "3p: correct powers ($29^2 \\equiv 41$, $29^5 \\equiv -1$, $29^{10} \\equiv 1$)",
+      "1p: order 10"
+     ],
+     "refs": [
+      "c13 p7",
+      "s5 p8",
+      "s6 p2",
+      "s6 p7"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Polynomials and the ring R[x]/(g)",
+   "points": 15,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 5,
+     "q": "Let $f = x^4 + 2x^3 - x^2 + 3x + 1$ and $g = x^2 + x + 1$ in $\\mathbb{R}[x]$. Find the quotient and the remainder of the division of $f$ by $g$.",
+     "answer": "Long division: $x^4 + 2x^3 - x^2 + 3x + 1 - x^2 g = x^3 - 2x^2 + 3x + 1$; minus $x \\cdot g$: $-3x^2 + 2x + 1$; minus $(-3) g$: $5x + 4$.\nQuotient $q = x^2 + x - 3$, remainder $r = 5x + 4$. Check: $(x^2 + x - 3)(x^2 + x + 1) + 5x + 4 = x^4 + 2x^3 - x^2 - 2x - 3 + 5x + 4 = f$.",
+     "rubric": [
+      "3p: quotient $x^2 + x - 3$",
+      "2p: remainder $5x + 4$"
+     ],
+     "refs": [
+      "c15 p8",
+      "s8 p7"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 4,
+     "q": "Find $\\gcd(f, g)$.",
+     "answer": "Euclid: $\\gcd(f, g) = \\gcd(g, 5x + 4)$. The root of $5x + 4$ is $-\\frac{4}{5}$ and $g(-\\frac{4}{5}) = \\frac{16}{25} - \\frac{4}{5} + 1 = \\frac{21}{25} \\ne 0$, so the next remainder is the nonzero constant $\\frac{21}{25}$. Hence $\\gcd(f, g) = 1$ (f and g are coprime).\n(Also: $g$ has discriminant $-3 < 0$, so it is irreducible over $\\mathbb{R}$, and $g \\nmid f$ because the remainder is nonzero.)",
+     "rubric": [
+      "2p: Euclid step $\\gcd(g, 5x+4)$ and the constant remainder $21/25$",
+      "2p: $\\gcd(f,g) = 1$"
+     ],
+     "refs": [
+      "c16 p3",
+      "c16 p4",
+      "s8 p4",
+      "s8 p5"
+     ]
+    },
+    {
+     "id": "4c",
+     "points": 6,
+     "q": "In the ring $A = \\mathbb{R}[x]/(g)$, find the zero divisors and the inverse of $\\widehat{f}$, if it exists.",
+     "answer": "$g = x^2 + x + 1$ has no real roots (discriminant $-3$), so it is irreducible over $\\mathbb{R}$ and $A = \\mathbb{R}[x]/(g)$ is a field ($\\cong \\mathbb{C}$). A field has no zero divisors other than $0$ (nonzero zero divisors: none).\nConcretely: if $\\widehat{a}\\,\\widehat{b} = \\widehat{0}$ then $g \\mid ab$, and since $g$ is irreducible, $g \\mid a$ or $g \\mid b$.\n$\\widehat{f} = \\widehat{5x + 4}$. Look for $\\widehat{\\alpha x + \\beta}$ with $(5x + 4)(\\alpha x + \\beta) \\equiv 1$. Using $x^2 \\equiv -x - 1$: $(5x+4)(\\alpha x + \\beta) = 5\\alpha x^2 + (5\\beta + 4\\alpha)x + 4\\beta \\equiv (5\\beta - \\alpha)x + (4\\beta - 5\\alpha)$.\nSo $5\\beta - \\alpha = 0$, $4\\beta - 5\\alpha = 1$: $\\alpha = 5\\beta$, $-21\\beta = 1$, $\\beta = -\\frac{1}{21}$, $\\alpha = -\\frac{5}{21}$.\n$$\\widehat{f}^{-1} = \\widehat{-\\tfrac{5}{21}x - \\tfrac{1}{21}}.$$\nCheck: $(5x + 4)(-5x - 1) = -25x^2 - 25x - 4 \\equiv 25 - 4 = 21$, divided by 21 gives 1.",
+     "rubric": [
+      "2p: $g$ irreducible over $\\mathbb{R}$, so $A$ is a field and has no nonzero zero divisors",
+      "1p: replaces $\\widehat f$ by $\\widehat{5x+4}$",
+      "3p: inverse $\\widehat{-\\frac{5}{21}x - \\frac{1}{21}}$ (with a check)"
+     ],
+     "refs": [
+      "c14 p14",
+      "c14 p18",
+      "c14 p19",
+      "c16 p6"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Factoring over Z2",
+   "points": 10,
+   "parts": [
+    {
+     "id": "5",
+     "points": 10,
+     "q": "Factor into irreducible polynomials in $\\mathbb{Z}_2[x]$: $f(x) = x^6 + x^5 + x^4 + x^3 + x^2 + x + \\widehat{1}$.",
+     "answer": "No roots: $f(\\widehat 0) = \\widehat 1$, $f(\\widehat 1) = \\widehat 7 = \\widehat 1$. So $f$ has no factor of degree 1.\nOnly irreducible of degree 2 over $\\mathbb{Z}_2$: $x^2 + x + 1$. Since $(x - 1) f = x^7 - 1$, a root of $x^2 + x + 1$ (a cube root of unity) would be a root of $x^7 - 1$, i.e. $\\omega^7 = \\omega = 1$, impossible; directly: $f$ divided by $x^2 + x + 1$ leaves remainder $\\widehat 1$. So no factor of degree 2 either, and $f$ must be a product of two irreducible cubics.\nIrreducible cubics over $\\mathbb{Z}_2$: $x^3 + x + 1$ and $x^3 + x^2 + 1$. Their product: $(x^3 + x + 1)(x^3 + x^2 + 1) = x^6 + x^5 + x^4 + 3x^3 + x^2 + x + 1 = x^6 + x^5 + x^4 + x^3 + x^2 + x + 1$ in $\\mathbb{Z}_2$.\n$$f = (x^3 + x + \\widehat 1)(x^3 + x^2 + \\widehat 1).$$",
+     "rubric": [
+      "2p: no roots in $\\mathbb{Z}_2$",
+      "2p: no factor $x^2 + x + 1$",
+      "2p: lists the irreducible cubics over $\\mathbb{Z}_2$",
+      "4p: $f = (x^3 + x + 1)(x^3 + x^2 + 1)$ with the product checked"
+     ],
+     "refs": [
+      "c16 p9",
+      "c16 p10",
+      "c16 p14",
+      "c16 p15"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Elements of order 12",
+   "points": 10,
+   "parts": [
+    {
+     "id": "6",
+     "points": 10,
+     "q": "Find the elements of order 12 in the additive group $\\mathbb{Z}_3 \\times \\mathbb{Z}_5 \\times \\mathbb{Z}_{12}$.",
+     "answer": "In a direct product $\\operatorname{ord}(a, b, c) = \\operatorname{lcm}(\\operatorname{ord} a, \\operatorname{ord} b, \\operatorname{ord} c)$, and in $\\mathbb{Z}_n$, $\\operatorname{ord}(\\widehat k) = \\frac{n}{\\gcd(k, n)}$.\n- $\\operatorname{ord} b \\in \\{1, 5\\}$; if it were 5 the lcm would be a multiple of 5, so $b = \\widehat 0$.\n- $\\operatorname{ord} a \\in \\{1, 3\\}$, $\\operatorname{ord} c \\mid 12$, and we need $\\operatorname{lcm}(\\operatorname{ord} a, \\operatorname{ord} c) = 12$:\n  - $\\operatorname{ord} c = 12$: $c \\in \\{\\widehat 1, \\widehat 5, \\widehat 7, \\widehat{11}\\}$, any $a$: $3 \\cdot 4 = 12$ elements;\n  - $\\operatorname{ord} c = 4$: $c \\in \\{\\widehat 3, \\widehat 9\\}$, and $\\operatorname{ord} a = 3$: $a \\in \\{\\widehat 1, \\widehat 2\\}$: $4$ elements.\nAnswer, 16 elements: $(a, \\widehat 0, c)$ with $a \\in \\mathbb{Z}_3$, $c \\in \\{\\widehat 1, \\widehat 5, \\widehat 7, \\widehat{11}\\}$, together with $(a, \\widehat 0, c)$ with $a \\in \\{\\widehat 1, \\widehat 2\\}$, $c \\in \\{\\widehat 3, \\widehat 9\\}$.",
+     "rubric": [
+      "2p: order in a product = lcm of the orders",
+      "2p: $b = 0$",
+      "3p: case $\\operatorname{ord} c = 12$: 12 elements",
+      "3p: case $\\operatorname{ord} c = 4$, $\\operatorname{ord} a = 3$: 4 elements (16 in total)"
+     ],
+     "refs": [
+      "c13 p5"
+     ],
+     "note": "Groups (order of an element, direct products) are not in the course notes yet."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "A permutation in S12",
+   "points": 15,
+   "parts": [
+    {
+     "id": "7a",
+     "points": 5,
+     "q": "Consider\n$$\\sigma = \\begin{pmatrix} 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\\\ 5 & 9 & 6 & 3 & 2 & 7 & 4 & 10 & 1 & 8 & 12 & 11 \\end{pmatrix} \\in S_{12}.$$\nFind the order and the sign of $\\sigma$.",
+     "answer": "Disjoint cycles: $1 \\to 5 \\to 2 \\to 9 \\to 1$, $3 \\to 6 \\to 7 \\to 4 \\to 3$, $8 \\to 10 \\to 8$, $11 \\to 12 \\to 11$:\n$$\\sigma = (1\\,5\\,2\\,9)(3\\,6\\,7\\,4)(8\\,10)(11\\,12).$$\nOrder = lcm of the cycle lengths $= \\operatorname{lcm}(4, 4, 2, 2) = 4$.\nSign: a cycle of length $k$ has sign $(-1)^{k-1}$, so $\\varepsilon(\\sigma) = (-1)^{3+3+1+1} = +1$: $\\sigma$ is even.",
+     "rubric": [
+      "2p: disjoint cycle decomposition",
+      "1p: order 4",
+      "2p: sign $+1$ (even)"
+     ],
+     "refs": []
+    },
+    {
+     "id": "7b",
+     "points": 4,
+     "q": "Write $\\sigma$ as a product of cycles of length 2 (transpositions).",
+     "answer": "Using $(a_1\\,a_2 \\dots a_k) = (a_1\\,a_k)(a_1\\,a_{k-1}) \\cdots (a_1\\,a_2)$ (composition from right to left):\n$$\\sigma = (1\\,9)(1\\,2)(1\\,5)\\,(3\\,4)(3\\,7)(3\\,6)\\,(8\\,10)\\,(11\\,12).$$\n(8 transpositions, consistent with the sign $+1$; other correct decompositions accepted.)",
+     "rubric": [
+      "3p: correct decomposition of each 4-cycle",
+      "1p: full product (8 transpositions)"
+     ],
+     "refs": []
+    },
+    {
+     "id": "7c",
+     "points": 6,
+     "q": "Can $\\sigma$ be written as a product of cycles of length 3? If yes, give such a decomposition with a minimal number of cycles.",
+     "answer": "Yes: every 3-cycle is even, and $\\sigma$ is even; the 3-cycles generate the alternating group $A_n$, so $\\sigma$ is a product of 3-cycles.\nBuilding one: $(1\\,5\\,2\\,9) = (1\\,5\\,2)(2\\,9)$, $(3\\,6\\,7\\,4) = (3\\,6\\,7)(7\\,4)$, and two disjoint transpositions $(a\\,b)(c\\,d) = (a\\,c\\,b)(a\\,c\\,d)$. Hence\n$$\\sigma = (1\\,5\\,2)(3\\,6\\,7)\\cdot(2\\,9)(7\\,4)\\cdot(8\\,10)(11\\,12) = (1\\,5\\,2)(3\\,6\\,7)(2\\,7\\,9)(2\\,7\\,4)(8\\,11\\,10)(8\\,11\\,12).$$\nMinimality: multiplying a permutation of $\\{1, \\dots, 12\\}$ by a 3-cycle changes the number of its odd-length cycles (fixed points included) by at most 2. The identity has 12 such cycles and $\\sigma$ has none (all its cycles have even length), so at least $12 / 2 = 6$ three-cycles are needed. The decomposition above uses 6, so 6 is the minimum.",
+     "rubric": [
+      "2p: yes, because $\\sigma$ is even (3-cycles generate $A_n$)",
+      "3p: a correct product of 3-cycles equal to $\\sigma$",
+      "1p: uses 6 three-cycles (the minimum) with a justification"
+     ],
+     "refs": []
+    }
+   ]
+  }
+ ],
+ "date": "2025-01-27"
+}

@@ -1,0 +1,131 @@
+{
+ "id": "past-2014-02b",
+ "title": "Exam 3 Feb 2014 · variant 2",
+ "kind": "past",
+ "focus": "Real exam paper, Algebra, 03.02.2014 (second variant), from the collection subiecte-examene-vechi.pdf in github.com/Fusneica-FlorentinCristian/FMI-UniBuc, translated. The original prints no points: here every part is worth 15 (90 in total) and no time is given (2 hours suggested). Older, longer version of the course (groups were taught in sem. I). Topics: surjective functions, a permutation in S13, the quotient group, a linear equation in Z601, units of Zn and of Z116[X]. Permutations and quotient groups are not in the notes yet.",
+ "minutes": 120,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Surjective functions; a permutation in S13",
+   "points": 30,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 15,
+     "q": "Define a surjective function and decide whether $f : \\mathbb{Z} \\to \\mathbb{Z}$, $f(a) = |a - 5|$ is injective.",
+     "answer": "$f : A \\to B$ is surjective if for every $y \\in B$ there is $x \\in A$ with $f(x) = y$ (i.e. $\\operatorname{Im} f = B$).\n$f(a) = |a - 5|$ is **not injective**: $f(4) = f(6) = 1$. (Nor surjective: $f(a) \\ge 0$.)",
+     "rubric": [
+      "5p: definition of surjective",
+      "10p: not injective, with two points with the same value"
+     ],
+     "refs": [
+      "c3 p1",
+      "s2 p4"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 15,
+     "q": "Let $\\sigma = \\begin{pmatrix} 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 \\\\ 3 & 4 & 5 & 8 & 7 & 10 & 9 & 2 & 11 & 12 & 13 & 6 & 1 \\end{pmatrix} \\in S_{13}$. Write $\\sigma$ as a product of transpositions and as a product of disjoint cycles. Compute $\\sigma^{3}$, $\\sigma^{-1}$, $\\varepsilon(\\sigma)$, $\\operatorname{ord}(\\sigma)$ and $\\sigma^{2014}$.",
+     "answer": "Following $1 \\to \\sigma(1) \\to \\dots$ until it closes, then the smallest unused number:\n$$\\sigma = (1\\,3\\,5\\,7\\,9\\,11\\,13)(2\\,4\\,8)(6\\,10\\,12).$$\nTranspositions, using $(a_1\\,a_2 \\dots a_k) = (a_1\\,a_k)(a_1\\,a_{k-1}) \\cdots (a_1\\,a_2)$ (composition from right to left):\n$$\\sigma = (1\\,13)(1\\,11)(1\\,9)(1\\,7)(1\\,5)(1\\,3)(2\\,8)(2\\,4)(6\\,12)(6\\,10)$$\n(10 transpositions).\nSign: $\\varepsilon(\\sigma) = (-1)^{10} = +1$ (a $k$-cycle has sign $(-1)^{k-1}$).\nOrder: $\\operatorname{ord}(\\sigma) = \\operatorname{lcm}(7, 3, 3) = 21$.\nInverse: reverse each cycle: $\\sigma^{-1} = (1\\,13\\,11\\,9\\,7\\,5\\,3)(2\\,8\\,4)(6\\,12\\,10)$.\n$\\sigma^{3}$: raise each cycle separately (a $k$-cycle to the power $m$ depends only on $m \\bmod k$): $\\sigma^{3} = (1\\,7\\,13\\,5\\,11\\,3\\,9)$.\n$\\sigma^{2014}$: since $\\sigma^{21} = e$ and $2014 = 21 \\cdot 95 + 19$, $\\sigma^{2014} = \\sigma^{19} = (1\\,11\\,7\\,3\\,13\\,9\\,5)(2\\,4\\,8)(6\\,10\\,12)$.",
+     "rubric": [
+      "3p: disjoint cycles $(1\\,3\\,5\\,7\\,9\\,11\\,13)(2\\,4\\,8)(6\\,10\\,12)$",
+      "2p: a correct product of transpositions",
+      "2p: $\\varepsilon(\\sigma) = +1$ and $\\operatorname{ord}(\\sigma) = 21$",
+      "2p: $\\sigma^{-1}$ correct",
+      "2p: $\\sigma^{3}$ correct",
+      "4p: $\\sigma^{2014} = \\sigma^{19}$ reduced mod the order and computed"
+     ],
+     "refs": [],
+     "note": "Permutations are not in the course notes yet."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Quotient group; a linear equation in Z601",
+   "points": 30,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 15,
+     "q": "The construction of the quotient group.",
+     "answer": "Let $(G, \\cdot)$ be a group and $H \\trianglelefteq G$ a normal subgroup ($gHg^{-1} = H$ for all $g$, equivalently $gH = Hg$).\n1. The relation $x \\sim y \\iff x^{-1}y \\in H$ is an equivalence; its classes are the cosets $xH$. $G/H$ = the set of cosets.\n2. Define $xH \\cdot yH = xyH$. **Well defined:** if $xH = x'H$, $yH = y'H$, write $x' = xh_1$, $y' = yh_2$. Then $x'y' = xh_1yh_2 = xy(y^{-1}h_1y)h_2$ and $y^{-1}h_1y \\in H$ by normality, so $x'y'H = xyH$.\n3. Group axioms: associative (inherited from $G$), identity $eH = H$, inverse $(xH)^{-1} = x^{-1}H$.\n4. The canonical projection $\\pi : G \\to G/H$, $\\pi(x) = xH$ is a surjective homomorphism with kernel $H$. If $G$ is abelian, so is $G/H$ (additive notation: $(x + H) + (y + H) = x + y + H$, e.g. $\\mathbb{Z}/n\\mathbb{Z} = \\mathbb{Z}_n$).",
+     "rubric": [
+      "3p: normal subgroup and the cosets as equivalence classes",
+      "6p: operation and proof it is well defined (uses normality)",
+      "4p: group axioms",
+      "2p: canonical projection / example"
+     ],
+     "refs": [
+      "c8 p1",
+      "c8 p13",
+      "c8 p14"
+     ],
+     "note": "Groups are not in the course notes yet."
+    },
+    {
+     "id": "2b",
+     "points": 15,
+     "q": "Solve in $\\mathbb{Z}_{601}$ the equation $\\widehat{327}\\,x + \\widehat{208} = \\widehat 0$.",
+     "answer": "$601$ is prime (not divisible by any prime $\\le 24$), so $\\mathbb{Z}_{601}$ is a field and the equation has the unique solution $x = -\\widehat{208} \\cdot \\widehat{327}^{-1}$.\nInverse of 327 by Euclid: $601 = 327 + 274$, $327 = 274 + 53$, $274 = 5 \\cdot 53 + 9$, $53 = 5 \\cdot 9 + 8$, $9 = 8 + 1$. Back-substituting gives $327^{-1} \\equiv 533 \\pmod{601}$ (check: $327 \\cdot 533 = 174291 = 290 \\cdot 601 + 1$).\n$x = -208 \\cdot 533 = -110864 \\equiv 321 \\pmod{601}$.\nCheck: $327 \\cdot 321 + 208 = 105175 = 175 \\cdot 601$. So $x = \\widehat{321}$.",
+     "rubric": [
+      "3p: 601 prime / $\\gcd(327, 601) = 1$, unique solution",
+      "6p: Euclid and the inverse $\\widehat{327}^{-1} = \\widehat{533}$",
+      "6p: $x = \\widehat{321}$ (checked)"
+     ],
+     "refs": [
+      "c11 p4",
+      "c11 p6",
+      "c13 p7",
+      "s6 p2",
+      "s6 p3"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Units of Zn and of Z116[X]",
+   "points": 30,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 15,
+     "q": "Prove that $\\hat a \\in \\mathbb{Z}_n$ is invertible if and only if $\\gcd(a, n) = 1$.",
+     "answer": "$\\Leftarrow$: Bezout: $\\gcd(a, n) = 1 \\Rightarrow \\exists u, v \\in \\mathbb{Z}$ with $ua + vn = 1$. Reducing mod $n$: $\\hat u \\hat a = \\hat 1$, so $\\hat a^{-1} = \\hat u$.\n$\\Rightarrow$: if $\\hat u \\hat a = \\hat 1$, then $n \\mid ua - 1$, i.e. $ua - 1 = kn$, so $ua - kn = 1$. Any common divisor of $a$ and $n$ divides 1, hence $\\gcd(a, n) = 1$.",
+     "rubric": [
+      "7p: $\\Leftarrow$ by Bezout",
+      "8p: $\\Rightarrow$ from $ua - kn = 1$"
+     ],
+     "refs": [
+      "c13 p7",
+      "s6 p4",
+      "c11 p4"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 15,
+     "q": "Find the number of invertible elements of degree at most 5 in $\\mathbb{Z}_{116}[X]$.",
+     "answer": "Fact (for a commutative ring $A$): $f = a_0 + a_1X + \\dots + a_kX^k$ is a unit of $A[X]$ iff $a_0 \\in U(A)$ and $a_1, \\dots, a_k$ are nilpotent.\nIn $\\mathbb{Z}_{116}$, $116 = 2^2 \\cdot 29$: $\\hat a$ is nilpotent iff $2 \\cdot 29 = 58 \\mid a$, so the nilpotents are $\\hat 0, \\widehat{58}$. Units: $\\varphi(116) = \\varphi(4)\\varphi(29) = 2 \\cdot 28 = 56$.\nPolynomials of degree $\\le 5$: $a_0$ one of 56 units, each of $a_1, \\dots, a_5$ one of 2 nilpotents: $56 \\cdot 2^5 = 1792$.",
+     "rubric": [
+      "5p: characterization of the units of $A[X]$",
+      "3p: nilpotents of $\\mathbb{Z}_{116}$: $0, 58$",
+      "3p: $\\varphi(116) = 56$",
+      "4p: $56 \\cdot 2^5 = 1792$"
+     ],
+     "refs": [
+      "c14 p9",
+      "c14 p14",
+      "c13 p7",
+      "s5 p8"
+     ]
+    }
+   ]
+  }
+ ],
+ "date": "2014-02-03"
+}

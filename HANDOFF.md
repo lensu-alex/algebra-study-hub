@@ -1,5 +1,7 @@
 # Handoff
 
+**2026-12-16:** 10 REAL past papers added to exams/bank (kind "past"): past-2025-s13 (27 Jan 2025, seria 13, github.com/tudororor/FMI-UNIBUC-LICENTA-INFO-GRUPA-34-2024-2027), past-2020-01/06/09 (github.com/ionutdd/FMI-Unibuc), past-2013-09, past-2014-02a/b/c, past-2015-02a/b (from subiecte-examene-vechi.pdf in github.com/Fusneica-FlorentinCristian/FMI-UniBuc; 17 more papers there could be added the same way). Worked solutions verified with sympy; parts on groups/permutations/ideals (not yet in the notes) have no refs.
+
 **2026-12-10:** practice exercises no longer show the method (field `topic`) next to the title; it is now the first hint ("Method: …"), before the written hints. Code in assets/app.js (hintsOf), same in both hubs.
 
 **Later 2026-12-09:** exercises are grouped by COURSE: each seminar/tutoring exercise is filed under the course it
@@ -31,7 +33,7 @@ Structures in Computer Science. Public repo, live on GitHub Pages: https://lensu
 - App code (assets/app.js, app.css, math.js, exams.html, exams/server.py, tools/*) is identical to
   ~/Projects/calculus-study-hub; course settings live in data/hub.js and assets/theme.css. Change both repos together.
 
-**Next:** when new notes appear in the Collage-Classes repo, add them (README.txt). No real past papers were found
+**Next:** when new notes appear in the Collage-Classes repo, add them (README.txt). More past papers: translate into exams/bank/past-*.json (EXAM-GUIDE.md), then exams/make-index.py.
 online; if the user gets some, translate them into exams/bank/past-*.json.
 
 **Machine-specific:** pdfs/ and .venv exist only on the Mac (gitignored). exams/results/ is private, synced via `proj data`.

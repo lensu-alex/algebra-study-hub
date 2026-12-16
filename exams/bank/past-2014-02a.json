@@ -1,0 +1,128 @@
+{
+ "id": "past-2014-02a",
+ "title": "Exam 3 Feb 2014 · variant 1",
+ "kind": "past",
+ "focus": "Real exam paper, Algebra, 03.02.2014 (first variant), from the collection subiecte-examene-vechi.pdf in github.com/Fusneica-FlorentinCristian/FMI-UniBuc, translated. The original prints no points: here every part is worth 15 (90 in total) and no time is given (2 hours suggested). Older, longer version of the course (groups were taught in sem. I). Topics: injective functions, a permutation in S13, Lagrange's theorem, 2^48 + 1, zero divisors in Zn, idempotents of Z116[X]. Permutations and Lagrange's theorem are not in the notes yet.",
+ "minutes": 120,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Injective functions; a permutation in S13",
+   "points": 30,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 15,
+     "q": "Define an injective function and decide whether $f : \\mathbb{Z} \\to \\mathbb{Z}$, $f(a) = 5a + 3$ is surjective.",
+     "answer": "$f : A \\to B$ is injective if $f(x) = f(y) \\Rightarrow x = y$ for all $x, y \\in A$ (different points have different images).\n$f(a) = 5a + 3$ is **not surjective**: its values are all $\\equiv 3 \\pmod 5$; e.g. $0$ has no preimage ($5a = -3$ has no integer solution). (It is injective: $5a + 3 = 5b + 3 \\Rightarrow a = b$.)",
+     "rubric": [
+      "5p: definition of injective",
+      "10p: not surjective, with a value that is not reached (e.g. 0) and why"
+     ],
+     "refs": [
+      "c3 p1",
+      "s2 p4"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 15,
+     "q": "Let $\\sigma = \\begin{pmatrix} 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 \\\\ 5 & 4 & 7 & 6 & 9 & 8 & 11 & 10 & 13 & 12 & 3 & 2 & 1 \\end{pmatrix} \\in S_{13}$. Write $\\sigma$ as a product of transpositions and as a product of disjoint cycles. Compute $\\sigma^{4}$, $\\sigma^{-1}$, $\\varepsilon(\\sigma)$, $\\operatorname{ord}(\\sigma)$ and $\\sigma^{1402}$.",
+     "answer": "Following $1 \\to \\sigma(1) \\to \\dots$ until it closes, then the smallest unused number:\n$$\\sigma = (1\\,5\\,9\\,13)(2\\,4\\,6\\,8\\,10\\,12)(3\\,7\\,11).$$\nTranspositions, using $(a_1\\,a_2 \\dots a_k) = (a_1\\,a_k)(a_1\\,a_{k-1}) \\cdots (a_1\\,a_2)$ (composition from right to left):\n$$\\sigma = (1\\,13)(1\\,9)(1\\,5)(2\\,12)(2\\,10)(2\\,8)(2\\,6)(2\\,4)(3\\,11)(3\\,7)$$\n(10 transpositions).\nSign: $\\varepsilon(\\sigma) = (-1)^{10} = +1$ (a $k$-cycle has sign $(-1)^{k-1}$).\nOrder: $\\operatorname{ord}(\\sigma) = \\operatorname{lcm}(4, 6, 3) = 12$.\nInverse: reverse each cycle: $\\sigma^{-1} = (1\\,13\\,9\\,5)(2\\,12\\,10\\,8\\,6\\,4)(3\\,11\\,7)$.\n$\\sigma^{4}$: raise each cycle separately (a $k$-cycle to the power $m$ depends only on $m \\bmod k$): $\\sigma^{4} = (2\\,10\\,6)(3\\,7\\,11)(4\\,12\\,8)$.\n$\\sigma^{1402}$: since $\\sigma^{12} = e$ and $1402 = 12 \\cdot 116 + 10$, $\\sigma^{1402} = \\sigma^{10} = (1\\,9)(2\\,10\\,6)(3\\,7\\,11)(4\\,12\\,8)(5\\,13)$.",
+     "rubric": [
+      "3p: disjoint cycles $(1\\,5\\,9\\,13)(2\\,4\\,6\\,8\\,10\\,12)(3\\,7\\,11)$",
+      "2p: a correct product of transpositions",
+      "2p: $\\varepsilon(\\sigma) = +1$ and $\\operatorname{ord}(\\sigma) = 12$",
+      "2p: $\\sigma^{-1}$ correct",
+      "2p: $\\sigma^{4}$ correct",
+      "4p: $\\sigma^{1402} = \\sigma^{10}$ reduced mod the order and computed"
+     ],
+     "refs": [],
+     "note": "Permutations are not in the course notes yet."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Lagrange; factoring 2^48 + 1",
+   "points": 30,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 15,
+     "q": "Lagrange's theorem: statement and proof.",
+     "answer": "**Statement.** If $G$ is a finite group and $H \\le G$ a subgroup, then $|H|$ divides $|G|$; more precisely $|G| = |H| \\cdot [G : H]$, where $[G : H]$ is the number of left cosets $gH$.\n**Proof.**\n1. The relation $x \\sim y \\iff x^{-1}y \\in H$ is an equivalence on $G$ (reflexive: $x^{-1}x = e \\in H$; symmetric: $(x^{-1}y)^{-1} = y^{-1}x$; transitive: $x^{-1}z = (x^{-1}y)(y^{-1}z)$). The class of $x$ is $xH = \\{xh : h \\in H\\}$.\n2. So the left cosets form a partition of $G$ (classes of an equivalence).\n3. Each coset has $|H|$ elements: $h \\mapsto xh$ is a bijection $H \\to xH$ (surjective by definition, injective by cancellation $xh = xh' \\Rightarrow h = h'$).\n4. Hence $|G| = (\\text{number of cosets}) \\cdot |H| = [G : H] \\cdot |H|$.",
+     "rubric": [
+      "3p: correct statement",
+      "4p: cosets are the classes of an equivalence (partition of $G$)",
+      "4p: every coset has $|H|$ elements (bijection $h \\mapsto xh$)",
+      "4p: conclusion $|G| = [G:H]\\,|H|$"
+     ],
+     "refs": [
+      "c8 p1",
+      "c8 p5",
+      "s6 p7"
+     ],
+     "note": "Groups are not in the course notes yet."
+    },
+    {
+     "id": "2b",
+     "points": 15,
+     "q": "Write the number $2^{48} + 1$ as a product of at least three factors (different from $\\pm 1$).",
+     "answer": "With $x = 2^{16}$: $2^{48} + 1 = x^3 + 1 = (x + 1)(x^2 - x + 1) = (2^{16} + 1)(2^{32} - 2^{16} + 1) = 65537 \\cdot 4294901761$.\nA third factor: if a prime $p$ divides $2^{48} + 1$, then $2^{48} \\equiv -1$ and $2^{96} \\equiv 1 \\pmod p$, so $\\operatorname{ord}_p(2)$ divides 96 but not 48, i.e. it is 32 or 96. Order 32 means $p \\mid 2^{32} - 1 = (2^{16}-1)(2^{16}+1)$ but $p \\nmid 2^{16} - 1$, so $p \\mid 65537$. A prime factor of $2^{32} - 2^{16} + 1$ (coprime to $65537$, since $2^{32} - 2^{16} + 1 \\equiv 1 + 1 + 1 = 3 \\pmod{65537}$) therefore has order 96, and by Fermat $96 \\mid p - 1$. Try $p \\equiv 1 \\pmod{96}$: $97$ (no: $2^{48} \\equiv 1 \\pmod{97}$), $193$: yes, $4294901761 = 193 \\cdot 22253377$.\n$$2^{48} + 1 = 65537 \\cdot 193 \\cdot 22253377.$$\n(Any correct product of at least three non-unit factors gets full marks; these three are in fact primes.)",
+     "rubric": [
+      "6p: $x^3 + 1 = (x+1)(x^2 - x + 1)$ with $x = 2^{16}$",
+      "6p: finding a factor of $2^{32} - 2^{16} + 1$ (193)",
+      "3p: final product with three factors, checked"
+     ],
+     "refs": [
+      "s5 p5",
+      "c12 p3",
+      "s6 p8"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Zero divisors in Zn; idempotents of Z116[X]",
+   "points": 30,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 15,
+     "q": "Prove that $\\hat a \\in \\mathbb{Z}_n$ is a zero divisor if and only if $\\gcd(a, n) \\ne 1$.",
+     "answer": "(Here zero divisor means $\\hat a \\hat b = \\hat 0$ for some $\\hat b \\ne \\hat 0$; $n \\ge 2$.)\n$\\Leftarrow$: let $d = \\gcd(a, n) > 1$ and $b = n/d$, so $0 < b < n$ and $\\hat b \\ne \\hat 0$. Then $ab = \\frac{a}{d} \\cdot n$ is a multiple of $n$, so $\\hat a \\hat b = \\hat 0$.\n$\\Rightarrow$: if $\\gcd(a, n) = 1$, Bezout gives $ua + vn = 1$, so $\\hat u \\hat a = \\hat 1$ and $\\hat a$ is a unit. Then $\\hat a \\hat b = \\hat 0 \\Rightarrow \\hat b = \\hat u \\hat a \\hat b = \\hat 0$, so $\\hat a$ is not a zero divisor. Contrapositive: zero divisor $\\Rightarrow \\gcd(a, n) \\ne 1$.",
+     "rubric": [
+      "7p: $\\gcd > 1$: explicit $\\hat b = \\widehat{n/d} \\ne 0$ with $\\hat a\\hat b = 0$",
+      "8p: $\\gcd = 1$: $\\hat a$ is a unit (Bezout), so not a zero divisor"
+     ],
+     "refs": [
+      "c13 p7",
+      "c14 p14",
+      "s6 p4",
+      "s6 p5"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 15,
+     "q": "Find the number of idempotent elements of degree at most 5 in $\\mathbb{Z}_{116}[X]$.",
+     "answer": "Fact: for a commutative ring $A$, the idempotents of $A[X]$ are exactly the idempotents of $A$ (constants). Sketch: write $e = e_0 + e_1X + \\dots$; $e_0$ is idempotent; in $A[X]$, $e^2 = e$ forces the higher coefficients to vanish (look at the lowest nonzero $e_k$, $k \\ge 1$: its coefficient in $e^2 - e$ is $(2e_0 - 1)e_k$, and $2e_0 - 1$ is a unit since $(2e_0 - 1)^2 = 1$).\nSo we count the idempotents of $\\mathbb{Z}_{116}$. $116 = 4 \\cdot 29$ and $\\mathbb{Z}_{116} \\cong \\mathbb{Z}_4 \\times \\mathbb{Z}_{29}$ (CRT). $\\mathbb{Z}_4$ has idempotents $0, 1$ (the only solutions of $x^2 = x$), $\\mathbb{Z}_{29}$ (a field) has $0, 1$. So there are $2 \\cdot 2 = 4$ idempotents: $\\hat 0, \\hat 1, \\widehat{29}, \\widehat{88}$ ($29 \\equiv 1 \\bmod 4$, $\\equiv 0 \\bmod 29$; $88 \\equiv 0 \\bmod 4$, $\\equiv 1 \\bmod 29$; check $29^2 = 841 = 7 \\cdot 116 + 29$).\nAnswer: **4** (all of degree 0 $\\le 5$).",
+     "rubric": [
+      "6p: idempotents of $A[X]$ are the constant idempotents",
+      "5p: CRT $\\mathbb{Z}_{116} \\cong \\mathbb{Z}_4 \\times \\mathbb{Z}_{29}$, 2 × 2 idempotents",
+      "4p: answer 4 ($0, 1, 29, 88$)"
+     ],
+     "refs": [
+      "c14 p9",
+      "c14 p10",
+      "c14 p13"
+     ]
+    }
+   ]
+  }
+ ],
+ "date": "2014-02-03"
+}

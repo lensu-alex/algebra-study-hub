@@ -1,0 +1,125 @@
+{
+ "id": "past-2015-02b",
+ "title": "Exam 6 Feb 2015 · variant 2",
+ "kind": "past",
+ "focus": "Real exam paper, Algebra, 06.02.2015 (second variant), from the collection subiecte-examene-vechi.pdf in github.com/Fusneica-FlorentinCristian/FMI-UniBuc, translated. The original prints no points: here every part is worth 15 (90 in total) and no time is given (2 hours suggested). Older, longer version of the course (groups were taught in sem. I). Topics: surjective/injective, the equivalence |x| = |y| on C, symmetric closure, a permutation in S13, Z_m × Z_n vs Z_mn, elements of order 20. Permutations and groups are not in the notes yet.",
+ "minutes": 120,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Surjectivity and the relation |x| = |y| on C",
+   "points": 30,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 15,
+     "q": "Define a surjective function. Decide (with arguments) whether $f : \\mathbb{R}^2 \\to \\mathbb{R}$, $f(x, y) = 3x + e^y$ is injective.\nOn $\\mathbb{C}$ consider $x \\rho y \\iff |x| = |y|$. Show that $\\rho$ is an equivalence relation.",
+     "answer": "Surjective: every $y \\in B$ is some $f(x)$.\n$f$ is **not injective**: $f(0, 0) = 1$ and $f\\left(\\frac{1 - e}{3}, 1\\right) = 1 - e + e = 1$. (It is surjective: $f(\\frac{t - 1}{3}, 0) = t$.)\n$\\rho$ is \"same image under $z \\mapsto |z|$\", hence an equivalence: $|x| = |x|$; $|x| = |y| \\Rightarrow |y| = |x|$; $|x| = |y|$, $|y| = |z| \\Rightarrow |x| = |z|$.",
+     "rubric": [
+      "3p: definition of surjective",
+      "5p: not injective, two points with the same value",
+      "7p: $\\rho$ reflexive, symmetric, transitive"
+     ],
+     "refs": [
+      "c3 p1",
+      "c8 p10",
+      "s4 p1"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 15,
+     "q": "For $\\rho$ above: find the class $\\hat i$, describe the quotient set $\\mathbb{C}/\\rho$ and give a complete and independent system of representatives.",
+     "answer": "$\\hat i = \\{z \\in \\mathbb{C} : |z| = |i| = 1\\}$, the unit circle.\nIn general $\\hat z$ is the circle centred at 0 of radius $|z|$, and $\\hat 0 = \\{0\\}$. So $\\mathbb{C}/\\rho = \\{\\{0\\}\\} \\cup \\{C(0, r) : r > 0\\}$, the concentric circles around the origin (in bijection with $[0, \\infty)$ via $\\hat z \\mapsto |z|$).\nSystem of representatives: $[0, \\infty) \\subseteq \\mathbb{R}$ (each circle meets the non-negative real half-axis exactly once).",
+     "rubric": [
+      "4p: $\\hat i$ = unit circle",
+      "6p: $\\mathbb{C}/\\rho$: the circles centred at 0 and $\\{0\\}$",
+      "5p: representatives $[0, \\infty)$"
+     ],
+     "refs": [
+      "s4 p1",
+      "s4 p2",
+      "c8 p2"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Symmetric closure; a permutation in S13",
+   "points": 30,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 15,
+     "q": "Define: symmetric relation, symmetric closure of a relation. Given a relation $\\rho$ on a nonempty set $A$, what is its symmetric closure?",
+     "answer": "$\\rho$ is symmetric if $x \\rho y \\Rightarrow y \\rho x$, i.e. $\\rho^{-1} \\subseteq \\rho$ (equivalently $\\rho = \\rho^{-1}$), where $\\rho^{-1} = \\{(y, x) : (x, y) \\in \\rho\\}$.\nThe symmetric closure is the smallest symmetric relation containing $\\rho$.\nIt equals $\\rho \\cup \\rho^{-1}$: symmetric since $(\\rho \\cup \\rho^{-1})^{-1} = \\rho^{-1} \\cup \\rho$; contains $\\rho$; and a symmetric $\\sigma \\supseteq \\rho$ also contains $\\rho^{-1} \\subseteq \\sigma^{-1} = \\sigma$.",
+     "rubric": [
+      "4p: symmetric",
+      "5p: symmetric closure = smallest symmetric relation containing $\\rho$",
+      "6p: it is $\\rho \\cup \\rho^{-1}$, with the argument"
+     ],
+     "refs": [
+      "c7 p1",
+      "c7 p2",
+      "s3 p6"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 15,
+     "q": "Let $\\sigma = \\begin{pmatrix} 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 \\\\ 3 & 4 & 5 & 6 & 9 & 8 & 7 & 10 & 11 & 2 & 13 & 12 & 1 \\end{pmatrix} \\in S_{13}$. Write $\\sigma$ as a product of transpositions and as a product of disjoint cycles. Compute $\\sigma^{4}$, $\\sigma^{-1}$, $\\varepsilon(\\sigma)$, $\\operatorname{ord}(\\sigma)$ and $\\sigma^{5120}$.",
+     "answer": "Following $1 \\to \\sigma(1) \\to \\dots$ until it closes, then the smallest unused number:\n$$\\sigma = (1\\,3\\,5\\,9\\,11\\,13)(2\\,4\\,6\\,8\\,10).$$\nTranspositions, using $(a_1\\,a_2 \\dots a_k) = (a_1\\,a_k)(a_1\\,a_{k-1}) \\cdots (a_1\\,a_2)$ (composition from right to left):\n$$\\sigma = (1\\,13)(1\\,11)(1\\,9)(1\\,5)(1\\,3)(2\\,10)(2\\,8)(2\\,6)(2\\,4)$$\n(9 transpositions).\nSign: $\\varepsilon(\\sigma) = (-1)^{9} = -1$ (a $k$-cycle has sign $(-1)^{k-1}$).\nOrder: $\\operatorname{ord}(\\sigma) = \\operatorname{lcm}(6, 5) = 30$.\nInverse: reverse each cycle: $\\sigma^{-1} = (1\\,13\\,11\\,9\\,5\\,3)(2\\,10\\,8\\,6\\,4)$.\n$\\sigma^{4}$: raise each cycle separately (a $k$-cycle to the power $m$ depends only on $m \\bmod k$): $\\sigma^{4} = (1\\,11\\,5)(2\\,10\\,8\\,6\\,4)(3\\,13\\,9)$.\n$\\sigma^{5120}$: since $\\sigma^{30} = e$ and $5120 = 30 \\cdot 170 + 20$, $\\sigma^{5120} = \\sigma^{20} = (1\\,5\\,11)(3\\,9\\,13)$.",
+     "rubric": [
+      "3p: disjoint cycles $(1\\,3\\,5\\,9\\,11\\,13)(2\\,4\\,6\\,8\\,10)$",
+      "2p: a correct product of transpositions",
+      "2p: $\\varepsilon(\\sigma) = -1$ and $\\operatorname{ord}(\\sigma) = 30$",
+      "2p: $\\sigma^{-1}$ correct",
+      "2p: $\\sigma^{4}$ correct",
+      "4p: $\\sigma^{5120} = \\sigma^{20}$ reduced mod the order and computed"
+     ],
+     "refs": [],
+     "note": "Permutations are not in the course notes yet."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Z_m × Z_n versus Z_mn; elements of order 20",
+   "points": 30,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 15,
+     "q": "Prove that, for $m, n \\in \\mathbb{N}^*$, if $\\mathbb{Z}_{mn} \\simeq \\mathbb{Z}_m \\times \\mathbb{Z}_n$ (as groups) then $\\gcd(m, n) = 1$.",
+     "answer": "$\\mathbb{Z}_{mn}$ is cyclic: $\\hat 1$ has order $mn$. An isomorphism preserves orders, so $\\mathbb{Z}_m \\times \\mathbb{Z}_n$ would have an element of order $mn$.\nBut for every $(a, b) \\in \\mathbb{Z}_m \\times \\mathbb{Z}_n$, with $l = \\operatorname{lcm}(m, n)$: $l(a, b) = (la, lb) = (0, 0)$ because $m \\mid l$ and $n \\mid l$. So every element has order dividing $l$, hence at most $l$.\nThen $mn \\le l = \\frac{mn}{\\gcd(m, n)}$, which forces $\\gcd(m, n) = 1$.",
+     "rubric": [
+      "4p: $\\mathbb{Z}_{mn}$ has an element of order $mn$ and isomorphisms preserve orders",
+      "6p: every element of $\\mathbb{Z}_m \\times \\mathbb{Z}_n$ is killed by $\\operatorname{lcm}(m,n)$",
+      "5p: $mn \\le \\operatorname{lcm}(m,n) = mn/\\gcd(m,n)$, so $\\gcd = 1$"
+     ],
+     "refs": [
+      "c11 p11"
+     ],
+     "note": "Groups are not in the course notes yet."
+    },
+    {
+     "id": "3b",
+     "points": 15,
+     "q": "Find the elements of order 20 in the group $\\mathbb{Z}_4 \\times \\mathbb{Z}_{10}$.",
+     "answer": "$\\operatorname{ord}(a, b) = \\operatorname{lcm}(\\operatorname{ord} a, \\operatorname{ord} b)$, with $\\operatorname{ord} a \\in \\{1, 2, 4\\}$, $\\operatorname{ord} b \\in \\{1, 2, 5, 10\\}$. For lcm 20 we need $\\operatorname{ord} a = 4$ and $5 \\mid \\operatorname{ord} b$:\n- $a \\in \\{\\hat 1, \\hat 3\\}$ (order 4);\n- $b$ of order 5: $\\hat 2, \\hat 4, \\hat 6, \\hat 8$; of order 10: $\\hat 1, \\hat 3, \\hat 7, \\hat 9$.\nSo the elements of order 20 are $(a, b)$ with $a \\in \\{\\hat 1, \\hat 3\\}$ and $b \\in \\{\\hat 1, \\hat 2, \\hat 3, \\hat 4, \\hat 6, \\hat 7, \\hat 8, \\hat 9\\}$: **16 elements**.",
+     "rubric": [
+      "4p: order in a product = lcm",
+      "4p: $a \\in \\{1, 3\\}$",
+      "4p: $b \\notin \\{0, 5\\}$",
+      "3p: the 16 elements"
+     ],
+     "refs": [],
+     "note": "Groups are not in the course notes yet."
+    }
+   ]
+  }
+ ],
+ "date": "2015-02-06"
+}
