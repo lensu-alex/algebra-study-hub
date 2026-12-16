@@ -1,5 +1,7 @@
 # Handoff
 
+**2026-12-16 (evening):** New notes from Collage-Classes commit 4459261: c17 Ideals in a ring, c18 Factor rings, c19 Ring homomorphisms + CRT, c20 Fields (K[X]/(f)), Seminars 9-11 (s10 file upstream is "Yeminar 10.pdf"). Full content sets writer 6 (courses) and 7 (seminars, + drill-lessons entries). Upstream renamed Polynomials_261124_224345.pdf -> Polynomials.pdf and Divisibility in KX_261124_224343.pdf -> Divisibility in KX.pdf (identical bytes); docs.json links updated. Now 32 docs, 430 exercises.
+
 **2026-12-16:** 10 REAL past papers added to exams/bank (kind "past"): past-2025-s13 (27 Jan 2025, seria 13, github.com/tudororor/FMI-UNIBUC-LICENTA-INFO-GRUPA-34-2024-2027), past-2020-01/06/09 (github.com/ionutdd/FMI-Unibuc), past-2013-09, past-2014-02a/b/c, past-2015-02a/b (from subiecte-examene-vechi.pdf in github.com/Fusneica-FlorentinCristian/FMI-UniBuc; 17 more papers there could be added the same way). Worked solutions verified with sympy; parts on groups/permutations/ideals (not yet in the notes) have no refs.
 
 **2026-12-10:** practice exercises no longer show the method (field `topic`) next to the title; it is now the first hint ("Method: …"), before the written hints. Code in assets/app.js (hintsOf), same in both hubs.
@@ -14,14 +16,13 @@ from 2 to 20 pages; all of them now have transcript, notes, typed slide, quiz/th
 (Easy/Medium/Hard); the 65 exercises actually solved in the seminars/tutoring are typed out and highlighted
 "From Seminar N" (field orig). Format: tools/EXERCISE-GUIDE.md; new files data/drills-11..15.js; old drills got frozen
 ids so saved progress survives. check.js validates drills, skips exams/bank/index.json. Fixed the t2 p9 note
-(Im f is not a system of representatives). Note: 151fmi.com links "Polynomials.pdf" but the repo file is still
-Polynomials_261124_224345.pdf, so our link is right.
+(Im f is not a system of representatives).
 
 **Last change (2026-12-05):** exams.html also works without the local server (GitHub Pages): it reads `exams/bank/index.json` + the papers, you take a paper and mark yourself against the model answer and rubric (scores in localStorage). Run `python3 exams/make-index.py` after adding or removing a paper in exams/bank/.
 
 **State (2026-12-04):** Algebra study hub built from the CSA/TTCS hubs, for Dumitru I. Stamate's Algebraic
 Structures in Computer Science. Public repo, live on GitHub Pages: https://lensu-alex.github.io/algebra-study-hub/ (published
-2026-12-04 with the user's approval; credit to Daniel Rusu on the home page). Content complete (as of 2026-12-09, Rings with 20 pages) for all 16 course-note documents, seminars 1-8 and tutoring 2.
+2026-12-04 with the user's approval; credit to Daniel Rusu on the home page). Content complete (as of 2026-12-16) for all 20 course-note documents, seminars 1-11 and tutoring 2.
 
 - Source: handwritten notes from github.com/DanielRusu25/Collage-Classes (Algebra/) + 151fmi.com tutoring-2.pdf.
   210 pages, each shown as a typed slide (data/deck-*.js; the scan is behind

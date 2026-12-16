@@ -40,5 +40,16 @@ window.HUB_DRILL_LESSON = Object.assign(window.HUB_DRILL_LESSON || {}, {
   // Tutoring 2: solved test models
   "t2-o1": "c11", "t2-o2": "c3", "t2-o3": "c4", "t2-o4": "c8", "t2-o5": "c8", "t2-o6": "c8", "t2-o7": "c8",
   "t2-o8": "c13", "t2-o9": "c13", "t2-o10": "c13", "t2-o11": "c13", "t2-o12": "c4",
-  "t2:96": "c11", "t2:97": "c3", "t2:98": "c4", "t2:99": "c8", "t2:100": "c8", "t2:101": "c13", "t2:102": "c13", "t2:103": "c4"
+  "t2:96": "c11", "t2:97": "c3", "t2:98": "c4", "t2:99": "c8", "t2:100": "c8", "t2:101": "c13", "t2:102": "c13", "t2:103": "c4",
+  // Seminar 9: X^n - 1 over Q, R, C; irreducible polynomials in Z2[X]
+  "s9-o1": "c16", "s9-o2": "c16", "s9-o3": "c16", "s9-o4": "c16", "s9-o5": "c16", "s9-o6": "c16", "s9-o7": "c16",
+  "s9-1": "c16", "s9-2": "c16", "s9-3": "c16", "s9-4": "c16",
+  // Seminar 10: Test 1 solutions; units, idempotents, nilpotents
+  "s10-o1": "c3", "s10-o2": "c8", "s10-o3": "c13", "s10-o4": "c14", "s10-o5": "c14", "s10-o6": "c14", "s10-o7": "c14",
+  "s10-o8": "c14", "s10-o9": "c13", "s10-o10": "c13", "s10-o11": "c17", "s10-o12": "c17", "s10-o13": "c15",
+  "s10-1": "c13", "s10-2": "c14",
+  // Seminar 11: units of A[X], zero divisors of Zn, ideals, A[X]/(X - a)
+  "s11-o1": "c15", "s11-o2": "c15", "s11-o3": "c17", "s11-o4": "c17", "s11-o5": "c15", "s11-o6": "c13", "s11-o7": "c13",
+  "s11-o8": "c13", "s11-o9": "c19", "s11-o10": "c17", "s11-o11": "c17", "s11-o12": "c17", "s11-o13": "c19",
+  "s11-o14": "c19", "s11-o15": "c19", "s11-1": "c15", "s11-2": "c13"
 });
