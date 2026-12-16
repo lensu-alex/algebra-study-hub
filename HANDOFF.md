@@ -37,3 +37,6 @@ Structures in Computer Science. Public repo, live on GitHub Pages: https://lensu
 online; if the user gets some, translate them into exams/bank/past-*.json.
 
 **Machine-specific:** pdfs/ and .venv exist only on the Mac (gitignored). exams/results/ is private, synced via `proj data`.
+
+- 2026-12-16: Desktop shortcut created on the Mac (sh exams/make-shortcut.sh; run it once on the Linux laptop too).
+  exams/start.sh now restarts a server left running from an older server.py (it had been serving stale code since Dec 4).
