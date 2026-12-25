@@ -1,5 +1,7 @@
 # Handoff
 
+**2026-12-25 (evening):** one Desktop shortcut, "Study Hubs", opens the front page with all hubs at http://localhost:8640 and Claude corrects exams in each of them (server: `../lensu-alex.github.io/local/`, shortcut: `sh ../lensu-alex.github.io/local/make-shortcut.sh`, once per laptop). `exams/start.sh` now opens that server; the per-hub shortcut and script are gone. This hub's `exams/server.py` still does its own grading logic. Every page links back to "All subjects".
+
 **2026-12-25:** the public exam page is self-check only (model answers and rubrics, no mention of Claude). Claude grading works when the page is opened through the local server / Desktop shortcut.
 
 **2026-12-16 (evening):** New notes from Collage-Classes commit 4459261: c17 Ideals in a ring, c18 Factor rings, c19 Ring homomorphisms + CRT, c20 Fields (K[X]/(f)), Seminars 9-11 (s10 file upstream is "Yeminar 10.pdf"). Full content sets writer 6 (courses) and 7 (seminars, + drill-lessons entries). Upstream renamed Polynomials_261124_224345.pdf -> Polynomials.pdf and Divisibility in KX_261124_224343.pdf -> Divisibility in KX.pdf (identical bytes); docs.json links updated. Now 32 docs, 430 exercises.
@@ -32,7 +34,7 @@ Structures in Computer Science. Public repo, live on GitHub Pages: https://lensu
 - 216 quiz questions, 193 theory flashcards, 161 formula-sheet rows, 262 glossary terms, 104 practice exercises
   with hints and solutions (#/drills), 8 practice tests (exams/bank/test01-08.json, modelled on the tutoring test
   models: Diophantine equation, piecewise function, equivalence relation, powers mod n, double-inclusion proof)
-  graded by the local Claude grader on port 8644 ("Algebra Tests" shortcut via sh exams/make-shortcut.sh).
+  graded by the local Claude grader on port 8644.
 - App code (assets/app.js, app.css, math.js, exams.html, exams/server.py, tools/*) is identical to
   ~/Projects/calculus-study-hub; course settings live in data/hub.js and assets/theme.css. Change both repos together.
 
@@ -41,5 +43,3 @@ online; if the user gets some, translate them into exams/bank/past-*.json.
 
 **Machine-specific:** pdfs/ and .venv exist only on the Mac (gitignored). exams/results/ is private, synced via `proj data`.
 
-- 2026-12-16: Desktop shortcut created on the Mac (sh exams/make-shortcut.sh; run it once on the Linux laptop too).
-  exams/start.sh now restarts a server left running from an older server.py (it had been serving stale code since Dec 4).
