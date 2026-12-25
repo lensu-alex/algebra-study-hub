@@ -1,5 +1,7 @@
 # Handoff
 
+**2026-12-25:** the public exam page is self-check only (model answers and rubrics, no mention of Claude). Claude grading works when the page is opened through the local server / Desktop shortcut.
+
 **2026-12-16 (evening):** New notes from Collage-Classes commit 4459261: c17 Ideals in a ring, c18 Factor rings, c19 Ring homomorphisms + CRT, c20 Fields (K[X]/(f)), Seminars 9-11 (s10 file upstream is "Yeminar 10.pdf"). Full content sets writer 6 (courses) and 7 (seminars, + drill-lessons entries). Upstream renamed Polynomials_261124_224345.pdf -> Polynomials.pdf and Divisibility in KX_261124_224343.pdf -> Divisibility in KX.pdf (identical bytes); docs.json links updated. Now 32 docs, 430 exercises.
 
 **2026-12-16:** 10 REAL past papers added to exams/bank (kind "past"): past-2025-s13 (27 Jan 2025, seria 13, github.com/tudororor/FMI-UNIBUC-LICENTA-INFO-GRUPA-34-2024-2027), past-2020-01/06/09 (github.com/ionutdd/FMI-Unibuc), past-2013-09, past-2014-02a/b/c, past-2015-02a/b (from subiecte-examene-vechi.pdf in github.com/Fusneica-FlorentinCristian/FMI-UniBuc; 17 more papers there could be added the same way). Worked solutions verified with sympy; parts on groups/permutations/ideals (not yet in the notes) have no refs.
