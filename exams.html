@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Practice tests</title>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=17">
-<link rel="stylesheet" href="assets/app.css?v=17">
-<link rel="stylesheet" href="assets/theme.css?v=17">
-<script src="data/hub.js?v=17"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=18">
+<link rel="stylesheet" href="assets/app.css?v=18">
+<link rel="stylesheet" href="assets/theme.css?v=18">
+<script src="data/hub.js?v=18"></script>
 <script>try { var t = localStorage.getItem(HUB.key + '.theme'); if (t) document.documentElement.dataset.theme = JSON.parse(t); } catch (e) {}</script>
 <style>
 .ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
@@ -100,9 +100,9 @@ details.model ul { margin: 6px 0 0 18px; color: var(--muted); font-size: 13.5px;
 
 <main id="app"><p class="boot">Loading…</p></main>
 
-<script src="assets/katex/katex.min.js?v=17"></script>
-<script src="assets/katex/contrib/auto-render.min.js?v=17"></script>
-<script src="assets/math.js?v=17"></script>
+<script src="assets/katex/katex.min.js?v=18"></script>
+<script src="assets/katex/contrib/auto-render.min.js?v=18"></script>
+<script src="assets/math.js?v=18"></script>
 <script>
 document.getElementById('mark').textContent = HUB.mark; document.getElementById('bname').textContent = HUB.name;
 document.getElementById('brand').setAttribute('aria-label', HUB.name + ' Study Hub, home');
@@ -116,7 +116,7 @@ const store = {
 };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Formulas ($…$, $$…$$) are left for KaTeX (assets/math.js); backticks outside them become code.
-const md = s => String(s == null ? '' : s).split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$)/).map((t, i) => i % 2 ? esc(t) : esc(t).replace(/`([^`]+)`/g, '<code>$1</code>')).join('');
+const md = s => { const math = [], put = t => `\u0001${math.push(esc(t)) - 1}\u0001`; return esc(String(s == null ? '' : s).replace(/\$\$[\s\S]+?\$\$|\$[^$]+?\$/g, put)).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\u0001(\d+)\u0001/g, (m, k) => math[k]); };
 const pts = n => (Math.round(n * 2) / 2).toString().replace('.5', '½').replace(/^0½$/, '½');
 const fmt = n => Number.isInteger(n) ? String(n) : n.toFixed(1);
 const KINDS = { c: 'Course', s: 'Seminar', t: 'Tutoring' };
