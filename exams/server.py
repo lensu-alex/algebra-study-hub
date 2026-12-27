@@ -121,7 +121,7 @@ def all_parts(exam):
 
 def public_exam(exam):
     """The exam without model answers and rubrics."""
-    out = {k: exam.get(k) for k in ("id", "title", "focus", "minutes", "total", "kind", "date", "partial")}
+    out = {k: exam.get(k) for k in ("id", "title", "focus", "minutes", "total", "kind", "date", "partial", "prof", "style", "label")}
     out["subjects"] = [{
         "n": s["n"], "title": s["title"], "points": s["points"],
         "parts": [{k: p[k] for k in ("id", "points", "q", "code", "note") if k in p} for p in s["parts"]],
@@ -294,7 +294,7 @@ class Handler(SimpleHTTPRequestHandler):
                     continue
                 e = json.loads(f.read_text(encoding="utf-8"))
                 out.append({"id": e["id"], "title": e["title"], "focus": e.get("focus", ""),
-                            "kind": e.get("kind", "practice"), "date": e.get("date"), "partial": e.get("partial", False),
+                            "kind": e.get("kind", "practice"), "prof": e.get("prof", False), "style": e.get("style"), "label": e.get("label"), "date": e.get("date"), "partial": e.get("partial", False),
                             "minutes": e["minutes"], "total": e["total"],
                             "subjects": [{"title": s["title"], "points": s["points"]} for s in e["subjects"]],
                             "attempts": attempts(e["id"])})

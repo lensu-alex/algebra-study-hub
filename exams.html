@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Practice tests</title>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=18">
-<link rel="stylesheet" href="assets/app.css?v=18">
-<link rel="stylesheet" href="assets/theme.css?v=18">
-<script src="data/hub.js?v=18"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=19">
+<link rel="stylesheet" href="assets/app.css?v=19">
+<link rel="stylesheet" href="assets/theme.css?v=19">
+<script src="data/hub.js?v=19"></script>
 <script>try { var t = localStorage.getItem(HUB.key + '.theme'); if (t) document.documentElement.dataset.theme = JSON.parse(t); } catch (e) {}</script>
 <style>
 .ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
@@ -15,6 +15,8 @@
 .ex-card h3 { font-size: 19px; }
 .ex-card .focus { color: var(--muted); font-size: 14px; }
 .xchips { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag { align-self: flex-start; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 99px; background: var(--surface-2); color: var(--accent); }
+.tag.gen { color: var(--muted); border: 1px dashed var(--line); }
 .chip { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
 .ex-card .foot { margin-top: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .ex-card .att { font-size: 13px; color: var(--muted); }
@@ -101,9 +103,9 @@ details.model ul { margin: 6px 0 0 18px; color: var(--muted); font-size: 13.5px;
 
 <main id="app"><p class="boot">Loading…</p></main>
 
-<script src="assets/katex/katex.min.js?v=18"></script>
-<script src="assets/katex/contrib/auto-render.min.js?v=18"></script>
-<script src="assets/math.js?v=18"></script>
+<script src="assets/katex/katex.min.js?v=19"></script>
+<script src="assets/katex/contrib/auto-render.min.js?v=19"></script>
+<script src="assets/math.js?v=19"></script>
 <script>
 document.getElementById('mark').textContent = HUB.mark; document.getElementById('bname').textContent = HUB.name;
 document.getElementById('brand').setAttribute('aria-label', HUB.name + ' Study Hub, home');
@@ -182,6 +184,7 @@ async function home() {
     const draft = store.get('draft.' + e.id, null);
     const att = e.attempts.slice(-4).map(a => `<a href="#/result/${e.id}/${a.attempt}">${a.status === 'graded' ? fmt(a.score) + '/' + a.total : a.status === 'error' ? 'error' : 'grading…'}</a>`).join('');
     return `<article class="ex-card">
+      ${e.label ? `<span class="tag${e.prof ? '' : ' gen'}">${esc(e.label)}</span>` : ''}
       <h3>${esc(e.title)}</h3>
       ${e.focus ? `<p class="focus">${md(e.focus)}</p>` : ''}
       <div class="xchips">${e.subjects.map(s => `<span class="chip">${esc(s.title)} · ${s.points}</span>`).join('')}</div>
@@ -190,16 +193,18 @@ async function home() {
         <span class="att">${e.total} pts · ${e.minutes} min${e.partial ? ' · first pages only' : ''}${best != null ? ` · ${done.length ? 'best' : 'self-marked'} <b>${fmt(best)}</b>` : ''}<br>${att}${!done.length && store.get('self.' + e.id, null) ? `<a href="#/self/${e.id}">last attempt</a>` : ''}</span>
       </div></article>`;
   };
-  const practice = data.exams.filter(e => e.kind !== 'past'), past = data.exams.filter(e => e.kind === 'past');
+  const group = (t, sub, l) => l.length ? `<h2 class="sec">${t} <small>${l.length}</small></h2>${sub ? `<p class="hint" style="margin:-4px 0 14px">${sub}</p>` : ''}<div class="ex-grid">${l.map(card).join('')}</div>` : '';
+  const X = data.exams, byDate = (a, b) => (b.date || '').localeCompare(a.date || '');
   app.innerHTML = `<div class="page">
     <div class="page-head"><h1>Practice tests</h1>
       <p>Written papers in the style of the ${esc(HUB.course)} seminars and tests. Solve on paper, type the key steps and results
       (plain text is fine: <code>x^2</code>, <code>sqrt(n)</code>, <code>lim n->oo</code>, or LaTeX between dollar signs)${OFFLINE ? '. Every part has a model solution and a rubric to check yours against.' : ', press <b>Submit for grading</b>, and Claude grades every part against a model solution and rubric, then shows you the corrections.'}</p></div>
     ${OFFLINE ? `<div class="panel warn" style="margin-bottom:20px"><b>Checking yourself.</b> Write your answers and press <b>Finish and mark</b>. Then compare each one with the model answer and rubric and give yourself the points. Everything stays in this browser.</div>` : ''}
     ${data.grader ? '' : `<div class="panel bad" style="margin-bottom:20px">The <code>claude</code> command was not found on this machine, so answers will be saved but not graded. Install Claude Code, log in, restart the server and press Regrade.</div>`}
-    <h2 class="sec">Practice papers <small>${practice.length}</small></h2>
-    <div class="ex-grid">${practice.map(card).join('')}</div>
-    ${past.length ? `<h2 class="sec">Real past papers, translated <small>${past.length}</small></h2><div class="ex-grid">${past.map(card).join('')}</div>` : ''}
+    ${group('From Stamate', 'Papers from Stamate&#39;s course in earlier years, translated from Romanian, newest first. One is only probably from Stamate, and says so. The solutions are ours, not official.', X.filter(e => e.prof).sort(byDate))}
+    ${group('Similar to what Stamate has given so far', 'Generated papers, not real ones. <b>We only found five papers, which is too few for a reliable pattern:</b> use these for practice, not as a prediction of your exam.', X.filter(e => e.style === 'stamate'))}
+    ${group('Tests by topic', 'Good for revising one part of the course.', X.filter(e => e.kind !== 'past' && !e.style))}
+    ${group('Older papers, not confirmed as Stamate&#39;s', 'Real algebra papers from the same faculty, translated. We could not tell who set them.', X.filter(e => e.kind === 'past' && !e.prof).sort(byDate))}
     ${HUB.examInfo ? `<h2 class="sec">About the exam</h2><div class="panel">${HUB.examInfo}</div>` : ''}
   </div>`;
 }
@@ -217,7 +222,7 @@ async function take(id) {
   const parts = ex.subjects.flatMap(s => s.parts);
   app.innerHTML = `<div class="page narrow">
     <a class="back" href="#/">← All tests</a>
-    <div class="page-head"><h1>${esc(ex.title)}</h1>${ex.focus ? `<p>${md(ex.focus)}</p>` : ''}</div>
+    <div class="page-head">${ex.label ? `<span class="tag${ex.prof ? '' : ' gen'}">${esc(ex.label)}</span>` : ''}<h1>${esc(ex.title)}</h1>${ex.focus ? `<p>${md(ex.focus)}</p>` : ''}</div>
     <div class="bar"><span class="clock" id="clock"></span><span class="hint" id="saved">Answers are saved as you type.</span><span class="grow"></span>
       <button class="btn ghost" id="reset" type="button">Clear answers</button>
       <button class="btn" id="submit" type="button">${OFFLINE ? 'Finish and mark' : 'Submit for grading'}</button></div>

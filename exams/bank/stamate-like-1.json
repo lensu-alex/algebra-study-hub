@@ -1,0 +1,199 @@
+{
+ "id": "stamate-like-1",
+ "title": "Stamate style 1",
+ "kind": "practice",
+ "style": "stamate",
+ "label": "Similar to what Stamate has given so far",
+ "focus": "Modelled mostly on 30 Jan 2024. Generated, not a real paper. It copies the question types of the five papers we found from Stamate's course (one only probably from Stamate). Five papers are too few for a reliable pattern, so the real exam can look different. Groups and permutations are not in the notes yet, so those parts have no page links.",
+ "minutes": 150,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "A piecewise function",
+   "points": 20,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 10,
+     "q": "Let $f : \\mathbb{R} \\to \\mathbb{R}$,\n$$f(x) = \\begin{cases} x + 5, & x \\le -2 \\\\ x^2 - 1, & -2 < x \\le 1 \\\\ -2x + 6, & x > 1. \\end{cases}$$\nFind $f([-4, 2])$ and $f^{-1}([0, 3))$.",
+     "answer": "**$f([-4,2])$**:\n- $[-4,-2]$: values $[1, 3]$.\n- $(-2, 1]$: minimum $-1$ at $0$; tends to $3$ at $-2$ (not reached); $f(1) = 0$: values $[-1, 3)$.\n- $(1, 2]$: decreasing from $4$ (not reached) to $f(2) = 2$: values $[2, 4)$.\nUnion: $[-1, 4)$.\n\n**$f^{-1}([0,3))$**:\n- $x \\le -2$: $0 \\le x + 5 < 3 \\iff -5 \\le x < -2$.\n- $-2 < x \\le 1$: $1 \\le x^2 < 4 \\iff x \\in (-2, -1] \\cup \\{1\\}$.\n- $x > 1$: $0 \\le 6 - 2x < 3 \\iff \\frac32 < x \\le 3$.\n$$f^{-1}([0,3)) = [-5,-2) \\cup (-2,-1] \\cup \\{1\\} \\cup \\left(\\tfrac32, 3\\right].$$",
+     "rubric": [
+      "5p: $[-1,4)$, with the image of each branch",
+      "1p: $[-5,-2)$",
+      "3p: $(-2,-1] \\cup \\{1\\}$",
+      "1p: $(3/2, 3]$"
+     ],
+     "refs": [
+      "c4 p1",
+      "c4 p2",
+      "s3 p4",
+      "t2 p5"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 10,
+     "q": "Find those $y \\in \\mathbb{R}$ for which $f^{-1}(\\{y\\})$ has exactly 3 elements.",
+     "answer": "Number of solutions of $f(x) = y$ on each branch:\n- First: one if $y \\le 3$.\n- Second: $x = \\pm\\sqrt{y+1}$ in $(-2, 1]$. One if $y = -1$; two if $-1 < y \\le 0$; one if $0 < y < 3$ (only the negative root).\n- Third: one if $y < 4$.\nTotal: $2$ for $y < -1$; $3$ for $y = -1$; $4$ for $-1 < y \\le 0$; $3$ for $0 < y < 3$; $2$ for $y = 3$; $1$ for $3 < y < 4$; $0$ for $y \\ge 4$.\nAnswer: $y \\in \\{-1\\} \\cup (0, 3)$.",
+     "rubric": [
+      "6p: number of solutions on each branch",
+      "4p: $\\{-1\\} \\cup (0,3)$"
+     ],
+     "refs": [
+      "c4 p1",
+      "s3 p3"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Orders, isomorphisms and homomorphisms",
+   "points": 20,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 8,
+     "q": "Find the orders of the elements of $G = \\mathbb{Z}_4 \\times \\mathbb{Z}_6$ (addition on components). How many elements have order 6?",
+     "answer": "$\\operatorname{ord}(a,b) = \\operatorname{lcm}(\\operatorname{ord} a, \\operatorname{ord} b)$, $\\operatorname{ord} a \\in \\{1,2,4\\}$, $\\operatorname{ord} b \\in \\{1,2,3,6\\}$: the orders are $1, 2, 3, 4, 6, 12$.\nOrder 6: $\\operatorname{ord} a \\in \\{1,2\\}$, $3 \\mid \\operatorname{ord} b$, and at least one even.\n- $a = \\widehat0$, $\\operatorname{ord} b = 6$ ($b \\in \\{\\overline1, \\overline5\\}$): 2.\n- $a = \\widehat2$, $\\operatorname{ord} b \\in \\{3, 6\\}$ ($b \\in \\{\\overline1,\\overline2,\\overline4,\\overline5\\}$): 4.\nTotal: **6** elements.",
+     "rubric": [
+      "4p: orders 1, 2, 3, 4, 6, 12",
+      "4p: 6 elements of order 6"
+     ],
+     "refs": []
+    },
+    {
+     "id": "2b",
+     "points": 6,
+     "q": "Is $G$ isomorphic to $\\mathbb{Z}_{24}$? To $\\mathbb{Z}_2 \\times \\mathbb{Z}_{12}$?",
+     "answer": "**$\\mathbb{Z}_{24}$: no.** It has an element of order 24, while orders in $G$ divide $\\operatorname{lcm}(4,6) = 12$.\n**$\\mathbb{Z}_2 \\times \\mathbb{Z}_{12}$: yes.** By the Chinese Remainder Theorem $\\mathbb{Z}_6 \\simeq \\mathbb{Z}_2 \\times \\mathbb{Z}_3$ and $\\mathbb{Z}_{12} \\simeq \\mathbb{Z}_4 \\times \\mathbb{Z}_3$, so\n$$\\mathbb{Z}_4 \\times \\mathbb{Z}_6 \\simeq \\mathbb{Z}_4 \\times \\mathbb{Z}_2 \\times \\mathbb{Z}_3 \\simeq \\mathbb{Z}_2 \\times \\mathbb{Z}_{12}.$$",
+     "rubric": [
+      "3p: not $\\mathbb{Z}_{24}$, by orders",
+      "3p: isomorphic to $\\mathbb{Z}_2 \\times \\mathbb{Z}_{12}$, by CRT"
+     ],
+     "refs": [
+      "c19 p11"
+     ]
+    },
+    {
+     "id": "2c",
+     "points": 6,
+     "q": "Find the group homomorphisms $f : (\\mathbb{Z}_6, +) \\to (\\mathbb{Z}_4, +)$.",
+     "answer": "$f$ is determined by $a = f(\\widehat1)$, and it is well defined iff $6a = 0$ in $\\mathbb{Z}_4$, i.e. $2a = 0$: $a \\in \\{\\overline0, \\overline2\\}$.\nSo there are two: the zero homomorphism and $f(\\widehat k) = \\overline{2k}$.",
+     "rubric": [
+      "3p: condition $6a = 0$ in $\\mathbb{Z}_4$",
+      "3p: exactly two homomorphisms"
+     ],
+     "refs": []
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "A permutation in S9",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 8,
+     "q": "Let\n$$\\sigma = \\begin{pmatrix} 1&2&3&4&5&6&7&8&9 \\\\ 4&1&9&7&8&5&2&6&3 \\end{pmatrix} \\in S_9.$$\nCompute $\\sigma^{2026}$.",
+     "answer": "$\\sigma = (1\\,4\\,7\\,2)(3\\,9)(5\\,8\\,6)$, of order $\\operatorname{lcm}(4,2,3) = 12$. $2026 = 12 \\cdot 168 + 10$, so $\\sigma^{2026} = \\sigma^{10}$.\n$(1\\,4\\,7\\,2)^{10} = (1\\,4\\,7\\,2)^2 = (1\\,7)(2\\,4)$; $(3\\,9)^{10} = \\mathrm{id}$; $(5\\,8\\,6)^{10} = (5\\,8\\,6)$.\n$$\\sigma^{2026} = (1\\,7)(2\\,4)(5\\,8\\,6).$$",
+     "rubric": [
+      "3p: disjoint cycles",
+      "2p: order 12 and $2026 \\equiv 10$",
+      "3p: $(1\\,7)(2\\,4)(5\\,8\\,6)$"
+     ],
+     "refs": []
+    },
+    {
+     "id": "3b",
+     "points": 5,
+     "q": "Write $\\sigma$ as a product of transpositions and find its sign.",
+     "answer": "With $(a_1\\,a_2 \\dots a_k) = (a_1\\,a_k) \\cdots (a_1\\,a_2)$ (right to left):\n$$\\sigma = (1\\,2)(1\\,7)(1\\,4)(3\\,9)(5\\,6)(5\\,8).$$\n6 transpositions, so $\\varepsilon(\\sigma) = +1$ (even).",
+     "rubric": [
+      "3p: a correct product",
+      "2p: sign $+1$"
+     ],
+     "refs": []
+    },
+    {
+     "id": "3c",
+     "points": 7,
+     "q": "Can $\\sigma$ be written as a product of cycles of length 3? If yes, give an example.",
+     "answer": "Yes: $\\sigma$ is even, and the even permutations are generated by 3-cycles.\n$(1\\,4\\,7\\,2) = (1\\,4\\,7)(7\\,2)$, and for disjoint transpositions $(a\\,b)(c\\,d) = (a\\,c\\,b)(a\\,c\\,d)$, so $(7\\,2)(3\\,9) = (7\\,3\\,2)(7\\,3\\,9)$. Hence\n$$\\sigma = (1\\,4\\,7)(7\\,3\\,2)(7\\,3\\,9)(5\\,8\\,6).$$",
+     "rubric": [
+      "2p: possible because $\\sigma$ is even",
+      "5p: a correct product of 3-cycles"
+     ],
+     "refs": []
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "A factor ring of Q[x]",
+   "points": 20,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 10,
+     "q": "Find the inverse of $\\widehat{x^2 + x + 2}$, if it exists, in $A = \\mathbb{Q}[x]/(x^3 + x + 1)$.",
+     "answer": "Let $h = x^2 + x + 2$. Divide: $x^3 + x + 1 = (x - 1)h + 3$, because $(x-1)(x^2+x+2) = x^3 + x - 2$.\nSo in $A$: $\\widehat{(x-1)h} = \\widehat{-3}$, i.e. $\\widehat h \\cdot \\widehat{\\frac{1-x}{3}} = \\widehat1$.\nThe inverse exists and is $\\widehat{\\frac13(1 - x)}$.",
+     "rubric": [
+      "4p: division with remainder 3",
+      "3p: so $h$ is invertible",
+      "3p: $\\frac13(1-x)$"
+     ],
+     "refs": [
+      "c16 p3",
+      "c16 p4",
+      "c18 p6",
+      "c20 p2"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 10,
+     "q": "Find those $g \\in \\mathbb{Q}[x]$ for which $\\widehat{g^2} = \\widehat g$ in $A$.",
+     "answer": "$x^3+x+1$ has degree 3 and no rational roots ($f(1) = 3$, $f(-1) = -1$), so it is irreducible over $\\mathbb{Q}$ and $A$ is a field.\n$\\widehat g(\\widehat g - \\widehat1) = \\widehat0$ in a field gives $\\widehat g = \\widehat0$ or $\\widehat g = \\widehat1$. So $g$ is $(x^3+x+1)q$ or $1 + (x^3+x+1)q$, with $q \\in \\mathbb{Q}[x]$.",
+     "rubric": [
+      "4p: $x^3+x+1$ irreducible, so $A$ is a field",
+      "3p: $\\widehat g \\in \\{\\widehat0,\\widehat1\\}$",
+      "3p: all $g$ described"
+     ],
+     "refs": [
+      "c16 p9",
+      "c16 p12",
+      "c20 p1",
+      "c14 p13"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Irreducibility over Q",
+   "points": 10,
+   "parts": [
+    {
+     "id": "5",
+     "points": 10,
+     "q": "Decide whether $f(x) = x^4 + 2x^3 + 4x^2 + 3x + 5$ is irreducible in $\\mathbb{Q}[x]$.",
+     "answer": "$f$ is monic with integer coefficients, so a factorization over $\\mathbb{Q}$ would give one modulo 2 with factors of the same degrees.\nModulo 2: $\\bar f = x^4 + x + \\widehat1$. No roots ($\\bar f(0) = \\bar f(1) = \\widehat1$), and the only irreducible quadratic is $x^2+x+1$, with $(x^2+x+1)^2 = x^4+x^2+1 \\ne \\bar f$. So $\\bar f$ is irreducible, hence $f$ is **irreducible** in $\\mathbb{Q}[x]$.",
+     "rubric": [
+      "3p: no factor of degree 1",
+      "5p: no factor of degree 2",
+      "2p: conclusion"
+     ],
+     "refs": [
+      "c16 p12",
+      "s8 p8",
+      "s9 p7",
+      "s9 p9"
+     ]
+    }
+   ]
+  }
+ ]
+}

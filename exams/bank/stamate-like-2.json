@@ -1,0 +1,157 @@
+{
+ "id": "stamate-like-2",
+ "title": "Stamate style 2",
+ "kind": "practice",
+ "style": "stamate",
+ "label": "Similar to what Stamate has given so far",
+ "focus": "Modelled on the 20 Feb 2024 retake (equivalence relation, congruences). Generated, not a real paper. It copies the question types of the five papers we found from Stamate's course (one only probably from Stamate). Five papers are too few for a reliable pattern, so the real exam can look different. Groups and permutations are not in the notes yet, so those parts have no page links.",
+ "minutes": 150,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "An equivalence relation",
+   "points": 20,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 7,
+     "q": "On $\\mathbb{R}$ consider $x \\sim y$ if $x^2 - 6x = y^2 - 6y$. Show that $\\sim$ is an equivalence relation.",
+     "answer": "With $h(x) = x^2 - 6x$: $x \\sim y \\iff h(x) = h(y)$.\nReflexive: $h(x) = h(x)$. Symmetric: $h(x) = h(y) \\Rightarrow h(y) = h(x)$. Transitive: $h(x) = h(y)$, $h(y) = h(z) \\Rightarrow h(x) = h(z)$.",
+     "rubric": [
+      "2p: reflexive",
+      "2p: symmetric",
+      "3p: transitive"
+     ],
+     "refs": [
+      "c8 p1",
+      "c8 p10",
+      "t2 p9"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 6,
+     "q": "Find the class $\\widehat1$ and the class of an arbitrary $a \\in \\mathbb{R}$.",
+     "answer": "$x^2 - 6x = a^2 - 6a \\iff (x - a)(x + a - 6) = 0 \\iff x = a$ or $x = 6 - a$. So $\\widehat a = \\{a, 6 - a\\}$ (one element for $a = 3$), and $\\widehat1 = \\{1, 5\\}$.",
+     "rubric": [
+      "2p: $\\widehat1 = \\{1,5\\}$",
+      "4p: $\\widehat a = \\{a, 6-a\\}$"
+     ],
+     "refs": [
+      "c8 p1",
+      "c8 p11",
+      "s3 p8"
+     ]
+    },
+    {
+     "id": "1c",
+     "points": 7,
+     "q": "Find a system of representatives and a bijection from $\\mathbb{R}/\\!\\sim$ to an interval.",
+     "answer": "The two elements of a class are symmetric about 3, so $[3, \\infty)$ contains exactly one element of each class: it is a system of representatives.\n$\\widehat x \\mapsto h(x) = x^2 - 6x$ is well defined and injective (by the definition of $\\sim$), with image $\\operatorname{Im} h = [-9, \\infty)$, since $h(x) = (x-3)^2 - 9$. So $\\mathbb{R}/\\!\\sim\\ \\to [-9, \\infty)$ is a bijection.",
+     "rubric": [
+      "4p: $[3,\\infty)$, one element from each class",
+      "3p: the bijection with $[-9,\\infty)$ (another correct one is fine)"
+     ],
+     "refs": [
+      "c8 p2",
+      "c8 p11",
+      "t2 p10"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Orders and a permutation",
+   "points": 25,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 12,
+     "q": "Let $n$ be the order of $(\\widehat6, \\overline4)$ in $G = \\mathbb{Z}_8 \\times \\mathbb{Z}_{12}$. Find $n$ and how many elements of $G$ have order $n$.",
+     "answer": "$\\operatorname{ord}(\\widehat6) = \\frac{8}{\\gcd(6,8)} = 4$, $\\operatorname{ord}(\\overline4) = \\frac{12}{\\gcd(4,12)} = 3$, so $n = 12$.\nOrder 12 means $\\operatorname{ord} a \\mid 4$, $3 \\mid \\operatorname{ord} b$, and at least one of the orders is a multiple of 4. In $\\mathbb{Z}_{12}$: order 3: 2 elements; 6: 2; 12: 4. In $\\mathbb{Z}_8$: order 1: 1; 2: 1; 4: 2.\n- $\\operatorname{ord} b = 12$ (4), $\\operatorname{ord} a \\in \\{1,2,4\\}$ (4): 16.\n- $\\operatorname{ord} b \\in \\{3, 6\\}$ (4), $\\operatorname{ord} a = 4$ (2): 8.\nTotal: **24**.",
+     "rubric": [
+      "5p: $n = 12$",
+      "7p: 24 elements, with the counting"
+     ],
+     "refs": []
+    },
+    {
+     "id": "2b",
+     "points": 13,
+     "q": "Let\n$$\\sigma = \\begin{pmatrix} 1&2&3&4&5&6&7&8&9&10 \\\\ 6&8&10&4&9&3&1&5&2&7 \\end{pmatrix} \\in S_{10}.$$\nCompute $\\sigma^{2026}$.",
+     "answer": "$\\sigma = (1\\,6\\,3\\,10\\,7)(2\\,8\\,5\\,9)$, with 4 fixed. Order $\\operatorname{lcm}(5,4) = 20$ and $2026 \\equiv 6 \\pmod{20}$.\n$(1\\,6\\,3\\,10\\,7)^6 = (1\\,6\\,3\\,10\\,7)$ and $(2\\,8\\,5\\,9)^6 = (2\\,8\\,5\\,9)^2 = (2\\,5)(8\\,9)$.\n$$\\sigma^{2026} = (1\\,6\\,3\\,10\\,7)(2\\,5)(8\\,9).$$",
+     "rubric": [
+      "4p: disjoint cycles",
+      "4p: order 20 and $2026 \\equiv 6$",
+      "5p: the final permutation"
+     ],
+     "refs": []
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "A system of congruences",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3",
+     "points": 20,
+     "q": "Find those $x \\in \\mathbb{Z}$ for which\n$$x \\equiv 3 \\pmod 7, \\qquad x \\equiv 2 \\pmod 8, \\qquad x \\equiv 5 \\pmod 9.$$",
+     "answer": "7, 8, 9 are pairwise coprime: one solution modulo $504$ (CRT).\n$x = 7k + 3 \\equiv 2 \\pmod 8 \\iff -k \\equiv -1 \\iff k \\equiv 1 \\pmod 8$, so $x \\equiv 10 \\pmod{56}$.\n$x = 56m + 10 \\equiv 5 \\pmod 9$: $2m + 1 \\equiv 5$, $2m \\equiv 4$, $m \\equiv 2 \\pmod 9$. So $x = 122$.\n$$x \\in 122 + 504\\mathbb{Z}.$$\nCheck: $122 = 7 \\cdot 17 + 3 = 8 \\cdot 15 + 2 = 9 \\cdot 13 + 5$.",
+     "rubric": [
+      "4p: unique solution modulo 504 (CRT)",
+      "12p: correct method",
+      "4p: $x \\equiv 122 \\pmod{504}$"
+     ],
+     "refs": [
+      "c19 p9",
+      "c19 p12",
+      "c19 p13"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Irreducibility and an inverse in Q[x]/(f)",
+   "points": 25,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 12,
+     "q": "Show that $x^4 + 3x + 3$ is irreducible in $\\mathbb{Q}[x]$.",
+     "answer": "Eisenstein with $p = 3$: 3 divides the coefficients $0, 0, 3, 3$, does not divide the leading coefficient 1, and $9 \\nmid 3$. So the polynomial is irreducible in $\\mathbb{Q}[x]$.",
+     "rubric": [
+      "4p: names a suitable criterion (Eisenstein, $p = 3$)",
+      "8p: checks all its conditions"
+     ],
+     "refs": [
+      "c16 p13",
+      "c16 p14"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 13,
+     "q": "Let $f(x) = x^5 + 2x^2 + 3x + 1$. Find the inverse of $\\widehat f$, if it exists, in $\\mathbb{Q}[x]/(x^4 + 3x + 3)$.",
+     "answer": "$x^4 \\equiv -3x - 3$, so $x^5 \\equiv -3x^2 - 3x$ and $\\widehat f = \\widehat{1 - x^2}$. The modulus is irreducible and does not divide $1 - x^2$, so the inverse exists.\nDivide by $p = x^2 - 1$: $x^4 + 3x + 3 = (x^2+1)p + (3x + 4)$, so in the ring $\\widehat{3x+4} = -\\widehat{(x^2+1)p}$.\nNext, $9p = (3x+4)(3x-4) + 7$. So\n$$\\widehat7 = \\widehat{9p} - \\widehat{(3x-4)(3x+4)} = \\widehat p\\,\\widehat{\\left(9 + (3x-4)(x^2+1)\\right)} = \\widehat p\\,\\widehat{(3x^3 - 4x^2 + 3x + 5)}.$$\nSince $\\widehat f = -\\widehat p$:\n$$\\widehat f^{-1} = \\widehat{-\\tfrac17(3x^3 - 4x^2 + 3x + 5)}.$$\nCheck: $(x^2-1)(3x^3-4x^2+3x+5) = 3x^5 - 4x^4 + 9x^2 - 3x - 5 \\equiv (-9x^2 - 9x) + (12x + 12) + 9x^2 - 3x - 5 = 7$.",
+     "rubric": [
+      "3p: $f \\equiv 1 - x^2$",
+      "2p: the inverse exists",
+      "6p: extended Euclid or a linear system",
+      "2p: $-\\frac17(3x^3-4x^2+3x+5)$"
+     ],
+     "refs": [
+      "c16 p3",
+      "c16 p4",
+      "c18 p6",
+      "c20 p2"
+     ]
+    }
+   ]
+  }
+ ]
+}

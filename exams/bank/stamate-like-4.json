@@ -1,0 +1,232 @@
+{
+ "id": "stamate-like-4",
+ "title": "Stamate style 4 · only what is covered so far",
+ "kind": "practice",
+ "style": "stamate",
+ "label": "Similar to what Stamate has given so far",
+ "focus": "No groups or permutations: only topics in the notes up to 16 December, so you can take it now. The real papers all had groups and permutations, so this is a warm-up and not a full model. Generated, not a real paper. It copies the question types of the five papers we found from Stamate's course (one only probably from Stamate). Five papers are too few for a reliable pattern, so the real exam can look different.",
+ "minutes": 150,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "A piecewise function",
+   "points": 20,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 10,
+     "q": "Let $f : \\mathbb{R} \\to \\mathbb{R}$,\n$$f(x) = \\begin{cases} 3 - x, & x < 0 \\\\ x^2 - 4x + 3, & 0 \\le x \\le 4 \\\\ 2x - 9, & x > 4. \\end{cases}$$\nFind $f([1, 5])$ and $f^{-1}([3, 5])$.",
+     "answer": "**$f([1,5])$**: on $[1,4]$, $(x-2)^2 - 1$ has minimum $-1$ at 2 and maximum $f(4) = 3$: $[-1,3]$. On $(4,5]$: $(-1, 1]$. Union: $[-1, 3]$.\n**$f^{-1}([3,5])$**:\n- $x < 0$: $3 \\le 3 - x \\le 5 \\iff -2 \\le x \\le 0$, so $[-2, 0)$.\n- $0 \\le x \\le 4$: $x^2 - 4x \\ge 0$ only for $x \\in \\{0, 4\\}$, where $f = 3$.\n- $x > 4$: $3 \\le 2x - 9 \\le 5 \\iff 6 \\le x \\le 7$.\n$$f^{-1}([3,5]) = [-2, 0] \\cup \\{4\\} \\cup [6, 7].$$",
+     "rubric": [
+      "5p: $f([1,5]) = [-1,3]$",
+      "2p: $[-2,0)$",
+      "2p: the points $0$ and $4$",
+      "1p: $[6,7]$"
+     ],
+     "refs": [
+      "c4 p1",
+      "c4 p2",
+      "s3 p4",
+      "t2 p5"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 10,
+     "q": "Find the number of solutions of the equation $f(x) = m$, depending on $m \\in \\mathbb{R}$. Is $f$ injective? Surjective?",
+     "answer": "- $x < 0$: one solution iff $m > 3$.\n- $0 \\le x \\le 4$: one for $m = -1$; two for $-1 < m \\le 3$; otherwise none.\n- $x > 4$: one iff $m > -1$.\nTotal: $0$ for $m < -1$; $1$ for $m = -1$; $3$ for $-1 < m \\le 3$; $2$ for $m > 3$.\n**Not injective** (some $m$ has more than one solution), **not surjective** (no solution for $m < -1$).",
+     "rubric": [
+      "6p: the number of solutions for each $m$",
+      "2p: not injective",
+      "2p: not surjective"
+     ],
+     "refs": [
+      "c3 p1",
+      "c4 p1",
+      "s3 p3"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Modular arithmetic",
+   "points": 20,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 7,
+     "q": "Find the inverse of $\\widehat{23}$ in $\\mathbb{Z}_{100}$.",
+     "answer": "Euclid: $100 = 4 \\cdot 23 + 8$, $23 = 2 \\cdot 8 + 7$, $8 = 7 + 1$. Back: $1 = 8 - 7 = 3 \\cdot 8 - 23 = 3 \\cdot 100 - 13 \\cdot 23$. So $\\widehat{23}^{-1} = \\widehat{-13} = \\widehat{87}$. Check: $23 \\cdot 87 = 2001$.",
+     "rubric": [
+      "5p: extended Euclid",
+      "2p: $\\widehat{87}$"
+     ],
+     "refs": [
+      "c13 p7",
+      "s6 p2",
+      "s6 p3"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 5,
+     "q": "Solve $23x \\equiv 5 \\pmod{100}$.",
+     "answer": "Multiply by 87: $x \\equiv 435 \\equiv 35 \\pmod{100}$. Check: $23 \\cdot 35 = 805$.",
+     "rubric": [
+      "5p: $x \\equiv 35 \\pmod{100}$"
+     ],
+     "refs": [
+      "c13 p4",
+      "s6 p3"
+     ]
+    },
+    {
+     "id": "2c",
+     "points": 8,
+     "q": "Find the last two digits of $23^{2026}$.",
+     "answer": "$\\varphi(100) = 40$ and $\\gcd(23,100) = 1$, so by Euler $23^{40} \\equiv 1$ and $23^{2026} \\equiv 23^{26}$ ($2026 = 40 \\cdot 50 + 26$).\n$23^2 = 529 \\equiv 29$, $23^4 \\equiv 841 \\equiv 41$, $23^8 \\equiv 1681 \\equiv 81$, $23^{16} \\equiv 6561 \\equiv 61$.\n$23^{26} = 23^{16} \\cdot 23^8 \\cdot 23^2 \\equiv 61 \\cdot 81 \\cdot 29$; $61 \\cdot 81 = 4941 \\equiv 41$, $41 \\cdot 29 = 1189 \\equiv 89$.\nThe last two digits are **89**.",
+     "rubric": [
+      "3p: Euler, reduces the exponent to 26",
+      "3p: repeated squaring",
+      "2p: 89"
+     ],
+     "refs": [
+      "s5 p7",
+      "s5 p8",
+      "s6 p6",
+      "t2 p12",
+      "t2 p14"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Special elements of a product ring",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 6,
+     "q": "Let $A = \\mathbb{Z}_{12} \\times \\mathbb{Z}_5$. How many invertible elements does $A$ have?",
+     "answer": "$(a,b)$ is invertible iff both components are: $U(\\mathbb{Z}_{12}) = \\{\\widehat1,\\widehat5,\\widehat7,\\widehat{11}\\}$ and $U(\\mathbb{Z}_5)$ has 4 elements. So $4 \\cdot 4 = 16$.",
+     "rubric": [
+      "3p: invertible on components",
+      "3p: 16"
+     ],
+     "refs": [
+      "c13 p7",
+      "c14 p10",
+      "s10 p5",
+      "s10 p6"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 6,
+     "q": "Find the nilpotent elements of $A$.",
+     "answer": "Nilpotent iff both components are. In $\\mathbb{Z}_{12}$, $12 = 2^2 \\cdot 3$: nilpotent means divisible by 6, so $\\widehat0, \\widehat6$. $\\mathbb{Z}_5$ is a field: only $\\widehat0$.\nAnswer: $(\\widehat0,\\widehat0)$ and $(\\widehat6,\\widehat0)$.",
+     "rubric": [
+      "3p: nilpotents of $\\mathbb{Z}_{12}$ and $\\mathbb{Z}_5$",
+      "3p: the two elements"
+     ],
+     "refs": [
+      "c14 p14",
+      "s10 p7",
+      "s10 p8"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 8,
+     "q": "Find the idempotent elements of $A$.",
+     "answer": "In $\\mathbb{Z}_{12}$: $a^2 = a$ for $\\widehat0,\\widehat1,\\widehat4,\\widehat9$. In $\\mathbb{Z}_5$: $\\widehat0, \\widehat1$. So there are $4 \\cdot 2 = 8$ idempotents: $(a, b)$ with $a \\in \\{\\widehat0,\\widehat1,\\widehat4,\\widehat9\\}$, $b \\in \\{\\widehat0,\\widehat1\\}$.",
+     "rubric": [
+      "4p: idempotents of $\\mathbb{Z}_{12}$",
+      "4p: the 8 elements of $A$"
+     ],
+     "refs": [
+      "c14 p13",
+      "s10 p6"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Factor rings of Q[x]",
+   "points": 20,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 6,
+     "q": "Is $A = \\mathbb{Q}[x]/(x^3 - 2)$ a field? Justify.",
+     "answer": "Yes. $x^3 - 2$ is irreducible over $\\mathbb{Q}$ (Eisenstein with $p = 2$, or degree 3 with no rational roots), and $K[x]/(f)$ is a field iff $f$ is irreducible.",
+     "rubric": [
+      "3p: $x^3-2$ irreducible",
+      "3p: the criterion for a field"
+     ],
+     "refs": [
+      "c16 p9",
+      "c16 p13",
+      "c20 p1"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 7,
+     "q": "Find the inverse of $\\widehat{x + 1}$ in $A$.",
+     "answer": "$(x+1)(x^2 - x + 1) = x^3 + 1 \\equiv 2 + 1 = 3$. So $\\widehat{x+1}^{-1} = \\widehat{\\frac13(x^2 - x + 1)}$.",
+     "rubric": [
+      "5p: method",
+      "2p: $\\frac13(x^2-x+1)$"
+     ],
+     "refs": [
+      "c16 p3",
+      "c18 p6",
+      "c20 p2"
+     ]
+    },
+    {
+     "id": "4c",
+     "points": 7,
+     "q": "Is $\\widehat{x - 1}$ invertible in $B = \\mathbb{Q}[x]/(x^3 - 1)$? Is it a zero divisor?",
+     "answer": "Not invertible: $\\gcd(x-1, x^3-1) = x - 1 \\ne 1$. It is a zero divisor: $\\widehat{(x-1)}\\,\\widehat{(x^2+x+1)} = \\widehat{x^3 - 1} = \\widehat0$, and neither factor is $\\widehat0$ (degrees below 3).",
+     "rubric": [
+      "3p: not invertible",
+      "4p: zero divisor, with the other factor"
+     ],
+     "refs": [
+      "c14 p14",
+      "c18 p6",
+      "c20 p1"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Irreducibility over Q",
+   "points": 10,
+   "parts": [
+    {
+     "id": "5",
+     "points": 10,
+     "q": "Decide which of the polynomials $x^4 - 4x^2 + 2x + 6$ and $x^4 + x^2 + 1$ are irreducible in $\\mathbb{Q}[x]$.",
+     "answer": "**$x^4 - 4x^2 + 2x + 6$: irreducible**, by Eisenstein with $p = 2$: 2 divides $0, -4, 2, 6$, $2 \\nmid 1$ and $4 \\nmid 6$.\n**$x^4 + x^2 + 1$: reducible**, even though it has no rational roots:\n$$x^4 + x^2 + 1 = (x^2+1)^2 - x^2 = (x^2 + x + 1)(x^2 - x + 1).$$",
+     "rubric": [
+      "5p: the first is irreducible, by a justified criterion",
+      "5p: the second is reducible, with the factorization"
+     ],
+     "refs": [
+      "c16 p10",
+      "c16 p13",
+      "c16 p14"
+     ]
+    }
+   ]
+  }
+ ]
+}

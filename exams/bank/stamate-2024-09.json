@@ -1,0 +1,232 @@
+{
+ "id": "stamate-2024-09",
+ "title": "Retake 5 Sep 2024 · series 15",
+ "kind": "past",
+ "prof": true,
+ "label": "From Stamate",
+ "date": "2024-09-05",
+ "focus": "Real paper from Stamate's course, from github.com/vlaxcs/FMI-INFO-S15-2024-2027 (folder \"Stamate\"), translated. Original: 9 points + 1 free, 2 h 30 min; points here are ×10. The original gives points per problem only; the split between parts, and the solutions, are ours. Groups and permutations are not in the notes yet, so those parts have no page links.",
+ "minutes": 150,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "A piecewise function",
+   "points": 20,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 5,
+     "q": "Let $f : \\mathbb{R} \\to \\mathbb{R}$,\n$$f(x) = \\begin{cases} -5x^2 - 50x - 121, & x \\le -4 \\\\ x, & -4 < x \\le 3 \\\\ -x + 4, & x > 3. \\end{cases}$$\nFind $\\operatorname{Im} f$.",
+     "answer": "- $x \\le -4$: $f(x) = -5(x+5)^2 + 4$, with maximum $4$ at $x = -5$ and $f \\to -\\infty$: image $(-\\infty, 4]$.\n- $(-4, 3]$: image $(-4, 3]$.\n- $x > 3$: image $(-\\infty, 1)$.\nSo $\\operatorname{Im} f = (-\\infty, 4]$.",
+     "rubric": [
+      "3p: $-5(x+5)^2+4$, image $(-\\infty,4]$",
+      "2p: the other branches and the union $(-\\infty,4]$"
+     ],
+     "refs": [
+      "c4 p1",
+      "s3 p2",
+      "s3 p3"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 9,
+     "q": "Find $f((-6, 0))$ and $f^{-1}((-2, 2))$.",
+     "answer": "**$f((-6,0))$**: on $(-6,-4]$ the vertex $-5$ is inside, $f(-5) = 4$, $f(-4) = -1$, and $f \\to -1$ at $-6$: values $[-1, 4]$. On $(-4, 0)$: values $(-4, 0)$. Union: $(-4, 4]$.\n\n**$f^{-1}((-2,2))$**:\n- $x \\le -4$: $-2 < -5(x+5)^2 + 4 < 2 \\iff \\frac25 < (x+5)^2 < \\frac65$. Left of $-5$: $x \\in \\left(-5 - \\sqrt{\\tfrac65}, -5 - \\sqrt{\\tfrac25}\\right)$. Right of $-5$: $x > -5 + \\sqrt{\\tfrac25}$ and $x < -5 + \\sqrt{\\tfrac65} \\approx -3.90$; the condition $x \\le -4$ cuts it to $\\left(-5 + \\sqrt{\\tfrac25}, -4\\right]$.\n- $-4 < x \\le 3$: $(-2, 2)$.\n- $x > 3$: $-2 < 4 - x < 2 \\iff 2 < x < 6$, so $(3, 6)$.\n$$f^{-1}((-2,2)) = \\left(-5 - \\sqrt{\\tfrac65}, -5 - \\sqrt{\\tfrac25}\\right) \\cup \\left(-5 + \\sqrt{\\tfrac25}, -4\\right] \\cup (-2, 2) \\cup (3, 6).$$",
+     "rubric": [
+      "4p: $f((-6,0)) = (-4,4]$",
+      "3p: the two intervals from the parabola, with the cut at $-4$",
+      "2p: $(-2,2)$ and $(3,6)$"
+     ],
+     "refs": [
+      "c4 p1",
+      "c4 p2",
+      "s3 p4",
+      "t2 p5"
+     ]
+    },
+    {
+     "id": "1c",
+     "points": 6,
+     "q": "Find those $x \\in \\mathbb{R}$ for which $f(x) < x$.",
+     "answer": "- $x \\le -4$: $-5x^2 - 50x - 121 < x \\iff 5x^2 + 51x + 121 > 0$. $\\Delta = 2601 - 2420 = 181$, roots $\\frac{-51 \\pm \\sqrt{181}}{10} \\approx -6.45,\\ -3.75$. With $x \\le -4$: $x < \\frac{-51 - \\sqrt{181}}{10}$.\n- $-4 < x \\le 3$: $x < x$ is false.\n- $x > 3$: $4 - x < x \\iff x > 2$, true for all $x > 3$.\n$$x \\in \\left(-\\infty, \\tfrac{-51 - \\sqrt{181}}{10}\\right) \\cup (3, \\infty).$$",
+     "rubric": [
+      "3p: the quadratic, and the root that satisfies $x \\le -4$",
+      "1p: nothing on $(-4,3]$",
+      "2p: all $x > 3$ and the final union"
+     ],
+     "refs": [
+      "s3 p2"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "The group Z8 × Z10",
+   "points": 20,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 4,
+     "q": "Let $G = (\\mathbb{Z}_8 \\times \\mathbb{Z}_{10}, +)$ with addition on components. Find the order of $h = (\\widehat1, \\overline2) \\in G$.",
+     "answer": "$\\operatorname{ord}(\\widehat1) = 8$ in $\\mathbb{Z}_8$ and $\\operatorname{ord}(\\overline2) = \\frac{10}{\\gcd(2,10)} = 5$ in $\\mathbb{Z}_{10}$. So $\\operatorname{ord} h = \\operatorname{lcm}(8,5) = 40$.",
+     "rubric": [
+      "4p: orders 8 and 5, lcm 40"
+     ],
+     "refs": []
+    },
+    {
+     "id": "2b",
+     "points": 5,
+     "q": "Find the orders of the elements of $G$.",
+     "answer": "$\\operatorname{ord}(a,b) = \\operatorname{lcm}(\\operatorname{ord} a, \\operatorname{ord} b)$ with $\\operatorname{ord} a \\in \\{1,2,4,8\\}$ and $\\operatorname{ord} b \\in \\{1,2,5,10\\}$. The possible values are $1, 2, 4, 8, 5, 10, 20, 40$, and all of them appear.\n(Number of elements: 1, 3, 4, 8, 4, 12, 16, 32, total 80.)",
+     "rubric": [
+      "5p: orders 1, 2, 4, 5, 8, 10, 20, 40, with justification"
+     ],
+     "refs": []
+    },
+    {
+     "id": "2c",
+     "points": 6,
+     "q": "How many elements of $G$ have order 10?",
+     "answer": "$\\operatorname{lcm}(\\operatorname{ord} a, \\operatorname{ord} b) = 10$ needs $\\operatorname{ord} a \\in \\{1,2\\}$, $\\operatorname{ord} b \\in \\{5,10\\}$, and at least one of them even.\n- $\\operatorname{ord} a = 1$ (1 element), $\\operatorname{ord} b = 10$ (4 elements): 4.\n- $\\operatorname{ord} a = 2$ (1 element, $\\widehat4$), $\\operatorname{ord} b \\in \\{5, 10\\}$ (8 elements): 8.\nTotal: **12**.",
+     "rubric": [
+      "4p: the correct cases",
+      "2p: 12"
+     ],
+     "refs": []
+    },
+    {
+     "id": "2d",
+     "points": 5,
+     "q": "Are the groups $G$ and $G_1 = (\\mathbb{Z}_2 \\times \\mathbb{Z}_4 \\times \\mathbb{Z}_{10}, +)$ isomorphic?",
+     "answer": "No. $G$ has an element of order 8, namely $(\\widehat1, \\overline0)$. In $G_1$ every order divides $\\operatorname{lcm}(2,4,10) = 20$, so no element has order 8. Isomorphisms preserve orders.",
+     "rubric": [
+      "5p: not isomorphic, by an order that exists in only one of them"
+     ],
+     "refs": []
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "A permutation in S9",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 6,
+     "q": "Let\n$$\\sigma = \\begin{pmatrix} 1&2&3&4&5&6&7&8&9 \\\\ 5&6&1&2&8&4&9&3&7 \\end{pmatrix} \\in S_9.$$\nFind the order of $\\sigma$.",
+     "answer": "$\\sigma = (1\\,5\\,8\\,3)(2\\,6\\,4)(7\\,9)$, so $\\operatorname{ord}\\sigma = \\operatorname{lcm}(4,3,2) = 12$.",
+     "rubric": [
+      "4p: disjoint cycles",
+      "2p: order 12"
+     ],
+     "refs": []
+    },
+    {
+     "id": "3b",
+     "points": 6,
+     "q": "Compute $\\sigma^{2024}$.",
+     "answer": "$2024 = 12 \\cdot 168 + 8$, so $\\sigma^{2024} = \\sigma^8$. The 4-cycle and the transposition to the power 8 give the identity; $(2\\,6\\,4)^8 = (2\\,6\\,4)^2 = (2\\,4\\,6)$.\n$$\\sigma^{2024} = (2\\,4\\,6).$$",
+     "rubric": [
+      "3p: $\\sigma^{2024} = \\sigma^8$",
+      "3p: $(2\\,4\\,6)$"
+     ],
+     "refs": []
+    },
+    {
+     "id": "3c",
+     "points": 8,
+     "q": "Find, if it exists, a permutation $x \\in S_9$ with $x^2 = \\sigma$.",
+     "answer": "It does not exist. Squaring a cycle of odd length gives one cycle of the same length; squaring a cycle of even length $2k$ gives **two** cycles of length $k$. So in a square, cycles of a given even length come in pairs. $\\sigma$ has only one cycle of length 4 (and only one of length 2), so it is not a square.\n(The sign does not help here: $\\sigma$ is even.)",
+     "rubric": [
+      "5p: in a square, cycles of equal even length come in pairs",
+      "3p: conclusion, no solution"
+     ],
+     "refs": []
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Bezout for polynomials",
+   "points": 20,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 7,
+     "q": "Let $f = x^8 - 1$, $g = x^5 - 1$ in $\\mathbb{R}[x]$. Find $d = \\gcd(f, g)$.",
+     "answer": "Euclid: $x^8 - 1 = x^3(x^5 - 1) + (x^3 - 1)$, $x^5 - 1 = x^2(x^3 - 1) + (x^2 - 1)$, $x^3 - 1 = x(x^2 - 1) + (x - 1)$, and $x - 1 \\mid x^2 - 1$. So $d = x - 1$.",
+     "rubric": [
+      "5p: Euclid's algorithm",
+      "2p: $d = x - 1$"
+     ],
+     "refs": [
+      "c16 p3",
+      "c16 p4",
+      "s5 p5",
+      "s8 p4"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 8,
+     "q": "Find $u, v \\in \\mathbb{R}[x]$ with $u f + v g = d$.",
+     "answer": "Let $r_1 = x^3 - 1 = f - x^3 g$ and $r_2 = x^2 - 1 = g - x^2 r_1 = -x^2 f + (1 + x^5) g$. Then\n$$d = r_1 - x r_2 = (1 + x^3) f + (-x^6 - x^3 - x) g.$$\nSo $u = x^3 + 1$, $v = -x^6 - x^3 - x$. (Other pairs are possible.)\nCheck: $(x^3+1)(x^8-1) - (x^6+x^3+x)(x^5-1) = x - 1$.",
+     "rubric": [
+      "5p: back-substitution",
+      "3p: a correct pair $u, v$"
+     ],
+     "refs": [
+      "c16 p3",
+      "c16 p4",
+      "c16 p5"
+     ]
+    },
+    {
+     "id": "4c",
+     "points": 5,
+     "q": "Find the inverse of $\\widehat f$ in the ring $\\mathbb{R}[x]/(g)$, if it exists.",
+     "answer": "It does not exist. $\\widehat f$ is invertible in $\\mathbb{R}[x]/(g)$ iff $\\gcd(f,g) = 1$, but $\\gcd(f,g) = x - 1$.\nDirectly: if $uf + wg = 1$, setting $x = 1$ gives $0 = 1$. (In fact $\\widehat f$ is a zero divisor: $\\widehat f \\cdot \\widehat{x^4+x^3+x^2+x+1} = \\widehat0$.)",
+     "rubric": [
+      "3p: invertible iff $\\gcd(f,g) = 1$",
+      "2p: it does not exist"
+     ],
+     "refs": [
+      "c18 p6",
+      "c20 p1",
+      "c20 p2"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Irreducibility over Q",
+   "points": 10,
+   "parts": [
+    {
+     "id": "5",
+     "points": 10,
+     "q": "Decide whether $f(x) = x^4 + 3x^3 + 2x^2 + x - 2$ is irreducible in $\\mathbb{Q}[x]$.",
+     "answer": "Rational roots can only be $\\pm1, \\pm2$: $f(1) = 5$, $f(-1) = -3$, $f(2) = 48$, $f(-2) = -4$. None.\nIf $f = (x^2+ax+b)(x^2+cx+d)$ with integer coefficients: $a + c = 3$, $b + d + ac = 2$, $ad + bc = 1$, $bd = -2$. Up to swapping the factors:\n- $b = 1, d = -2$: $ac = 3$ with $a + c = 3$: $t^2 - 3t + 3 = 0$, $\\Delta = -3$, impossible.\n- $b = -1, d = 2$: $ac = 1$ with $a + c = 3$: $t^2 - 3t + 1 = 0$, $\\Delta = 5$, not integers.\nSo $f$ is **irreducible** in $\\mathbb{Q}[x]$.",
+     "rubric": [
+      "3p: no rational roots",
+      "6p: no product of two quadratics",
+      "1p: conclusion"
+     ],
+     "refs": [
+      "c16 p12",
+      "s7 p4",
+      "s8 p8",
+      "s8 p9",
+      "s8 p10"
+     ]
+    }
+   ]
+  }
+ ]
+}

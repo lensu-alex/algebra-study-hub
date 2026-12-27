@@ -1,0 +1,161 @@
+{
+ "id": "stamate-2024-02",
+ "title": "Retake 20 Feb 2024 · series 15",
+ "kind": "past",
+ "prof": true,
+ "label": "From Stamate",
+ "date": "2024-02-20",
+ "focus": "Real handwritten retake from Stamate's course, from github.com/vlaxcs/FMI-INFO-S15-2024-2027 (folder \"Stamate\"), translated. In 2a the photo cuts off the group $G$: we put in $\\mathbb{Z}_{12} \\times \\mathbb{Z}_{10}$, so that part is partly ours. The original shows no points or time; the points, the 150 minutes and the solutions are ours. Groups and permutations are not in the notes yet, so those parts have no page links.",
+ "minutes": 150,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "An equivalence relation",
+   "points": 20,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 7,
+     "q": "On $\\mathbb{R}$ consider the relation $x \\sim y$ if $(x^2 + 2x + 5)^2 = (y^2 + 2y + 5)^2$.\nShow that $\\sim$ is an equivalence relation on $\\mathbb{R}$.",
+     "answer": "Let $h(x) = (x^2+2x+5)^2$. Then $x \\sim y \\iff h(x) = h(y)$.\n- Reflexive: $h(x) = h(x)$.\n- Symmetric: $h(x) = h(y) \\Rightarrow h(y) = h(x)$.\n- Transitive: $h(x) = h(y)$ and $h(y) = h(z)$ give $h(x) = h(z)$.",
+     "rubric": [
+      "2p: reflexive",
+      "2p: symmetric",
+      "3p: transitive"
+     ],
+     "refs": [
+      "c8 p1",
+      "c8 p10",
+      "t2 p9"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 7,
+     "q": "Find the equivalence class $\\widehat0$.",
+     "answer": "$x^2+2x+5 = (x+1)^2 + 4 > 0$, so the squares are equal iff $x^2+2x+5 = y^2+2y+5$.\nFor $y = 0$: $x^2 + 2x = 0$, so $x \\in \\{0, -2\\}$ and $\\widehat0 = \\{0, -2\\}$.",
+     "rubric": [
+      "4p: removes the outer square, because $x^2+2x+5 > 0$",
+      "3p: $\\{0,-2\\}$"
+     ],
+     "refs": [
+      "c8 p1",
+      "c8 p11",
+      "t2 p9"
+     ]
+    },
+    {
+     "id": "1c",
+     "points": 6,
+     "q": "Find a system of representatives for $\\sim$.",
+     "answer": "$x \\sim y \\iff (x+1)^2 = (y+1)^2 \\iff y = x$ or $y = -2-x$. So $\\widehat x = \\{x, -2-x\\}$: two points symmetric about $-1$ (one point for $x = -1$).\nEach class has exactly one element in $[-1, \\infty)$, so $[-1, \\infty)$ is a system of representatives. ($(-\\infty, -1]$ also works.)",
+     "rubric": [
+      "3p: $\\widehat x = \\{x, -2-x\\}$",
+      "3p: $[-1,\\infty)$, exactly one element from each class"
+     ],
+     "refs": [
+      "c8 p2",
+      "t2 p10"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Orders and a permutation",
+   "points": 25,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 12,
+     "q": "Let $n$ be the order of the element $(\\widehat3, \\overline4)$ in the group $G = \\mathbb{Z}_{12} \\times \\mathbb{Z}_{10}$. Find $n$ and how many elements of $G$ have order $n$.",
+     "note": "The group is our choice: it is cut off in the photo of the original.",
+     "answer": "$\\operatorname{ord}(\\widehat3) = \\frac{12}{\\gcd(3,12)} = 4$ in $\\mathbb{Z}_{12}$ and $\\operatorname{ord}(\\overline4) = \\frac{10}{\\gcd(4,10)} = 5$ in $\\mathbb{Z}_{10}$, so $n = \\operatorname{lcm}(4,5) = 20$.\nElements $(a,b)$ with $\\operatorname{lcm}(\\operatorname{ord} a, \\operatorname{ord} b) = 20$: $\\operatorname{ord} b \\in \\{1,2,5,10\\}$ is never a multiple of 4, so $4 \\mid \\operatorname{ord} a$; also $3 \\nmid \\operatorname{ord} a$, so $\\operatorname{ord} a = 4$: $a \\in \\{\\widehat3, \\widehat9\\}$ (2 choices). $5 \\nmid 12$, so $5 \\mid \\operatorname{ord} b$: $\\operatorname{ord} b \\in \\{5, 10\\}$, i.e. $4 + 4 = 8$ choices.\nTotal $2 \\cdot 8 = 16$ elements of order 20.",
+     "rubric": [
+      "5p: $n = 20$",
+      "7p: 16 elements, with the counting"
+     ],
+     "refs": []
+    },
+    {
+     "id": "2b",
+     "points": 13,
+     "q": "Let\n$$\\sigma = \\begin{pmatrix} 1&2&3&4&5&6&7&8&9 \\\\ 8&7&1&9&2&6&4&3&5 \\end{pmatrix} \\in S_9.$$\nCompute $\\sigma^{2024}$.",
+     "answer": "$\\sigma = (1\\,8\\,3)(2\\,7\\,4\\,9\\,5)$, with $6$ fixed. The order is $\\operatorname{lcm}(3,5) = 15$ and $2024 = 15 \\cdot 134 + 14$, so $\\sigma^{2024} = \\sigma^{14} = \\sigma^{-1}$:\n$$\\sigma^{2024} = (1\\,3\\,8)(2\\,5\\,9\\,4\\,7).$$",
+     "rubric": [
+      "4p: disjoint cycles",
+      "4p: order 15 and $2024 \\equiv 14$",
+      "5p: $(1\\,3\\,8)(2\\,5\\,9\\,4\\,7)$"
+     ],
+     "refs": []
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "A system of congruences",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3",
+     "points": 20,
+     "q": "Find those $x \\in \\mathbb{Z}$ that satisfy all three:\n$$x \\equiv 8 \\pmod 9, \\qquad x \\equiv 1 \\pmod 5, \\qquad x \\equiv 3 \\pmod{14}.$$",
+     "answer": "9, 5, 14 are pairwise coprime, so by the Chinese Remainder Theorem there is exactly one solution modulo $9 \\cdot 5 \\cdot 14 = 630$.\nFrom the first two: $x = 9k + 8 \\equiv 1 \\pmod 5 \\iff 4k \\equiv 3 \\iff k \\equiv 2 \\pmod 5$, so $x \\equiv 26 \\pmod{45}$.\nThen $x = 45m + 26 \\equiv 3 \\pmod{14}$: $3m + 12 \\equiv 3$, $3m \\equiv 5 \\pmod{14}$. The inverse of 3 is 5, so $m \\equiv 25 \\equiv 11$ and $x = 45 \\cdot 11 + 26 = 521$.\n$$x \\in 521 + 630\\mathbb{Z}.$$\nCheck: $521 = 9 \\cdot 57 + 8 = 5 \\cdot 104 + 1 = 14 \\cdot 37 + 3$.",
+     "rubric": [
+      "4p: pairwise coprime, unique solution modulo 630 (CRT)",
+      "12p: correct method",
+      "4p: $x \\equiv 521 \\pmod{630}$"
+     ],
+     "refs": [
+      "c19 p9",
+      "c19 p12",
+      "c19 p13"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Irreducibility and an inverse in Q[x]/(f)",
+   "points": 25,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 12,
+     "q": "Show that the polynomial $x^4 + x + 2$ is irreducible in $\\mathbb{Q}[x]$.",
+     "answer": "No rational roots: candidates $\\pm1, \\pm2$ give $4, 2, 20, 16$.\nIf it were a product of two quadratics, they could be taken monic with integer coefficients: $(x^2+ax+b)(x^2+cx+d)$. The coefficient of $x^3$ gives $c = -a$. Then\n$$b + d = a^2, \\qquad a(d - b) = 1, \\qquad bd = 2.$$\nFrom $bd = 2$: $\\{b,d\\} = \\{1,2\\}$ or $\\{-1,-2\\}$, so $b + d = \\pm3$, which is not a square $a^2$. Contradiction.\nSo the polynomial is irreducible in $\\mathbb{Q}[x]$. (Modulo 3 also works; modulo 2 does not, because it is reducible there.)",
+     "rubric": [
+      "4p: no rational roots",
+      "8p: no factorization into two quadratics"
+     ],
+     "refs": [
+      "c16 p12",
+      "s7 p4",
+      "s8 p8",
+      "s8 p9",
+      "s8 p10"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 13,
+     "q": "Let $f(x) = x^5 + x + 1 \\in \\mathbb{Q}[x]$. Find the inverse of $\\widehat f$, if it exists, in the factor ring $\\mathbb{Q}[x]/(x^4 + x + 2)$.",
+     "answer": "$x^4 \\equiv -x - 2$, so $x^5 \\equiv -x^2 - 2x$ and $\\widehat f = \\widehat{r}$ with $r = -x^2 - x + 1$. Since $x^4+x+2$ is irreducible and does not divide $r$, the inverse exists.\nEuclid: let $p = x^2 + x - 1 = -r$. Dividing, $x^4 + x + 2 = (x^2 - x + 2)p + (-2x + 4)$. So in the ring $\\widehat{2x - 4} = \\widehat{(x^2 - x + 2)p}$.\nNext, $p = (x + 3)(x - 2) + 5$, so $5 = p - \\frac12(x+3)(2x-4)$. In the ring:\n$$\\widehat5 = \\widehat p\\left(1 - \\tfrac12(x+3)(x^2 - x + 2)\\right) = \\widehat p \\cdot \\tfrac12\\left(-x^3 - 2x^2 + x - 4\\right).$$\nSince $\\widehat f = -\\widehat p$:\n$$\\widehat f^{-1} = \\widehat{\\tfrac{1}{10}\\left(x^3 + 2x^2 - x + 4\\right)}.$$\nCheck: $(-x^2-x+1)(x^3+2x^2-x+4) = -x^5 - 3x^4 - x^2 - 5x + 4$, which reduces to $(x^2+2x) + (3x+6) - x^2 - 5x + 4 = 10$.",
+     "rubric": [
+      "3p: $f \\equiv -x^2 - x + 1$",
+      "2p: the inverse exists (coprime)",
+      "6p: extended Euclid or a linear system",
+      "2p: $\\frac{1}{10}(x^3+2x^2-x+4)$"
+     ],
+     "refs": [
+      "c16 p3",
+      "c16 p4",
+      "c18 p6",
+      "c20 p2"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -32,3 +32,4 @@ Rules
 - Rubric points add up to the part's points; points of the parts add up to the subject, subjects to "total".
 - Validate: python3 -c "import json,glob; [json.load(open(f)) for f in glob.glob('exams/bank/*.json')]" and check sums.
 - Write only files in exams/bank/. Do not commit.
+- Optional fields: `prof: true` (paper from Stamate's course), `style: "stamate"` (generated in that style), `label` (badge on the card), `date` (YYYY-MM-DD, sorts past papers). A generated paper must say so in `focus`.

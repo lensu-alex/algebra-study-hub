@@ -1,0 +1,262 @@
+{
+ "id": "stamate-like-3",
+ "title": "Stamate style 3",
+ "kind": "practice",
+ "style": "stamate",
+ "label": "Similar to what Stamate has given so far",
+ "focus": "Modelled on 27 Jan 2025, the newest paper we have (seven shorter problems). Generated, not a real paper. It copies the question types of the five papers we found from Stamate's course (one only probably from Stamate). Five papers are too few for a reliable pattern, so the real exam can look different. Groups and permutations are not in the notes yet, so those parts have no page links.",
+ "minutes": 150,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "A piecewise function",
+   "points": 15,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 7,
+     "q": "Let $f : \\mathbb{R} \\to \\mathbb{R}$,\n$$f(x) = \\begin{cases} 2x + 4, & x \\le -1 \\\\ -x + 1, & -1 < x < 3 \\\\ x^2 - 4x + 1, & x \\ge 3. \\end{cases}$$\nIs $f$ injective? Is it surjective?",
+     "answer": "Images of the branches: $(-\\infty, 2]$; $(-2, 2)$; and $[-2, \\infty)$, because $x^2-4x+1 = (x-2)^2 - 3$ is increasing on $[3,\\infty)$ with $f(3) = -2$.\n**Not injective:** $f(-2) = 0 = f(1)$. **Surjective:** $(-\\infty,2] \\cup [-2,\\infty) = \\mathbb{R}$.",
+     "rubric": [
+      "3p: images of the branches",
+      "2p: not injective, with an example",
+      "2p: surjective"
+     ],
+     "refs": [
+      "c3 p1",
+      "s3 p1",
+      "s3 p3",
+      "t2 p4"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 8,
+     "q": "Find $f([-2, 4])$ and $f^{-1}([0, 1))$.",
+     "answer": "**$f([-2,4])$**: $[-2,-1] \\to [0,2]$; $(-1,3) \\to (-2,2)$; $[3,4] \\to [-2, 1]$. Union: $[-2, 2]$.\n**$f^{-1}([0,1))$**:\n- $0 \\le 2x+4 < 1 \\iff -2 \\le x < -\\frac32$.\n- $0 \\le 1 - x < 1 \\iff 0 < x \\le 1$.\n- $x \\ge 3$: $(x-2)^2 \\ge 3 \\iff x \\ge 2 + \\sqrt3$, and $x^2 - 4x < 0 \\iff x < 4$: $[2+\\sqrt3, 4)$.\n$$f^{-1}([0,1)) = \\left[-2, -\\tfrac32\\right) \\cup (0, 1] \\cup [2+\\sqrt3, 4).$$",
+     "rubric": [
+      "4p: $[-2,2]$",
+      "1p: $[-2,-3/2)$",
+      "1p: $(0,1]$",
+      "2p: $[2+\\sqrt3, 4)$"
+     ],
+     "refs": [
+      "c4 p1",
+      "c4 p2",
+      "s3 p4",
+      "t2 p5"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Prime factors of 20!",
+   "points": 10,
+   "parts": [
+    {
+     "id": "2",
+     "points": 10,
+     "q": "Find the largest natural number $k$ for which $12^k$ divides $N = 20!$. How many zeros does $N$ end in?",
+     "answer": "Exponents in $20!$: of 2: $10 + 5 + 2 + 1 = 18$; of 3: $6 + 2 = 8$; of 5: $4$.\n$12^k = 2^{2k} 3^k$ divides $N$ iff $2k \\le 18$ and $k \\le 8$, so $k = 8$.\nZeros: $10^m \\mid N$ iff $m \\le \\min(18, 4) = 4$, so $N$ ends in **4** zeros.",
+     "rubric": [
+      "4p: exponents of 2, 3, 5 (18, 8, 4)",
+      "3p: $k = 8$",
+      "3p: 4 zeros"
+     ],
+     "refs": [
+      "c12 p5",
+      "c12 p8"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Bezout and an order in U(Z60)",
+   "points": 15,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 5,
+     "q": "Let $a = 37$, $b = 60$, $d = \\gcd(a,b)$. Find the smallest $u \\in \\mathbb{N}$ for which there is $v \\in \\mathbb{Z}$ with $ua + vb = d$.",
+     "answer": "Euclid: $60 = 37 + 23$, $37 = 23 + 14$, $23 = 14 + 9$, $14 = 9 + 5$, $9 = 5 + 4$, $5 = 4 + 1$: $d = 1$. Going back: $13 \\cdot 37 - 8 \\cdot 60 = 481 - 480 = 1$.\nAll solutions: $u = 13 + 60k$, $v = -8 - 37k$. The smallest natural $u$ is **13**.",
+     "rubric": [
+      "2p: $d = 1$ and one pair $(13,-8)$",
+      "2p: general solution",
+      "1p: $u = 13$"
+     ],
+     "refs": [
+      "c11 p4",
+      "c11 p6",
+      "s5 p1",
+      "s5 p2"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 5,
+     "q": "Find the smallest $v \\in \\mathbb{N}$ for which there is $u \\in \\mathbb{Z}$ with $ua + vb = d$.",
+     "answer": "$v = -8 - 37k \\ge 0$ needs $k \\le -1$; $k = -1$ gives $v = 29$, $u = -47$. Check: $-47 \\cdot 37 + 29 \\cdot 60 = -1739 + 1740 = 1$.",
+     "rubric": [
+      "3p: uses the general solution",
+      "2p: $v = 29$"
+     ],
+     "refs": [
+      "s5 p2",
+      "t2 p3"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 5,
+     "q": "Find the order of $\\widehat{37}$ in the group $(U(\\mathbb{Z}_{60}), \\cdot)$.",
+     "answer": "$\\gcd(37,60) = 1$ and $\\varphi(60) = 16$, so the order divides 16. $37^2 = 1369 = 60 \\cdot 22 + 49 \\equiv 49$, $37^4 \\equiv 49^2 = 2401 = 60 \\cdot 40 + 1 \\equiv 1$. Since $37, 37^2 \\not\\equiv 1$, the order is **4**.",
+     "rubric": [
+      "2p: the order divides $\\varphi(60) = 16$",
+      "2p: $37^2 \\equiv 49$, $37^4 \\equiv 1$",
+      "1p: order 4"
+     ],
+     "refs": [
+      "c13 p7",
+      "s6 p2",
+      "s6 p7"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Polynomials and the ring R[x]/(g)",
+   "points": 15,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 5,
+     "q": "Let $f = x^4 + x^3 + 3x + 2$ and $g = x^2 - x + 1$ in $\\mathbb{R}[x]$. Find the quotient and the remainder of $f$ divided by $g$.",
+     "answer": "$f = (x^2 + 2x + 1)g + (2x + 1)$.\nCheck: $(x^2+2x+1)(x^2-x+1) = x^4 + x^3 + x + 1$; adding $2x+1$ gives $f$.",
+     "rubric": [
+      "3p: quotient $x^2+2x+1$",
+      "2p: remainder $2x+1$"
+     ],
+     "refs": [
+      "c15 p8",
+      "s8 p7"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 4,
+     "q": "Find $\\gcd(f, g)$.",
+     "answer": "$\\gcd(f,g) = \\gcd(g, 2x+1)$. $g\\left(-\\frac12\\right) = \\frac14 + \\frac12 + 1 = \\frac74 \\ne 0$, so $2x+1 \\nmid g$ and $\\gcd(f,g) = 1$.",
+     "rubric": [
+      "4p: $\\gcd(f,g) = 1$, justified"
+     ],
+     "refs": [
+      "c16 p3",
+      "c16 p4",
+      "s8 p5"
+     ]
+    },
+    {
+     "id": "4c",
+     "points": 6,
+     "q": "In $A = \\mathbb{R}[x]/(g)$ find the zero divisors and the inverse of $\\widehat f$, if it exists.",
+     "answer": "$g$ has $\\Delta = -3 < 0$, so it is irreducible over $\\mathbb{R}$ and $A$ is a field: no nonzero zero divisors.\n$\\widehat f = \\widehat{2x+1}$. From $4g = (2x+1)(2x-3) + 7$: in $A$, $\\widehat{(2x+1)(2x-3)} = \\widehat{-7}$, so\n$$\\widehat f^{-1} = \\widehat{\\tfrac17(3 - 2x)}.$$",
+     "rubric": [
+      "3p: $A$ is a field, no nonzero zero divisors",
+      "3p: inverse $\\frac17(3-2x)$"
+     ],
+     "refs": [
+      "c14 p14",
+      "c16 p11",
+      "c20 p1",
+      "c20 p2"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Factoring over Z2",
+   "points": 10,
+   "parts": [
+    {
+     "id": "5",
+     "points": 10,
+     "q": "Factor into irreducible polynomials in $\\mathbb{Z}_2[x]$: $f(x) = x^6 + x^5 + x^4 + x^3 + \\widehat1$.",
+     "answer": "No roots: $f(0) = \\widehat1$, $f(1) = \\widehat5 = \\widehat1$. So no factor of degree 1.\nDegree 2: only $x^2+x+1$. Division works exactly:\n$$f = (x^2 + x + \\widehat1)(x^4 + x + \\widehat1).$$\nCheck: $x^6 + x^3 + x^2 + x^5 + x^2 + x + x^4 + x + 1 = x^6+x^5+x^4+x^3+1$.\n$x^4+x+1$ has no roots and is not $(x^2+x+1)^2 = x^4+x^2+1$, so it is irreducible.",
+     "rubric": [
+      "2p: no roots",
+      "5p: the factorization",
+      "3p: $x^4+x+1$ is irreducible"
+     ],
+     "refs": [
+      "c16 p14",
+      "s9 p7",
+      "s9 p9"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Elements of a given order",
+   "points": 10,
+   "parts": [
+    {
+     "id": "6",
+     "points": 10,
+     "q": "Find the elements of order 15 in the additive group $\\mathbb{Z}_4 \\times \\mathbb{Z}_5 \\times \\mathbb{Z}_6$.",
+     "answer": "$\\operatorname{lcm}(\\operatorname{ord} a, \\operatorname{ord} b, \\operatorname{ord} c) = 15$ is odd, so $\\operatorname{ord} a = 1$ and $\\operatorname{ord} c \\in \\{1, 3\\}$. We need $\\operatorname{ord} b = 5$ and $\\operatorname{ord} c = 3$.\nAnswer: $(\\widehat0, b, c)$ with $b \\in \\{\\widehat1,\\widehat2,\\widehat3,\\widehat4\\}$ and $c \\in \\{\\widehat2, \\widehat4\\}$: **8 elements**.",
+     "rubric": [
+      "4p: conditions on the three orders",
+      "6p: the 8 elements"
+     ],
+     "refs": []
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "A permutation in S11",
+   "points": 15,
+   "parts": [
+    {
+     "id": "7a",
+     "points": 5,
+     "q": "Let\n$$\\sigma = \\begin{pmatrix} 1&2&3&4&5&6&7&8&9&10&11 \\\\ 3&7&8&10&1&11&2&5&4&6&9 \\end{pmatrix} \\in S_{11}.$$\nFind the order and the sign of $\\sigma$.",
+     "answer": "$\\sigma = (1\\,3\\,8\\,5)(2\\,7)(4\\,10\\,6\\,11\\,9)$. Order $\\operatorname{lcm}(4,2,5) = 20$. Sign $(-1)^{3+1+4} = +1$.",
+     "rubric": [
+      "2p: disjoint cycles",
+      "2p: order 20",
+      "1p: sign $+1$"
+     ],
+     "refs": []
+    },
+    {
+     "id": "7b",
+     "points": 5,
+     "q": "Write $\\sigma$ as a product of cycles of length 2.",
+     "answer": "Right to left:\n$$\\sigma = (1\\,5)(1\\,8)(1\\,3)(2\\,7)(4\\,9)(4\\,11)(4\\,6)(4\\,10).$$",
+     "rubric": [
+      "5p: a correct product of transpositions"
+     ],
+     "refs": []
+    },
+    {
+     "id": "7c",
+     "points": 5,
+     "q": "Can $\\sigma$ be written as a product of cycles of length 3? If yes, give an example.",
+     "answer": "Yes, because $\\sigma$ is even.\n$(1\\,3\\,8\\,5) = (1\\,3\\,8)(8\\,5)$, $(8\\,5)(2\\,7) = (8\\,2\\,5)(8\\,2\\,7)$, $(4\\,10\\,6\\,11\\,9) = (4\\,10\\,6)(6\\,11\\,9)$:\n$$\\sigma = (1\\,3\\,8)(8\\,2\\,5)(8\\,2\\,7)(4\\,10\\,6)(6\\,11\\,9).$$",
+     "rubric": [
+      "2p: possible because $\\sigma$ is even",
+      "3p: a correct product"
+     ],
+     "refs": []
+    }
+   ]
+  }
+ ]
+}

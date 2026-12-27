@@ -2,7 +2,9 @@
  "id": "past-2025-s13",
  "title": "Exam 27 Jan 2025 · series 13",
  "kind": "past",
- "focus": "Real exam paper, Algebraic Structures in Computer Science, series 13, 27.01.2025 (photo shared in github.com/tudororor/FMI-UNIBUC-LICENTA-INFO-GRUPA-34-2024-2027), translated. Original: 9 points + 1 point given, 2 h 30 min; points here are ×10. Topics: piecewise function, 12!, Bezout and an order in U(Z50), division and inverse in R[x]/(g), factoring over Z2, orders in Z3×Z5×Z12, a permutation in S12. Groups and permutations (6, 7) are not in the notes yet.",
+ "prof": true,
+ "label": "From Stamate",
+ "focus": "Real paper from Stamate's course (the repository names Stamate as the course professor), Algebraic Structures in Computer Science, series 13, 27.01.2025 (photo shared in github.com/tudororor/FMI-UNIBUC-LICENTA-INFO-GRUPA-34-2024-2027), translated. Original: 9 points + 1 point given, 2 h 30 min; points here are ×10. Topics: piecewise function, 12!, Bezout and an order in U(Z50), division and inverse in R[x]/(g), factoring over Z2, orders in Z3×Z5×Z12, a permutation in S12. Groups and permutations (6, 7) are not in the notes yet.",
  "minutes": 150,
  "total": 90,
  "subjects": [
